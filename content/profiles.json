@@ -926,5 +926,172 @@
     "name": "Quanta Magazine",
     "handle": "QuantaMagazine",
     "avatar": "/media/avatars/quantamagazine.jpg"
+  },
+  "kenono691": {
+    "name": "Ken Ono",
+    "handle": "KenOno691",
+    "avatar": "/media/avatars/kenono691.jpg",
+    "categories": [
+      "math"
+    ],
+    "group": "lab-researchers",
+    "why": "Founding mathematician at Axiom and a professor at the University of Virginia. He explains new machine-checked proofs in public."
+  },
+  "jonfroehlich": {
+    "name": "Jon Froehlich",
+    "handle": "jonfroehlich",
+    "avatar": "/media/avatars/jonfroehlich.jpg",
+    "categories": [
+      "accessibility"
+    ],
+    "why": "Professor of human-computer interaction at the University of Washington and director of the Makeability Lab, which released StreetReaderAI as open source."
+  },
+  "shaunkane": {
+    "name": "Shaun Kane",
+    "handle": "shaunkane",
+    "avatar": "/media/avatars/shaunkane.jpg",
+    "categories": [
+      "accessibility"
+    ],
+    "why": "Accessibility researcher at Google working on technology that includes people of all abilities, including tools for getting around a city."
+  },
+  "tonyzzhao": {
+    "name": "Tony Zhao",
+    "handle": "tonyzzhao",
+    "avatar": "/media/avatars/tonyzzhao.jpg",
+    "categories": [
+      "work"
+    ],
+    "why": "Co-founder and CEO of Sunday, the company that put the Memo robot into homes to fold laundry."
+  },
+  "skdh": {
+    "name": "Sabine Hossenfelder",
+    "handle": "skdh",
+    "avatar": "/media/avatars/skdh.jpg",
+    "categories": [
+      "physics"
+    ],
+    "why": "Physicist and author of Lost in Math and Existential Physics, writing for readers outside the field about what theoretical claims mean."
+  },
+  "axiommathai": {
+    "name": "Axiom",
+    "handle": "axiommathai",
+    "avatar": "/media/avatars/axiommathai.jpg",
+    "categories": [
+      "math"
+    ],
+    "why": "Axiom's account for machine-checked mathematics, including the formalization of the Classification of Finite Simple Groups."
+  },
+  "scrollprize": {
+    "name": "Vesuvius Challenge",
+    "handle": "scrollprize",
+    "avatar": "/media/avatars/scrollprize.jpg",
+    "categories": [
+      "creative"
+    ],
+    "why": "The Vesuvius Challenge uses machine learning to read carbonized scrolls from Herculaneum without unrolling them."
+  },
+  "sundayrobotics": {
+    "name": "Sunday",
+    "handle": "sundayrobotics",
+    "avatar": "/media/avatars/sundayrobotics.jpg",
+    "categories": [
+      "work"
+    ],
+    "why": "Sunday's account for Memo, the home robot that folded laundry across 20 homes in a beta."
+  },
+  "neuralink": {
+    "name": "Neuralink",
+    "handle": "neuralink",
+    "avatar": "/media/avatars/neuralink.jpg",
+    "categories": [
+      "accessibility",
+      "medicine"
+    ],
+    "why": "Neuralink's account for its brain implants, including FDA approval to start the LINK Pivotal Study in people with ALS."
+  },
+  "theoceancleanup": {
+    "name": "The Ocean Cleanup",
+    "handle": "TheOceanCleanup",
+    "avatar": "/media/avatars/theoceancleanup.jpg",
+    "categories": [
+      "logistics"
+    ],
+    "why": "The Ocean Cleanup's account for expeditions that find and remove plastic, including the 2026 Pacific mapping trip."
+  },
+  "purduecs": {
+    "name": "Purdue Computer Science",
+    "handle": "PurdueCS",
+    "avatar": "/media/avatars/purduecs.jpg",
+    "categories": [
+      "logistics"
+    ],
+    "why": "Purdue Computer Science, home of Alex Psomas, who built Food Drop to route surplus food to food banks."
+  },
+  "msftresearch": {
+    "name": "Microsoft Research",
+    "handle": "MSFTResearch",
+    "avatar": "/media/avatars/msftresearch.jpg",
+    "categories": [
+      "math"
+    ],
+    "why": "Microsoft Research's account for the KLS conjecture result, a 31-year-old problem in high-dimensional geometry."
+  },
+  "broadinstitute": {
+    "name": "Broad Institute",
+    "handle": "broadinstitute",
+    "avatar": "/media/avatars/broadinstitute.jpg",
+    "categories": [
+      "biology",
+      "medicine"
+    ],
+    "why": "The Broad Institute shares biomedical research, including RNA and molecular-design work of the kind RhoAgent reports."
+  },
+  "scrippsresearch": {
+    "name": "Scripps Research",
+    "handle": "scrippsresearch",
+    "avatar": "/media/avatars/scrippsresearch.jpg",
+    "categories": [
+      "biology",
+      "medicine"
+    ],
+    "why": "Scripps Research, a partner with OpenAI and PerturbAI on the mouse-brain atlas that thousands of agents read."
+  },
+  "googleresearch": {
+    "name": "Google Research",
+    "handle": "GoogleResearch",
+    "avatar": "/media/avatars/googleresearch.jpg",
+    "categories": [
+      "accessibility"
+    ],
+    "why": "Google Research's account for the open-source StreetReaderAI release, built with the University of Washington."
+  },
+  "elevenlabs": {
+    "name": "ElevenLabs",
+    "handle": "ElevenLabs",
+    "avatar": "/media/avatars/elevenlabs.jpg",
+    "categories": [
+      "accessibility",
+      "creative"
+    ],
+    "why": "ElevenLabs announced free voice restoration for people with ALS in Spain, in partnership with the association adELA."
+  },
+  "insidehousing": {
+    "name": "Inside Housing",
+    "handle": "insidehousing",
+    "avatar": "/media/avatars/insidehousing.jpg",
+    "categories": [
+      "law"
+    ],
+    "why": "Inside Housing covers UK social housing and reported the appeal two tenants in their 70s won with AI legal software."
+  },
+  "wamu885": {
+    "name": "WAMU 88.5",
+    "handle": "wamu885",
+    "avatar": "/media/avatars/wamu885.jpg",
+    "categories": [
+      "creative"
+    ],
+    "why": "WAMU 88.5 reported the Jazzed album, which isolates Eva Cassidy's original vocals from old recordings."
   }
 }
