@@ -1,7 +1,7 @@
 /**
  * Site-wide settings. The publication name and the domain are these values.
  * Rename the site here and the masthead, titles, feeds, and share cards follow.
- * The hostname lives only here. Wrangler route comments must match it;
+ * The hostname lives only here. Wrangler routes must match it;
  * `pnpm validate` checks that.
  */
 export const siteConfig = {
@@ -11,10 +11,11 @@ export const siteConfig = {
     "Plain-language reports of AI put to a good use, each one linked to its sources. The upside rarely gets covered. This site does, and it says which side it picks.",
   locale: "en-US",
   /**
-   * Planned apex domain. It is not attached to Cloudflare yet.
+   * Apex domain, on the same Cloudflare account as previously.fyi.
    * Canonical URLs, the sitemap, RSS, and the www redirect all use this.
+   * Wrangler routes must name this host; `pnpm validate` checks that.
    */
-  domain: "theupside.ai",
+  domain: "readtheupside.com",
   /**
    * Sample stories are design fixtures. They stay visible while this is true,
    * and disappear from the site, the feed, and the people directory when an

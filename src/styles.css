@@ -13,6 +13,7 @@
   --shadow: 0 18px 40px rgba(40, 24, 10, 0.08);
   --radius: 22px;
   --header: 4.5rem;
+  --header-offset: 8.5rem;
   color-scheme: light;
 }
 
@@ -30,7 +31,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-offset); }
 body {
   margin: 0;
   background:
@@ -91,10 +92,20 @@ h1, h2, h3, .brand, .card-title, .honesty-lead {
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 10;
-  background: color-mix(in srgb, var(--paper) 86%, transparent);
-  backdrop-filter: blur(16px);
+  z-index: 20;
+  background: var(--paper);
   border-bottom: 1px solid var(--line);
+}
+main,
+.story-card,
+.bento-item,
+.lead,
+.block,
+.block-head h2,
+.story-hero,
+.story-sheet h1,
+.field-intro {
+  scroll-margin-top: 0.75rem;
 }
 .bar {
   min-height: var(--header);
@@ -195,8 +206,8 @@ h1, h2, h3, .brand, .card-title, .honesty-lead {
   background: var(--paper-2);
   overflow: hidden;
 }
-.lead-media img { width: 100%; height: 100%; object-fit: cover; }
-.lead-media .frame-fallback { position: absolute; inset: 0; }
+.lead-media img, .lead-media .cover-plate { width: 100%; height: 100%; object-fit: cover; }
+.lead-media .cover-plate { position: absolute; inset: 0; }
 .lead-copy {
   padding: clamp(1.4rem, 3vw, 2.6rem);
   display: flex;
@@ -262,12 +273,16 @@ h1, h2, h3, .brand, .card-title, .honesty-lead {
 
 .bento {
   display: grid;
-  grid-template-columns: 1.35fr 1fr 1fr;
-  gap: 18px;
-  align-items: start;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: 16px;
+  align-items: stretch;
 }
-.bento-item { min-width: 0; min-height: 0; }
-.bento-item.feature { grid-column: span 2; grid-row: span 2; }
+.bento-item { grid-column: span 4; min-width: 0; min-height: 0; display: flex; }
+.bento-item.feature { grid-column: span 8; grid-row: span 2; }
+.bento-item.span-6 { grid-column: span 6; }
+.bento-item.span-12 { grid-column: span 12; }
+.bento-item > .story-card { width: 100%; }
 .story-card {
   display: flex;
   flex-direction: column;
@@ -279,10 +294,20 @@ h1, h2, h3, .brand, .card-title, .honesty-lead {
   box-shadow: var(--shadow);
   color: var(--ink);
 }
-.frame { position: relative; flex: none; aspect-ratio: 16 / 10; max-height: 240px; min-height: 0; background: var(--paper-2); overflow: hidden; }
-.bento-item.feature .story-card { height: auto; }
-.feature .frame { flex: none; aspect-ratio: 16 / 10; max-height: 320px; min-height: 0; }
+.frame {
+  position: relative;
+  flex: none;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  min-height: 0;
+  background: var(--paper-2);
+  overflow: hidden;
+}
+.bento .frame { flex: 1 1 auto; }
+.bento .feature .frame { aspect-ratio: auto; min-height: 12rem; }
 .frame img, .lead-media img, .story-hero img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -347,11 +372,12 @@ h1, h2, h3, .brand, .card-title, .honesty-lead {
 
 .story-hero {
   position: relative;
-  height: auto;
-  max-height: 440px;
-  aspect-ratio: 2 / 1;
+  width: min(1180px, calc(100% - 2rem));
+  margin: 1.2rem auto 0;
+  aspect-ratio: 16 / 9;
+  max-height: none;
   background: var(--paper-2);
-  margin: 0;
+  border-radius: var(--radius);
   overflow: hidden;
 }
 .story-hero img { width: 100%; height: 100%; object-fit: cover; }
@@ -561,9 +587,6 @@ h1, h2, h3, .brand, .card-title, .honesty-lead {
   .lead, .split, .field-grid, .more-grid { grid-template-columns: 1fr; }
   .lead { min-height: 0; }
   .lead-media { aspect-ratio: 16 / 10; max-height: 260px; min-height: 0; }
-  .bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
-  .bento-item, .bento-item.feature { grid-column: auto; grid-row: auto; }
-  .bento .frame, .feature .frame { aspect-ratio: 16 / 10; max-height: 220px; }
   .split section:first-child { padding-right: 0; border-right: 0; }
   .avatar-grid { grid-template-columns: 1fr; }
   .dateline { display: none; }
@@ -572,7 +595,36 @@ h1, h2, h3, .brand, .card-title, .honesty-lead {
   .nav-menu { display: inline-flex; }
   .field-nav { display: none; padding-bottom: 0.75rem; }
   .field-nav.is-open { display: flex; }
-  .story-hero { max-height: 240px; aspect-ratio: 16 / 10; }
+  .bento-item,
+  .bento-item.feature,
+  .bento-item.span-6 {
+    grid-column: span 6;
+    grid-row: auto;
+  }
+  .bento-item.span-12,
+  .bento.odd .bento-item:last-child { grid-column: span 12; }
+  .bento .feature .frame { aspect-ratio: 16 / 10; flex: none; min-height: 0; }
+  .story-hero { aspect-ratio: 16 / 10; max-height: none; }
+  :root { --header-offset: 7.5rem; }
+}
+
+@media (max-width: 720px) {
+  .bento,
+  .bento.odd { grid-template-columns: 1fr; }
+  .bento-item,
+  .bento-item.feature,
+  .bento-item.span-6,
+  .bento-item.span-12,
+  .bento.odd .bento-item:last-child {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .bento .frame,
+  .bento .feature .frame {
+    aspect-ratio: 16 / 10;
+    flex: none;
+    min-height: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -581,7 +633,38 @@ h1, h2, h3, .brand, .card-title, .honesty-lead {
 }
 
 .footer-grid { display: flex; flex-direction: column; gap: 0.45rem; }
-.frame-fallback { display: block; width: 100%; height: 100%; }
+.cover-plate {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  background: #f6efe4;
+  color: #1a1410;
+}
+.cover-plate svg { width: 100%; height: 100%; display: block; }
+.cover-kicker,
+.cover-title { position: absolute; z-index: 1; }
+.cover-kicker {
+  top: 0.7rem;
+  left: 0.85rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 650;
+}
+.cover-title {
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.7rem;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.15rem, 2vw, 1.8rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 .sample-banner { background: var(--dawn); margin: 0; padding: 0.75rem 0; }
 .video-frame {
   position: relative;

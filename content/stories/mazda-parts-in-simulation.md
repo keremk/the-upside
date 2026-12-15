@@ -9,7 +9,7 @@ hero:
   creditUrl: "https://x.com/OpenAI/status/2130698932653363576"
   kind: photo
 category: work
-summary: "Astra simulated Mazda parts. The research write-up was not opened."
+summary: "Astra and Mazda simulated new car parts on a screen."
 whatHappened: |
   OpenAI shared research done with Mazda. The post says Astra, running in Codex, used the tools Mazda's engineers already use. It designed and simulated parts to reduce aerodynamic drag and to absorb more energy in a crash.
 

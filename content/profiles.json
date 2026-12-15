@@ -1,13 +1,831 @@
 {
-  "openai": {
-    "name": "OpenAI",
-    "handle": "OpenAI",
-    "avatar": "/media/avatars/openai.jpg"
+  "stevenstrogatz": {
+    "name": "Steven Strogatz",
+    "handle": "stevenstrogatz",
+    "avatar": "/media/avatars/stevenstrogatz.jpg",
+    "categories": [
+      "math"
+    ],
+    "why": "A Cornell mathematician and popular writer who explains the recent wave of AI math results in plain, excited language."
+  },
+  "wtgowers": {
+    "name": "Timothy Gowers",
+    "handle": "wtgowers",
+    "avatar": "/media/avatars/wtgowers.jpg",
+    "categories": [
+      "math"
+    ],
+    "why": "A Fields Medal-winning mathematician who reacts to new AI-assisted proofs and says which ones are extraordinary."
+  },
+  "littmath": {
+    "name": "Daniel Litt",
+    "handle": "littmath",
+    "avatar": "/media/avatars/littmath.jpg",
+    "categories": [
+      "math"
+    ],
+    "why": "A young number theorist and algebraic geometer who discusses AI math breakthroughs with enthusiasm and a critical eye."
+  },
+  "3blue1brown": {
+    "name": "Grant Sanderson",
+    "handle": "3blue1brown",
+    "avatar": "/media/avatars/3blue1brown.jpg",
+    "categories": [
+      "math"
+    ],
+    "why": "Grant Sanderson makes beautiful animated math videos and has reflected publicly on what AI means for mathematics."
+  },
+  "alexkontorovich": {
+    "name": "Alex Kontorovich",
+    "handle": "AlexKontorovich",
+    "avatar": "/media/avatars/alexkontorovich.jpg",
+    "categories": [
+      "math"
+    ],
+    "why": "A Rutgers mathematician who shares AI and Lean formal-proof news and argues it is a great time to go into math."
+  },
+  "deryatr_": {
+    "name": "Derya Unutmaz, MD",
+    "handle": "DeryaTR_",
+    "avatar": "/media/avatars/deryatr_.jpg",
+    "categories": [
+      "biology",
+      "medicine"
+    ],
+    "why": "An immunologist and professor who is openly enthusiastic about AI and uses it to make films and explainers about immune cells and biology."
+  },
+  "sokrypton": {
+    "name": "Sergey Ovchinnikov",
+    "handle": "sokrypton",
+    "avatar": "/media/avatars/sokrypton.jpg",
+    "categories": [
+      "biology"
+    ],
+    "why": "Sergey Ovchinnikov builds open protein-structure tools and recently showed AI coding agents making protein folding 7–26× faster."
+  },
+  "bowang87": {
+    "name": "Bo Wang",
+    "handle": "BoWang87",
+    "avatar": "/media/avatars/bowang87.jpg",
+    "categories": [
+      "biology",
+      "medicine"
+    ],
+    "why": "A Toronto professor and AI-biology co-founder who shares new models for cells and medical imaging, such as a 3D model for cell microscopy."
+  },
+  "brianhie": {
+    "name": "Brian Hie",
+    "handle": "BrianHie",
+    "avatar": "/media/avatars/brianhie.jpg",
+    "categories": [
+      "biology",
+      "medicine"
+    ],
+    "why": "An AI-for-biology researcher who shares work on designing antibodies and forecasting viral evolution, aimed at future therapies."
+  },
+  "franknoeberlin": {
+    "name": "Frank Noe",
+    "handle": "FrankNoeBerlin",
+    "avatar": "/media/avatars/franknoeberlin.jpg",
+    "categories": [
+      "biology"
+    ],
+    "why": "A scientist working on AI for molecules who shares Microsoft Research's BioEmu models that simulate how proteins move.",
+    "group": "lab-researchers"
+  },
+  "astro_nolan": {
+    "name": "Nolan Koblischke",
+    "handle": "astro_nolan",
+    "avatar": "/media/avatars/astro_nolan.jpg",
+    "categories": [
+      "physics"
+    ],
+    "why": "An astrophysics PhD student who uses AI on astronomy problems and now runs office hours for people who find things in sky data with AI."
+  },
+  "milescranmer": {
+    "name": "Miles Cranmer",
+    "handle": "MilesCranmer",
+    "avatar": "/media/avatars/milescranmer.jpg",
+    "categories": [
+      "physics",
+      "math"
+    ],
+    "why": "A Cambridge professor working on AI for the physical sciences, sharing research that connects AI training to ideas from physics and biology."
+  },
+  "cecigarraffo": {
+    "name": "Cecilia Garraffo",
+    "handle": "cecigarraffo",
+    "avatar": "/media/avatars/cecigarraffo.jpg",
+    "categories": [
+      "physics"
+    ],
+    "why": "An astrophysicist who leads AstroAI and shares AI work on black holes, exoplanet life searches and physics equations."
+  },
+  "profbuehlermit": {
+    "name": "Markus J. Buehler",
+    "handle": "ProfBuehlerMIT",
+    "avatar": "/media/avatars/profbuehlermit.png",
+    "categories": [
+      "physics"
+    ],
+    "why": "An MIT engineering professor using AI to build formal mathematical proofs about materials, such as a proof about supersonic fracture."
+  },
+  "animaanandkumar": {
+    "name": "Prof. Anima Anandkumar",
+    "handle": "AnimaAnandkumar",
+    "avatar": "/media/avatars/animaanandkumar.jpg",
+    "categories": [
+      "physics",
+      "math"
+    ],
+    "why": "A Caltech professor known for AI-for-science work who shares research on AI that learns physics and verifies math."
+  },
+  "erictopol": {
+    "name": "Eric Topol",
+    "handle": "EricTopol",
+    "avatar": "/media/avatars/erictopol.jpg",
+    "categories": [
+      "medicine"
+    ],
+    "why": "A physician-scientist and author who tracks how AI is changing medicine and medical research, in readable summaries."
+  },
+  "bob_wachter": {
+    "name": "Bob Wachter",
+    "handle": "Bob_Wachter",
+    "avatar": "/media/avatars/bob_wachter.jpg",
+    "categories": [
+      "medicine"
+    ],
+    "why": "The chair of medicine at UCSF, author of a book on health AI, who writes about how AI is changing doctors' work."
+  },
+  "zakkohane": {
+    "name": "Isaac Kohane",
+    "handle": "zakkohane",
+    "avatar": "/media/avatars/zakkohane.jpg",
+    "categories": [
+      "medicine"
+    ],
+    "why": "A Harvard professor and editor-in-chief of NEJM AI who points out concrete health benefits from AI."
+  },
+  "marinkazitnik": {
+    "name": "Marinka Zitnik",
+    "handle": "marinkazitnik",
+    "avatar": "/media/avatars/marinkazitnik.jpg",
+    "categories": [
+      "medicine",
+      "biology"
+    ],
+    "why": "A Harvard AI researcher who shares new tools for medicine, such as AI agents that monitor drug safety worldwide."
+  },
+  "thesteveway": {
+    "name": "Steve Way",
+    "handle": "thesteveway",
+    "avatar": "/media/avatars/thesteveway.jpg",
+    "categories": [
+      "accessibility"
+    ],
+    "why": "A disability advocate, writer and actor who edited video using only his voice with OpenAI's Skydive and writes about disability."
+  },
+  "jxnlco": {
+    "name": "jason",
+    "handle": "jxnlco",
+    "avatar": "/media/avatars/jxnlco.jpg",
+    "categories": [
+      "accessibility",
+      "models"
+    ],
+    "why": "An OpenAI team member who shared how voice-driven computer control like Skydive could make apps easier for everyone to use."
+  },
+  "stevenspohn": {
+    "name": "Steven Spohn (Spawn)",
+    "handle": "stevenspohn",
+    "avatar": "/media/avatars/stevenspohn.jpg",
+    "categories": [
+      "accessibility"
+    ],
+    "why": "A disabled speaker and writer who explains what AI tools like voice-controlled computers mean for people with disabilities."
+  },
+  "austinseraphin": {
+    "name": "Austin Seraphin",
+    "handle": "AustinSeraphin",
+    "avatar": "/media/avatars/austinseraphin.jpg",
+    "categories": [
+      "accessibility"
+    ],
+    "why": "A blind computer programmer who experiments with AI models and notes which tools could help blind users."
+  },
+  "second_bassoon": {
+    "name": "Monique Pryce",
+    "handle": "second_bassoon",
+    "avatar": "/media/avatars/second_bassoon.jpg",
+    "categories": [
+      "creative"
+    ],
+    "why": "An AI video creator who shares honest, detailed breakdowns of rebuilding historical places in 3D with AI."
+  },
+  "pjaccetturo": {
+    "name": "PJ Ace",
+    "handle": "PJaccetturo",
+    "avatar": "/media/avatars/pjaccetturo.jpg",
+    "categories": [
+      "creative"
+    ],
+    "why": "An AI filmmaker who posts finished AI films and step-by-step notes on how he made them."
+  },
+  "eliott__mogenet": {
+    "name": "Eliott Mogenet",
+    "handle": "eliott__mogenet",
+    "avatar": "/media/avatars/eliott__mogenet.jpg",
+    "categories": [
+      "creative"
+    ],
+    "why": "A live-action director who builds entire film sets and towns in 3D with AI and explains his filmmaking workflow."
+  },
+  "henrydaubrez": {
+    "name": "Henry Daubrez 🌸💀",
+    "handle": "henrydaubrez",
+    "avatar": "/media/avatars/henrydaubrez.jpg",
+    "categories": [
+      "creative"
+    ],
+    "why": "A filmmaker and former Google Labs filmmaker who tests new AI video models on his own original stories."
+  },
+  "bilawalsidhu": {
+    "name": "Bilawal Sidhu",
+    "handle": "bilawalsidhu",
+    "avatar": "/media/avatars/bilawalsidhu.jpg",
+    "categories": [
+      "creative"
+    ],
+    "why": "A creator mapping 3D and spatial computing who builds playful demos, like AI watching him play guitar and annotating it in augmented reality."
+  },
+  "paultrillo": {
+    "name": "Paul Trillo",
+    "handle": "paultrillo",
+    "avatar": "/media/avatars/paultrillo.jpg",
+    "categories": [
+      "creative"
+    ],
+    "why": "A writer-director making films that pair traditional animators with AI tools, and sharing the process."
+  },
+  "neelguha": {
+    "name": "Neel Guha",
+    "handle": "NeelGuha",
+    "avatar": "/media/avatars/neelguha.jpg",
+    "categories": [
+      "law"
+    ],
+    "why": "A law professor with a Stanford AI PhD who created LegalBench, a benchmark for measuring AI on legal tasks, and writes about open legal AI."
+  },
+  "damienriehl": {
+    "name": "Damien Riehl",
+    "handle": "damienriehl",
+    "avatar": "/media/avatars/damienriehl.jpg",
+    "categories": [
+      "law"
+    ],
+    "why": "A lawyer and coder who builds AI-backed legal tools and explains which legal tasks AI will change first."
+  },
+  "lawheroezv2": {
+    "name": "Nir Golan",
+    "handle": "lawheroezV2",
+    "avatar": "/media/avatars/lawheroezv2.jpg",
+    "categories": [
+      "law"
+    ],
+    "why": "A legal AI product leader and former lawyer who comments on how AI is changing legal software and law practice."
+  },
+  "gabepereyra": {
+    "name": "Gabe Pereyra",
+    "handle": "gabepereyra",
+    "avatar": "/media/avatars/gabepereyra.jpg",
+    "categories": [
+      "law"
+    ],
+    "why": "A co-founder of the legal AI company Harvey who shares how lawyers are starting to work with AI."
+  },
+  "vidalthi": {
+    "name": "Thibaut Vidal",
+    "handle": "vidalthi",
+    "avatar": "/media/avatars/vidalthi.jpg",
+    "categories": [
+      "logistics"
+    ],
+    "why": "A professor of operations research who works on vehicle routing and shares open challenges, such as planning debris removal by spacecraft fleets."
+  },
+  "drjimfan": {
+    "name": "Jim Fan",
+    "handle": "DrJimFan",
+    "avatar": "/media/avatars/drjimfan.jpg",
+    "categories": [
+      "logistics"
+    ],
+    "why": "NVIDIA's robotics research director, who posts videos of robot models doing dexterous tasks such as lab experiments.",
+    "group": "lab-researchers"
+  },
+  "chelseabfinn": {
+    "name": "Chelsea Finn",
+    "handle": "chelseabfinn",
+    "avatar": "/media/avatars/chelseabfinn.jpg",
+    "categories": [
+      "logistics"
+    ],
+    "why": "A Stanford professor and robotics co-founder who shares research on robots that learn new tasks quickly."
+  },
+  "svlevine": {
+    "name": "Sergey Levine",
+    "handle": "svlevine",
+    "avatar": "/media/avatars/svlevine.jpg",
+    "categories": [
+      "logistics"
+    ],
+    "why": "A Berkeley professor and robotics co-founder who shares research on robot foundation models that improve themselves."
+  },
+  "simonw": {
+    "name": "Simon Willison",
+    "handle": "simonw",
+    "avatar": "/media/avatars/simonw.jpg",
+    "categories": [
+      "software"
+    ],
+    "why": "The co-creator of Django, who tests new AI models hands-on and shares practical tools and honest impressions."
+  },
+  "steipete": {
+    "name": "Peter Steinberger",
+    "handle": "steipete",
+    "avatar": "/media/avatars/steipete.png",
+    "categories": [
+      "software"
+    ],
+    "why": "A veteran developer who builds with AI coding agents and explains what new model abilities make possible."
+  },
+  "jeremyphoward": {
+    "name": "Jeremy Howard",
+    "handle": "jeremyphoward",
+    "avatar": "/media/avatars/jeremyphoward.jpg",
+    "categories": [
+      "software",
+      "models"
+    ],
+    "why": "The fast.ai co-founder, who gives candid first impressions of new AI coding models and practical tips."
+  },
+  "hamelhusain": {
+    "name": "Hamel Husain",
+    "handle": "HamelHusain",
+    "avatar": "/media/avatars/hamelhusain.jpg",
+    "categories": [
+      "software"
+    ],
+    "why": "An engineer focused on evaluating AI systems, who shares practical advice on testing whether AI products actually work."
+  },
+  "emollick": {
+    "name": "Ethan Mollick",
+    "handle": "emollick",
+    "avatar": "/media/avatars/emollick.jpg",
+    "categories": [
+      "work"
+    ],
+    "why": "A Wharton professor who tests new AI tools on real work and explains what the results mean for jobs and productivity."
+  },
+  "danshipper": {
+    "name": "Dan Shipper",
+    "handle": "danshipper",
+    "avatar": "/media/avatars/danshipper.jpg",
+    "categories": [
+      "work"
+    ],
+    "why": "The CEO of Every, who publishes hands-on 'vibe checks' of new AI tools for everyday work."
   },
   "kieranklaassen": {
     "name": "Kieran Klaassen",
     "handle": "kieranklaassen",
-    "avatar": "/media/avatars/kieranklaassen.jpg"
+    "avatar": "/media/avatars/kieranklaassen.jpg",
+    "categories": [
+      "work",
+      "creative"
+    ],
+    "why": "A builder and musician at Every who shows creative uses of AI, such as AI listening to his piano and composing strings."
+  },
+  "alliekmiller": {
+    "name": "Allie K. Miller",
+    "handle": "alliekmiller",
+    "avatar": "/media/avatars/alliekmiller.jpg",
+    "categories": [
+      "work"
+    ],
+    "why": "An AI business advisor who shares practical, upbeat examples of people using AI at work and at home."
+  },
+  "natolambert": {
+    "name": "Nathan Lambert",
+    "handle": "natolambert",
+    "avatar": "/media/avatars/natolambert.jpg",
+    "categories": [
+      "models"
+    ],
+    "why": "An open-model researcher who writes clear monthly roundups of new open AI models."
+  },
+  "rasbt": {
+    "name": "Sebastian Raschka",
+    "handle": "rasbt",
+    "avatar": "/media/avatars/rasbt.jpg",
+    "categories": [
+      "models"
+    ],
+    "why": "An ML engineer and author who explains how new AI models work, with charts and hands-on tests."
+  },
+  "fofrai": {
+    "name": "fofr",
+    "handle": "fofrAI",
+    "avatar": "/media/avatars/fofrai.jpg",
+    "categories": [
+      "models",
+      "creative"
+    ],
+    "why": "A DeepMind creative technologist who shares playful image and video experiments with new models.",
+    "group": "lab-researchers"
+  },
+  "thom_wolf": {
+    "name": "Thomas Wolf",
+    "handle": "Thom_Wolf",
+    "avatar": "/media/avatars/thom_wolf.jpg",
+    "categories": [
+      "models"
+    ],
+    "why": "A Hugging Face co-founder who shares open AI and robotics projects, such as small robots learning to grasp objects."
+  },
+  "neuro_kim": {
+    "name": "Kim Stachenfeld (neurokim.bsky.social)",
+    "handle": "neuro_kim",
+    "avatar": "/media/avatars/neuro_kim.jpg",
+    "categories": [
+      "biology"
+    ],
+    "why": "A DeepMind research scientist and Columbia neuroscience professor who shares work on AI that helps explain how brains and decisions work.",
+    "group": "lab-researchers"
+  },
+  "polynoamial": {
+    "name": "Noam Brown",
+    "handle": "polynoamial",
+    "avatar": "/media/avatars/polynoamial.jpg",
+    "categories": [
+      "models"
+    ],
+    "why": "An OpenAI reasoning researcher who shares new model abilities and argues AI can help people expand their own understanding.",
+    "group": "lab-researchers"
+  },
+  "sebastienbubeck": {
+    "name": "Sebastien Bubeck",
+    "handle": "SebastienBubeck",
+    "avatar": "/media/avatars/sebastienbubeck.jpg",
+    "categories": [
+      "math"
+    ],
+    "why": "An OpenAI researcher who shares AI progress on math problems and argues scientists everywhere should have access to top AI.",
+    "group": "lab-researchers"
+  },
+  "pushmeet": {
+    "name": "Pushmeet Kohli",
+    "handle": "pushmeet",
+    "avatar": "/media/avatars/pushmeet.jpg",
+    "categories": [
+      "biology"
+    ],
+    "why": "A DeepMind VP who announces AI-for-science releases such as AlphaFold Kinome and CellGemma.",
+    "group": "lab-researchers"
+  },
+  "denny_zhou": {
+    "name": "Denny Zhou",
+    "handle": "denny_zhou",
+    "avatar": "/media/avatars/denny_zhou.jpg",
+    "categories": [
+      "models",
+      "math"
+    ],
+    "why": "A researcher who founded Google's reasoning team and shares sharp observations about AI reasoning and math.",
+    "group": "lab-researchers"
+  },
+  "tim_dettmers": {
+    "name": "Tim Dettmers",
+    "handle": "Tim_Dettmers",
+    "avatar": "/media/avatars/tim_dettmers.jpg",
+    "categories": [
+      "models",
+      "medicine"
+    ],
+    "why": "The creator of bitsandbytes and an Ai2 research scientist who shares open-model work, including a synthetic hospital for testing medical AI.",
+    "group": "lab-researchers"
+  },
+  "guillaumelample": {
+    "name": "Guillaume Lample @ NeurIPS 2024",
+    "handle": "GuillaumeLample",
+    "avatar": "/media/avatars/guillaumelample.jpg",
+    "categories": [
+      "models",
+      "physics"
+    ],
+    "why": "Mistral's chief scientist, who shares model releases including a physics model that speeds up crash simulations.",
+    "group": "lab-researchers"
+  },
+  "mattdeitke": {
+    "name": "Matt Deitke",
+    "handle": "mattdeitke",
+    "avatar": "/media/avatars/mattdeitke.jpg",
+    "categories": [
+      "models"
+    ],
+    "why": "A Meta AI researcher who shares open-weight model releases and demos.",
+    "group": "lab-researchers"
+  },
+  "giffmana": {
+    "name": "Lucas Beyer (bl16)",
+    "handle": "giffmana",
+    "avatar": "/media/avatars/giffmana.jpg",
+    "categories": [
+      "models"
+    ],
+    "why": "A vision researcher at Meta who posts candid, hands-on tests and commentary on new AI models.",
+    "group": "lab-researchers"
+  },
+  "alexwei_": {
+    "name": "Alexander Wei",
+    "handle": "alexwei_",
+    "avatar": "/media/avatars/alexwei_.jpg",
+    "categories": [
+      "math",
+      "models"
+    ],
+    "why": "An OpenAI reasoning researcher who shares AI math results, such as a short AI proof of a long-standing conjecture.",
+    "group": "lab-researchers"
+  },
+  "lilianweng": {
+    "name": "Lilian Weng",
+    "handle": "lilianweng",
+    "avatar": "/media/avatars/lilianweng.jpg",
+    "categories": [
+      "models"
+    ],
+    "why": "An OpenAI researcher known for long, clear explainers on how AI models work.",
+    "group": "lab-researchers"
+  },
+  "pairedwith_p7": {
+    "name": "Jake Schneider",
+    "handle": "PairedWith_P7",
+    "avatar": "/media/avatars/pairedwith_p7.jpg",
+    "categories": [
+      "accessibility"
+    ],
+    "why": "Jake Schneider has ALS and posts upbeat first-hand accounts of living with a Neuralink brain implant, including using AI to build apps he controls by thought."
+  },
+  "cyborg21": {
+    "name": "Kenneth Shock",
+    "handle": "Cyborg21",
+    "avatar": "/media/avatars/cyborg21.jpg",
+    "categories": [
+      "accessibility",
+      "creative"
+    ],
+    "why": "Kenneth Shock lives with ALS and a brain implant and makes AI-assisted country music videos, describing AI as his instrument. His bio says 'ALS sucks, my life doesn't.'"
+  },
+  "neuranova9": {
+    "name": "Audrey Crews",
+    "handle": "NeuraNova9",
+    "avatar": "/media/avatars/neuranova9.jpg",
+    "categories": [
+      "accessibility",
+      "creative"
+    ],
+    "why": "Audrey Crews, paralyzed for over 20 years, creates art with her brain-computer interface and shares how the implant helps her with daily tasks."
+  },
+  "bcidesign": {
+    "name": "Alex Conley",
+    "handle": "Bcidesign",
+    "avatar": "/media/avatars/bcidesign.jpg",
+    "categories": [
+      "accessibility"
+    ],
+    "why": "Alex Conley uses his Neuralink implant to design CAD parts that he then 3D prints, and to drive his wheelchair by thought."
+  },
+  "redpony": {
+    "name": "Chris Dyer",
+    "handle": "redpony",
+    "avatar": "/media/avatars/redpony.jpg",
+    "categories": [
+      "accessibility"
+    ],
+    "why": "Chris Dyer leads DeepMind work on AI for sign languages and announced the first general-purpose sign-language-to-text model, which powers ASL input on Android.",
+    "group": "lab-researchers"
+  },
+  "sergeystavisky": {
+    "name": "Sergey Stavisky",
+    "handle": "SergeyStavisky",
+    "avatar": "/media/avatars/sergeystavisky.jpg",
+    "categories": [
+      "accessibility",
+      "medicine"
+    ],
+    "why": "Sergey Stavisky builds brain-computer interfaces that restore speech, and shares striking results such as 0% word error rate on a random word list."
+  },
+  "willettneuro": {
+    "name": "Frank Willett",
+    "handle": "WillettNeuro",
+    "avatar": "/media/avatars/willettneuro.jpg",
+    "categories": [
+      "accessibility",
+      "medicine"
+    ],
+    "why": "Frank Willett studies brain-computer interfaces for communication and recently published a 20-year look at BCI performance in Nature Medicine."
+  },
+  "tapobhat": {
+    "name": "Tapomayukh \"Tapo\" Bhattacharjee",
+    "handle": "TapoBhat",
+    "avatar": "/media/avatars/tapobhat.jpg",
+    "categories": [
+      "accessibility"
+    ],
+    "why": "Tapo Bhattacharjee builds assistive and caregiving robots, including work on robots that know when not to help, and co-organizes a robotic caregiving competition."
+  },
+  "zackbshapiro": {
+    "name": "Zack Shapiro",
+    "handle": "zackbshapiro",
+    "avatar": "/media/avatars/zackbshapiro.jpg",
+    "categories": [
+      "law"
+    ],
+    "why": "Zack Shapiro calls himself an AI-native lawyer and writes practical posts on how lawyers and clients should work with AI."
+  },
+  "ryancarson": {
+    "name": "Ryan Carson",
+    "handle": "ryancarson",
+    "avatar": "/media/avatars/ryancarson.jpg",
+    "categories": [
+      "law",
+      "software"
+    ],
+    "why": "Ryan Carson is building Untangle, an AI product for family law, and shares how he runs the company with AI agents."
+  },
+  "sergioservantez": {
+    "name": "Sergio Servantez",
+    "handle": "SergioServantez",
+    "avatar": "/media/avatars/sergioservantez.jpg",
+    "categories": [
+      "law"
+    ],
+    "why": "Sergio Servantez researches legal reasoning in language models and released OpenExempt, a benchmark for legal reasoning."
+  },
+  "pieterbecking": {
+    "name": "Pieter Becking",
+    "handle": "pieterbecking",
+    "avatar": "/media/avatars/pieterbecking.jpg",
+    "categories": [
+      "logistics"
+    ],
+    "why": "Pieter Becking builds robots for zero-touch logistics and posts hands-on progress with an optimistic view that robots will improve lives by automating supply chains."
+  },
+  "lee_redden": {
+    "name": "Lee Redden",
+    "handle": "lee_redden",
+    "avatar": "/media/avatars/lee_redden.jpg",
+    "categories": [
+      "logistics"
+    ],
+    "why": "Lee Redden builds delivery robots for the last 50 feet of package delivery and shares field results from real deliveries."
+  },
+  "jmahl42": {
+    "name": "Jeff Mahler",
+    "handle": "jmahl42",
+    "avatar": "/media/avatars/jmahl42.jpg",
+    "categories": [
+      "logistics"
+    ],
+    "why": "Jeff Mahler shares practical lessons from deploying AI robots that sort and pack parcels in the supply chain, including an agent that solved a production problem in about 10 hours."
+  },
+  "samanfarid": {
+    "name": "Saman Farid",
+    "handle": "samanfarid",
+    "avatar": "/media/avatars/samanfarid.jpg",
+    "categories": [
+      "logistics",
+      "work"
+    ],
+    "why": "Saman Farid runs a fleet of robots in about 150 American factories and writes about robots building 'a world of abundance'."
+  },
+  "prof_g": {
+    "name": "prof-g",
+    "handle": "prof_g",
+    "avatar": "/media/avatars/prof_g.jpg",
+    "categories": [
+      "math"
+    ],
+    "why": "Robert Ghrist is a mathematician, illustrator and animator who teaches AI mathematics and just released a book, Mathematics of Machine Intelligence, with openly optimistic posts about explaining math with new tools."
+  },
+  "stephen_wolfram": {
+    "name": "Stephen Wolfram",
+    "handle": "stephen_wolfram",
+    "avatar": "/media/avatars/stephen_wolfram.jpg",
+    "categories": [
+      "math",
+      "physics"
+    ],
+    "why": "Stephen Wolfram writes long, curious threads on AI and mathematics, computation and physics."
+  },
+  "tivadardanka": {
+    "name": "Tivadar Danka",
+    "handle": "TivadarDanka",
+    "avatar": "/media/avatars/tivadardanka.jpg",
+    "categories": [
+      "math"
+    ],
+    "why": "Tivadar Danka makes the math behind machine learning understandable for everyone, with roadmaps and explainers."
+  },
+  "getjonwithit": {
+    "name": "Jonathan Gorard",
+    "handle": "getjonwithit",
+    "avatar": "/media/avatars/getjonwithit.jpg",
+    "categories": [
+      "math",
+      "physics"
+    ],
+    "why": "Jonathan Gorard works on math and physics and shares detailed, enthusiastic results of AI solving applied math and physics problems."
+  },
+  "suryaganguli": {
+    "name": "Surya Ganguli",
+    "handle": "SuryaGanguli",
+    "avatar": "/media/avatars/suryaganguli.jpg",
+    "categories": [
+      "physics"
+    ],
+    "why": "Surya Ganguli works on the physics of learning and neural computation, and shares theory papers on how neural networks generalize and remember."
+  },
+  "james_y_zou": {
+    "name": "James Zou",
+    "handle": "james_y_zou",
+    "avatar": "/media/avatars/james_y_zou.jpg",
+    "categories": [
+      "biology",
+      "medicine"
+    ],
+    "why": "James Zou builds AI tools for science and health, including Paperclip for searching research papers and models of how cells change."
+  },
+  "nc_frey": {
+    "name": "Nathan C. Frey",
+    "handle": "nc_frey",
+    "avatar": "/media/avatars/nc_frey.jpg",
+    "categories": [
+      "biology",
+      "medicine"
+    ],
+    "why": "Nathan Frey leads drug discovery research at Anthropic and announced Claude agents finding a new CRISPR-like enzyme in Anthropic's biology lab.",
+    "group": "lab-researchers"
+  },
+  "drmichaellevin": {
+    "name": "Michael Levin",
+    "handle": "drmichaellevin",
+    "avatar": "/media/avatars/drmichaellevin.jpg",
+    "categories": [
+      "biology"
+    ],
+    "why": "Michael Levin studies intelligence in biological, artificial and hybrid systems and shares work on Anthrobots and life-inspired machine intelligence."
+  },
+  "moalquraishi": {
+    "name": "Mohammed AlQuraishi",
+    "handle": "MoAlQuraishi",
+    "avatar": "/media/avatars/moalquraishi.jpg",
+    "categories": [
+      "biology"
+    ],
+    "why": "Mohammed AlQuraishi works on machine learning for biomolecules and the open OpenFold models, and tests how well new AI models predict protein structures."
+  },
+  "diesol": {
+    "name": "Dave Clark",
+    "handle": "Diesol",
+    "avatar": "/media/avatars/diesol.jpg",
+    "categories": [
+      "creative"
+    ],
+    "why": "Dave Clark is a filmmaker building AI film and worldbuilding tools at Promise, and shares cinematic AI shots and thoughts on the artist's role."
+  },
+  "jasonzada": {
+    "name": "Jason Zada",
+    "handle": "jasonzada",
+    "avatar": "/media/avatars/jasonzada.jpg",
+    "categories": [
+      "creative"
+    ],
+    "why": "Jason Zada is an Emmy-winning director working with AI, building storytelling tools and defending filmmakers who use AI."
+  },
+  "kavanthekid": {
+    "name": "Kavan",
+    "handle": "Kavanthekid",
+    "avatar": "/media/avatars/kavanthekid.jpg",
+    "categories": [
+      "creative"
+    ],
+    "why": "Kavan makes an AI-created original series, The Chronicles of Bone, and shares episodes and behind-the-scenes looks."
+  },
+  "openai": {
+    "name": "OpenAI",
+    "handle": "OpenAI",
+    "avatar": "/media/avatars/openai.jpg"
   },
   "gakonst": {
     "name": "Georgios Konstantopoulos",
@@ -18,11 +836,6 @@
     "name": "Romain Huet",
     "handle": "romainhuet",
     "avatar": "/media/avatars/romainhuet.jpg"
-  },
-  "jxnlco": {
-    "name": "jason",
-    "handle": "jxnlco",
-    "avatar": "/media/avatars/jxnlco.jpg"
   },
   "0xfflock": {
     "name": "Dmitriy Kovalenko",
@@ -54,40 +867,15 @@
     "handle": "keremk",
     "avatar": "/media/avatars/keremk.jpg"
   },
-  "second_bassoon": {
-    "name": "Monique Pryce",
-    "handle": "second_bassoon",
-    "avatar": "/media/avatars/second_bassoon.jpg"
-  },
-  "eliott__mogenet": {
-    "name": "Eliott Mogenet",
-    "handle": "eliott__mogenet",
-    "avatar": "/media/avatars/eliott__mogenet.jpg"
-  },
   "h4nkdog": {
     "name": "Hank",
     "handle": "h4nkdog",
     "avatar": "/media/avatars/h4nkdog.jpg"
   },
-  "danshipper": {
-    "name": "Dan Shipper",
-    "handle": "danshipper",
-    "avatar": "/media/avatars/danshipper.jpg"
-  },
   "kiri_engine_app": {
     "name": "KIRI Engine - 3D Scanner App",
     "handle": "KIRI_Engine_App",
     "avatar": "/media/avatars/kiri_engine_app.jpg"
-  },
-  "thesteveway": {
-    "name": "Steve Way",
-    "handle": "thesteveway",
-    "avatar": "/media/avatars/thesteveway.jpg"
-  },
-  "stevenstrogatz": {
-    "name": "Steven Strogatz",
-    "handle": "stevenstrogatz",
-    "avatar": "/media/avatars/stevenstrogatz.jpg"
   },
   "googledeepmind": {
     "name": "Google DeepMind",
@@ -100,14 +888,9 @@
     "avatar": "/media/avatars/anthropicai.jpg"
   },
   "roker_51": {
-    "name": "Longshot\u300b\ud83c\udfaf",
+    "name": "Longshot》🎯",
     "handle": "Roker_51",
     "avatar": "/media/avatars/roker_51.jpg"
-  },
-  "astro_nolan": {
-    "name": "Nolan Koblischke",
-    "handle": "astro_nolan",
-    "avatar": "/media/avatars/astro_nolan.jpg"
   },
   "vishalsingh2972": {
     "name": "Vishal Singh",
@@ -134,11 +917,6 @@
     "handle": "GeminiApp",
     "avatar": "/media/avatars/geminiapp.png"
   },
-  "neuro_kim": {
-    "name": "Kim Stachenfeld (neurokim.bsky.social)",
-    "handle": "neuro_kim",
-    "avatar": "/media/avatars/neuro_kim.jpg"
-  },
   "openaidevs": {
     "name": "OpenAI Developers",
     "handle": "OpenAIDevs",
@@ -148,10 +926,5 @@
     "name": "Quanta Magazine",
     "handle": "QuantaMagazine",
     "avatar": "/media/avatars/quantamagazine.jpg"
-  },
-  "pjaccetturo": {
-    "name": "PJ Ace",
-    "handle": "PJaccetturo",
-    "avatar": "/media/avatars/pjaccetturo.jpg"
   }
 }

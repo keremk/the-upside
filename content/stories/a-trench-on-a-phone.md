@@ -9,7 +9,7 @@ hero:
   creditUrl: "https://x.com/VraserX/status/2125881278037938439"
   kind: photo
 category: work
-summary: "A World War I trench on a phone. The 10th-grade role is inferred."
+summary: "A class can walk a World War I trench on a phone."
 whatHappened: |
   On 26 November 2026, an account posted: "I built an entire interactive WWI lesson for my 10th graders with GPT-6.2 Astra," and linked a page called Westfront 1916. The lesson, as described, lets students walk through a 3D trench on their phones, examine objects in a dugout, and use historical sources to piece together life on the Western Front.
 

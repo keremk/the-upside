@@ -9,7 +9,7 @@ hero:
   creditUrl: "https://x.com/GoogleDeepMind/status/2131403865073274908"
   kind: photo
 category: physics
-summary: "Models to reroute power around overloaded lines. Tests were simulations."
+summary: "New models look for a way around an overloaded power line."
 whatHappened: |
   On 11 December 2026, Google DeepMind introduced CANOS-PST and CANOS-Switch. The lab describes them as physics-grounded models that look for ways to send electricity around overloaded lines, in milliseconds, using hardware already on the grid. In simulations they were orders of magnitude faster than conventional methods.
 

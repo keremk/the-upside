@@ -24,6 +24,21 @@ export function profilesInCategory(slug: CategorySlug): Profile[] {
     .sort(byName);
 }
 
+/** Field pages show a short row: primary field first, then the most specific notes. */
+export function fieldPreview(slug: CategorySlug, limit = 6): Profile[] {
+  const people = listed().filter((profile) => profile.categories?.includes(slug));
+  return [...people]
+    .sort((a, b) => {
+      const aPrimary = a.categories?.[0] === slug ? 1 : 0;
+      const bPrimary = b.categories?.[0] === slug ? 1 : 0;
+      if (aPrimary !== bPrimary) return bPrimary - aPrimary;
+      const substance = (b.why?.length ?? 0) - (a.why?.length ?? 0);
+      if (substance !== 0) return substance;
+      return byName(a, b);
+    })
+    .slice(0, limit);
+}
+
 export function labResearchers(): Profile[] {
   return listed()
     .filter((profile) => profile.group === "lab-researchers")

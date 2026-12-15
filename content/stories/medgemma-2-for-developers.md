@@ -9,7 +9,7 @@ hero:
   creditUrl: "https://x.com/GoogleDeepMind/status/2128536778009108496"
   kind: photo
 category: medicine
-summary: "MedGemma 2, an open health model. A model card was not opened."
+summary: "MedGemma 2 is an open model people can build health apps on."
 whatHappened: |
   Google DeepMind posted that MedGemma 2 is its most advanced multimodal open model for health AI developers. The research file describes it as built on Gemma 4, and as a model that helps teams build apps with clinical oversight: apps that pull from authorized patient records and cite care guidelines a clinician can verify.
 

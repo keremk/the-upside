@@ -9,7 +9,7 @@ hero:
   creditUrl: "https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/"
   kind: photo
 category: math
-summary: "AI-assisted claims on famous problems, including abc, are still under review."
+summary: "AI-assisted proofs are landing on famous problems, including the abc conjecture."
 whatHappened: |
   Quanta Magazine, on 11 December, laid out a run of announcements. An editor's note on 14 December added one more. They are claims. Mathematicians are still reading them.
 

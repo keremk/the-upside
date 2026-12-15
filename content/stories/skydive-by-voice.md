@@ -3,7 +3,14 @@ title: "Skydive: run a computer by talking to it"
 date: "2026-12-14"
 status: published
 category: accessibility
-summary: "Talk to a Mac and it clicks for you. Mac-only, and not everywhere."
+hero:
+  image: /media/stories/skydive-by-voice.jpg
+  alt: "Steve Way on a laptop, editing a video while Skydive is open beside the timeline, from OpenAI's film with Danny Kurtzman and Steve Way."
+  credit: "OpenAI"
+  creditUrl: "https://openai.com/index/meet-skydive/"
+  kind: photo
+  focus: left
+summary: "Talk to your computer, and it clicks, types, and edits the video with you."
 whatHappened: |
   OpenAI launched Skydive in the ChatGPT Mac app on 14 December 2026. You tell it what you want by speaking or typing, and it clicks, types, and navigates apps. OpenAI says it turns words into actions, and that it is over 10 times faster than ChatGPT's existing computer use.
 

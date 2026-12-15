@@ -10,7 +10,7 @@ hero:
   kind: photo
   focus: center
 category: biology
-summary: "A model mapped a protein in hours, OpenAI says. The paper was not opened."
+summary: "A model drew a protein's shape in hours."
 whatHappened: |
   OpenAI posted that GPT-6.2 Astra wrote its own software to analyze raw cryo-electron microscopy images into a 3D map of a protein in hours. The post says that analysis usually takes weeks. With Ligo Biosciences, OpenAI says it built CryoAnalysisBench, a benchmark of 100 cryo-EM tasks.
 

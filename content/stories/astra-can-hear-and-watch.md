@@ -3,6 +3,12 @@ title: "GPT-6.3 Astra can finally hear and watch"
 date: "2026-12-11"
 status: published
 category: models
+hero:
+  image: /media/stories/astra-can-hear-and-watch.jpg
+  alt: "Kieran Klaassen at a microphone beside a screen of piano and string waveforms, from his post about GPT-6.3 Astra."
+  credit: "Kieran Klaassen on X"
+  creditUrl: "https://x.com/kieranklaassen/status/2131499602310472147"
+  kind: photo
 summary: "GPT-6.3 Astra takes in sound and motion, and people used it on music."
 whatHappened: |
   OpenAI released GPT-6.3 Astra and described it as a new flagship model. The launch page says that, for the first time, Astra can perceive motion and sound directly, and that it can process sound as tokens rather than relying on a transcript or a still frame. The same page describes a tennis rally whose ball path was reconstructed in 3D by listening for racket hits and watching the ball.

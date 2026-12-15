@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import type { Story } from "../lib/schema.ts";
 import { getCategory } from "../../site.config.ts";
+import { CoverPlate } from "./cover-plate.tsx";
 
 export function StoryCard({ story }: { story: Story }) {
   const category = getCategory(story.category);
@@ -13,7 +14,7 @@ export function StoryCard({ story }: { story: Story }) {
         {story.hero?.image ? (
           <img src={story.hero.image} alt="" style={{ objectPosition: position }} />
         ) : (
-          <span className="frame-fallback" style={{ background: category?.color }} />
+          <CoverPlate title={story.title} color={category?.color ?? "#1a1410"} />
         )}
         {story.hero?.credit ? <span className="shot-credit">{story.hero.credit}</span> : null}
       </span>
