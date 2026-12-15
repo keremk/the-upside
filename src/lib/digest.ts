@@ -1,0 +1,56 @@
+import { addUtcDays } from "./dates.ts";
+
+export type DatedItem = {
+  date: string;
+  slug: string;
+};
+
+export type DayGroup<T> = {
+  date: string;
+  items: T[];
+};
+
+export type WeekWindow = {
+  start: string;
+  end: string;
+};
+
+export type EditionSplit<T extends DatedItem> = {
+  lead: T | null;
+  days: DayGroup<T>[];
+  earlier: T[];
+  window: WeekWindow | null;
+};
+
+/** Seven days ending on the newest story, so a quiet week still has a digest. */
+export function weekWindow(anchorIso: string): WeekWindow {
+  return { start: addUtcDays(anchorIso, -6), end: anchorIso };
+}
+
+export function groupByDay<T extends DatedItem>(items: T[]): DayGroup<T>[] {
+  const groups = new Map<string, T[]>();
+  for (const item of items) {
+    const list = groups.get(item.date) ?? [];
+    list.push(item);
+    groups.set(item.date, list);
+  }
+  return [...groups.entries()]
+    .sort((a, b) => b[0].localeCompare(a[0]))
+    .map(([date, grouped]) => ({ date, items: grouped }));
+}
+
+/**
+ * The newest story is the lead. The rest of that seven-day window is the
+ * daily digest. Older stories fall into "earlier" so nothing is dropped.
+ */
+export function splitEdition<T extends DatedItem>(stories: readonly T[]): EditionSplit<T> {
+  if (stories.length === 0) {
+    return { lead: null, days: [], earlier: [], window: null };
+  }
+  const lead = stories[0];
+  const window = weekWindow(lead.date);
+  const rest = stories.slice(1);
+  const inWeek = rest.filter((story) => story.date >= window.start && story.date <= window.end);
+  const earlier = rest.filter((story) => story.date < window.start);
+  return { lead, days: groupByDay(inWeek), earlier, window };
+}
