@@ -1,0 +1,25 @@
+// The `the-upside` Worker. Deployed only from this machine with
+// `pnpm deploy:production`. There is no staging site. Review on this laptop
+// with `pnpm dev`, then deploy.
+//
+// theupside.ai is not on this account yet. The hostname lives in site.config.ts
+// (`domain`). Uncomment the routes line when the domain is attached. The
+// pattern string must keep matching that value; `pnpm validate` checks it.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "the-upside",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-11-10",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  // "routes": [{ "pattern": "theupside.ai", "custom_domain": true }],
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "drop-trailing-slash"
+  },
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "invocation_logs": true, "head_sampling_rate": 1 }
+  }
+}

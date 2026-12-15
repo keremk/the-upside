@@ -1,0 +1,157 @@
+{
+  "openai": {
+    "name": "OpenAI",
+    "handle": "OpenAI",
+    "avatar": "/media/avatars/openai.jpg"
+  },
+  "kieranklaassen": {
+    "name": "Kieran Klaassen",
+    "handle": "kieranklaassen",
+    "avatar": "/media/avatars/kieranklaassen.jpg"
+  },
+  "gakonst": {
+    "name": "Georgios Konstantopoulos",
+    "handle": "gakonst",
+    "avatar": "/media/avatars/gakonst.jpg"
+  },
+  "romainhuet": {
+    "name": "Romain Huet",
+    "handle": "romainhuet",
+    "avatar": "/media/avatars/romainhuet.jpg"
+  },
+  "jxnlco": {
+    "name": "jason",
+    "handle": "jxnlco",
+    "avatar": "/media/avatars/jxnlco.jpg"
+  },
+  "0xfflock": {
+    "name": "Dmitriy Kovalenko",
+    "handle": "0xfflock",
+    "avatar": "/media/avatars/0xfflock.jpg"
+  },
+  "sound4movement": {
+    "name": "Michael Wall",
+    "handle": "sound4movement",
+    "avatar": "/media/avatars/sound4movement.jpg"
+  },
+  "ailker": {
+    "name": "ilker",
+    "handle": "ailker",
+    "avatar": "/media/avatars/ailker.jpg"
+  },
+  "gokayfem": {
+    "name": "gokaygokay",
+    "handle": "gokayfem",
+    "avatar": "/media/avatars/gokayfem.jpg"
+  },
+  "earthtojake": {
+    "name": "Jake Fitzgerald",
+    "handle": "earthtojake",
+    "avatar": "/media/avatars/earthtojake.jpg"
+  },
+  "keremk": {
+    "name": "keremk",
+    "handle": "keremk",
+    "avatar": "/media/avatars/keremk.jpg"
+  },
+  "second_bassoon": {
+    "name": "Monique Pryce",
+    "handle": "second_bassoon",
+    "avatar": "/media/avatars/second_bassoon.jpg"
+  },
+  "eliott__mogenet": {
+    "name": "Eliott Mogenet",
+    "handle": "eliott__mogenet",
+    "avatar": "/media/avatars/eliott__mogenet.jpg"
+  },
+  "h4nkdog": {
+    "name": "Hank",
+    "handle": "h4nkdog",
+    "avatar": "/media/avatars/h4nkdog.jpg"
+  },
+  "danshipper": {
+    "name": "Dan Shipper",
+    "handle": "danshipper",
+    "avatar": "/media/avatars/danshipper.jpg"
+  },
+  "kiri_engine_app": {
+    "name": "KIRI Engine - 3D Scanner App",
+    "handle": "KIRI_Engine_App",
+    "avatar": "/media/avatars/kiri_engine_app.jpg"
+  },
+  "thesteveway": {
+    "name": "Steve Way",
+    "handle": "thesteveway",
+    "avatar": "/media/avatars/thesteveway.jpg"
+  },
+  "stevenstrogatz": {
+    "name": "Steven Strogatz",
+    "handle": "stevenstrogatz",
+    "avatar": "/media/avatars/stevenstrogatz.jpg"
+  },
+  "googledeepmind": {
+    "name": "Google DeepMind",
+    "handle": "GoogleDeepMind",
+    "avatar": "/media/avatars/googledeepmind.jpg"
+  },
+  "anthropicai": {
+    "name": "Anthropic",
+    "handle": "AnthropicAI",
+    "avatar": "/media/avatars/anthropicai.jpg"
+  },
+  "roker_51": {
+    "name": "Longshot\u300b\ud83c\udfaf",
+    "handle": "Roker_51",
+    "avatar": "/media/avatars/roker_51.jpg"
+  },
+  "astro_nolan": {
+    "name": "Nolan Koblischke",
+    "handle": "astro_nolan",
+    "avatar": "/media/avatars/astro_nolan.jpg"
+  },
+  "vishalsingh2972": {
+    "name": "Vishal Singh",
+    "handle": "vishalsingh2972",
+    "avatar": "/media/avatars/vishalsingh2972.jpg"
+  },
+  "vraserx": {
+    "name": "VraserX e/acc",
+    "handle": "VraserX",
+    "avatar": "/media/avatars/vraserx.jpg"
+  },
+  "kling_ai": {
+    "name": "Kling AI",
+    "handle": "Kling_ai",
+    "avatar": "/media/avatars/kling_ai.jpg"
+  },
+  "pika_labs": {
+    "name": "Pika",
+    "handle": "pika_labs",
+    "avatar": "/media/avatars/pika_labs.jpg"
+  },
+  "geminiapp": {
+    "name": "Google Gemini",
+    "handle": "GeminiApp",
+    "avatar": "/media/avatars/geminiapp.png"
+  },
+  "neuro_kim": {
+    "name": "Kim Stachenfeld (neurokim.bsky.social)",
+    "handle": "neuro_kim",
+    "avatar": "/media/avatars/neuro_kim.jpg"
+  },
+  "openaidevs": {
+    "name": "OpenAI Developers",
+    "handle": "OpenAIDevs",
+    "avatar": "/media/avatars/openaidevs.jpg"
+  },
+  "quantamagazine": {
+    "name": "Quanta Magazine",
+    "handle": "QuantaMagazine",
+    "avatar": "/media/avatars/quantamagazine.jpg"
+  },
+  "pjaccetturo": {
+    "name": "PJ Ace",
+    "handle": "PJaccetturo",
+    "avatar": "/media/avatars/pjaccetturo.jpg"
+  }
+}

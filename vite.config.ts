@@ -1,0 +1,90 @@
+import { spawnSync } from "node:child_process";
+import path from "node:path";
+import { cloudflare } from "@cloudflare/vite-plugin";
+import react from "@vitejs/plugin-react";
+import { defineConfig, type Plugin } from "vite";
+import { contentPlugin } from "./vite.content.ts";
+
+/**
+ * Static-asset `_headers` (Workers static assets apply it). The CSP allows
+ * scripts only from this site, styles and fonts from Google Fonts, YouTube
+ * and Vimeo embeds, and https images (stories may point at an https hero).
+ * There is no analytics endpoint.
+ */
+function staticHeaders(): Plugin {
+  const csp = [
+    "default-src 'self'",
+    "script-src 'self'",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src https://fonts.gstatic.com",
+    "img-src 'self' data: https:",
+    "frame-src https://www.youtube-nocookie.com https://player.vimeo.com",
+    "connect-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ].join("; ");
+  const all = [
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: strict-origin-when-cross-origin",
+    "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
+    "Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()",
+    `Content-Security-Policy: ${csp}`,
+  ];
+  const source = [
+    "/*",
+    ...all.map((header) => `  ${header}`),
+    "/assets/*",
+    "  Cache-Control: public, max-age=31536000, immutable",
+    "/feed.xml",
+    "  Content-Type: application/rss+xml; charset=utf-8",
+    "  Cache-Control: public, max-age=3600",
+    "",
+  ].join("\n");
+  return {
+    name: "upside:static-headers",
+    apply: "build",
+    generateBundle() {
+      if (this.environment?.name !== "client") return;
+      this.emitFile({ type: "asset", fileName: "_headers", source });
+    },
+  };
+}
+
+/** Writes one HTML file per route into the client build, plus feed, sitemap, and robots. */
+function prerender(): Plugin {
+  let done = false;
+  return {
+    name: "upside:prerender",
+    apply: "build",
+    closeBundle() {
+      if (this.environment?.name !== "client" || done) return;
+      done = true;
+      const root = this.environment.config.root;
+      const outDir = path.resolve(root, this.environment.config.build.outDir);
+      const result = spawnSync(process.execPath, ["scripts/prerender.mjs", outDir], {
+        cwd: root,
+        stdio: "inherit",
+      });
+      if (result.status !== 0) {
+        throw new Error("Prerender failed");
+      }
+    },
+  };
+}
+
+export default defineConfig(({ command, mode }) => {
+  const devServer = command === "serve" && mode === "development";
+  return {
+    plugins: [
+      contentPlugin(),
+      staticHeaders(),
+      react(),
+      cloudflare({ configPath: devServer ? "./wrangler.dev.jsonc" : "./wrangler.jsonc" }),
+      prerender(),
+    ],
+    server: { port: 5190, strictPort: true, host: true },
+    preview: { port: 5190, strictPort: true, host: true },
+  };
+});

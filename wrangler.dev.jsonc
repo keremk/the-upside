@@ -1,0 +1,14 @@
+// Dev only (`pnpm dev`). Unknown paths fall through to index.html so the
+// client router can open /stories and /people before they have been prerendered.
+// Production uses wrangler.jsonc (real HTML files and a real 404).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "the-upside",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-11-10",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  }
+}

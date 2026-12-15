@@ -1,0 +1,11 @@
+// www.theupside.ai -> theupside.ai (301). Deployed with `pnpm deploy:www`.
+// The target hostname is `domain` in site.config.ts (worker/www.ts reads it).
+// Uncomment the route when that domain is on this account.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "the-upside-www",
+  "main": "./worker/www.ts",
+  "compatibility_date": "2026-11-10",
+  "workers_dev": true,
+  // "routes": [{ "pattern": "www.theupside.ai", "custom_domain": true }]
+}

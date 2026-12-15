@@ -1,0 +1,24 @@
+# Supply-chain settings, the same as Previously (and Renku Studio).
+# See Previously plan 0001, "Supply-Chain Settings", before changing any of these.
+# linux is listed with darwin and win32 so `pnpm check` can run on Linux too.
+blockExoticSubdeps: true
+minimumReleaseAge: 10080
+minimumReleaseAgeExclude: []
+minimumReleaseAgeStrict: true
+minimumReleaseAgeIgnoreMissingTime: false
+trustLockfile: false
+verifyDepsBeforeRun: warn
+allowBuilds:
+  core-js: false # postinstall only prints a funding banner
+  core-js-pure: false # postinstall only prints a funding banner
+  esbuild: true
+  workerd: false
+
+supportedArchitectures:
+  os:
+    - darwin
+    - win32
+    - linux
+  cpu:
+    - arm64
+    - x64
