@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import editionFile from "../content/edition.json" with { type: "json" };
+import { bentoColumns, bentoRole } from "../src/lib/bento.ts";
 import { weekWindow, splitEdition } from "../src/lib/digest.ts";
 import { aggregatePeople } from "../src/lib/people.ts";
 import { buildRss } from "../src/lib/rss.ts";
@@ -27,6 +28,7 @@ describe("stories", () => {
     assert.equal(stories.some((story) => story.slug === "a-gemini-agent-rolls-out"), false);
     assert.ok(stories.every((story) => story.status === "published"));
     assert.ok(stories.every((story) => story.sources.length >= 1));
+    assert.ok(stories.every((story) => story.status !== "published" || Boolean(story.hero?.image)));
     assert.ok(stories.every((story) => !story.hero?.image || (story.hero.credit && story.hero.creditUrl)));
     assert.ok(stories.some((story) => story.sources.some((source) => source.type === "x" && source.text)));
     assert.ok(stories.some((story) => story.people.length > 0));
@@ -49,6 +51,34 @@ describe("stories", () => {
     );
   });
 
+  it("rejects a published story with an empty hero", () => {
+    const result = storySchema.safeParse({
+      title: "A title that is long enough",
+      date: "2026-12-15",
+      status: "published",
+      category: "math",
+      summary: "A summary that is definitely long enough to pass the minimum length check.",
+      whatHappened: "What happened, written out in enough detail that a reader could follow it without a glossary.",
+      whyItMatters: "Why it matters, written for someone who does not work in the field and still wants the point.",
+      sources: [{ type: "other", title: "A source", url: "https://example.com/story" }],
+    });
+    assert.equal(result.success, false);
+  });
+
+  it("lets a draft ship without a hero image", () => {
+    const result = storySchema.safeParse({
+      title: "A title that is long enough",
+      date: "2026-12-15",
+      status: "draft",
+      category: "math",
+      summary: "A summary that is definitely long enough to pass the minimum length check.",
+      whatHappened: "What happened, written out in enough detail that a reader could follow it without a glossary.",
+      whyItMatters: "Why it matters, written for someone who does not work in the field and still wants the point.",
+      sources: [{ type: "other", title: "A source", url: "https://example.com/story" }],
+    });
+    assert.equal(result.success, true);
+  });
+
   it("rejects a story with no sources", () => {
     const result = storySchema.safeParse({
       title: "A title that is long enough",
@@ -61,6 +91,47 @@ describe("stories", () => {
       sources: [],
     });
     assert.equal(result.success, false);
+  });
+});
+
+describe("week bento", () => {
+  function fills(count: number): boolean {
+    const occupied: boolean[][] = [];
+    const ensure = (row: number) => {
+      while (occupied.length <= row) occupied.push(Array.from({ length: 12 }, () => false));
+    };
+    const free = (row: number, column: number, width: number, height: number) => {
+      if (column + width > 12) return false;
+      for (let y = 0; y < height; y += 1) {
+        ensure(row + y);
+        for (let x = 0; x < width; x += 1) {
+          if (occupied[row + y]?.[column + x]) return false;
+        }
+      }
+      return true;
+    };
+    for (let index = 0; index < count; index += 1) {
+      const role = bentoRole(index, count);
+      const width = bentoColumns(role);
+      const height = role === "feature" ? 2 : 1;
+      let placed = false;
+      for (let row = 0; !placed; row += 1) {
+        ensure(row);
+        for (let column = 0; column < 12; column += 1) {
+          if (!free(row, column, width, height)) continue;
+          for (let y = 0; y < height; y += 1) {
+            for (let x = 0; x < width; x += 1) occupied[row + y]![column + x] = true;
+          }
+          placed = true;
+          break;
+        }
+      }
+    }
+    return occupied.every((row) => row.every(Boolean));
+  }
+
+  it("fills every 12-column row for the counts a week can hold", () => {
+    for (let count = 1; count <= 18; count += 1) assert.equal(fills(count), true, `count ${count}`);
   });
 });
 

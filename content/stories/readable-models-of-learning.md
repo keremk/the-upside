@@ -9,7 +9,7 @@ hero:
   creditUrl: "https://x.com/GoogleDeepMind/status/2125286866496671873"
   kind: photo
 category: biology
-summary: "DataDIVER finds short readable models of learning. Not a new paper."
+summary: "DataDIVER searches for short models of how people learn."
 whatHappened: |
   A preprint posted to bioRxiv on 18 May 2026, by Kasenberg, Castro, Eckstein, and colleagues at Google DeepMind, presents DataDIVER. The authors describe it as a general approach for automatically discovering computational models from data. The models are short computer programs, optimized both to fit the data and to be simple enough for a scientist to read. The preprint covers human and animal learning, including decision data.
 

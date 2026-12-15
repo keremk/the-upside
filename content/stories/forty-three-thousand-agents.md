@@ -9,7 +9,7 @@ hero:
   creditUrl: "https://www.anthropic.com/institute/scaling-agents"
   kind: photo
 category: software
-summary: "Set against about 5,300 employees. These are the lab's own figures."
+summary: "Anthropic ran 43,000 agents at once, beside a staff of about 5,300."
 whatHappened: |
   On 15 December 2026 the Anthropic Institute published figures on how the company uses its own agents. By October 2026, about 43,000 agents were running at once, compared with about 5,300 employees. The post says agents author over 90 percent of the changes merged into the main codebase, and that code merged per contributor per day in the second quarter of 2026 was about eight times the pre-2025 average.
 

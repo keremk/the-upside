@@ -9,7 +9,7 @@ hero:
   creditUrl: "https://x.com/gokayfem/status/2132273580880633868"
   kind: photo
 category: creative
-summary: "Creators turned songs into short programs. Not an OpenAI math claim."
+summary: "Creators turned songs and scenes into short programs you can read."
 whatHappened: |
   Several creators posted compact programs they say GPT-6.3 Astra helped them write.
 

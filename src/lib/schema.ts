@@ -159,6 +159,14 @@ export const storySchema = z
     people: z.array(personSchema).default([]),
   })
   .superRefine((story, ctx) => {
+    if (story.status === "published" && !story.hero?.image) {
+      ctx.addIssue({
+        code: "custom",
+        message:
+          "A published story needs a hero image of the work, or a drawn cover. A flat color is not a hero.",
+        path: ["hero"],
+      });
+    }
     const seen = new Set<string>();
     story.people.forEach((person, index) => {
       const key = person.handle.toLowerCase();

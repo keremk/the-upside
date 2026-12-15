@@ -10,7 +10,7 @@ hero:
   kind: photo
   focus: left
 category: work
-summary: "Describe an app, and an agent builds it. Most of 30,000 are not engineers."
+summary: "Staff at Uber describe an app, and an agent builds it, including people who are not engineers."
 whatHappened: |
   On 10 December 2026, Uber's engineering blog, in a post by Jason Varbedian, described Vibe, an internal platform. Any employee describes an app. An agent plans it, builds it, tests it, and deploys it. Uber says more than 30,000 apps have been built, most of them by people who are not engineers.
 

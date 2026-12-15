@@ -149,7 +149,7 @@ Sort order is date descending, then `originalDate` descending, then title. The h
 
 The people page groups directory entries from `content/profiles.json`. A profile stays an avatar lookup until it has `categories` (field slugs) and/or `group: lab-researchers`, plus a `why` of 40–320 characters. Empty groups are omitted. Story pages still list the `people` on that story. Avatars are files under `public/media/avatars`.
 
-`hero.image` must exist on disk when it starts with `/` (`public` + that path). Do not use a company logo or a wordmark as the hero. Use a figure from the work, a photo, or the product in use. If none of those exists, omit `hero` and the card uses the field color. `hero.videoUrl` must be a YouTube or Vimeo URL. The page shows a play button, then the embed.
+A published story needs `hero.image`. The file must exist on disk when the path starts with `/` (`public` + that path). Do not use a company logo or a wordmark as the hero. Use a figure from the work, a photo, or the product in use. If none of those exists, save a drawn cover (a pattern or illustration with the headline) and set `kind: generated`. A flat field color is not a hero. `hero.videoUrl` must be a YouTube or Vimeo URL. The page shows a play button, then the embed. Card summaries say what is exciting. Caveats stay in the story body.
 
 For the day-to-day rules an agent should follow when adding a story, see [docs/adding-stories.md](docs/adding-stories.md).
 

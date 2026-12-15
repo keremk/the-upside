@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { bentoClass, bentoRole } from "../lib/bento.ts";
 import { formatSpan } from "../lib/dates.ts";
 import { splitEdition } from "../lib/digest.ts";
 import { edition } from "../lib/edition.ts";
@@ -6,6 +7,7 @@ import type { Story } from "../lib/schema.ts";
 import { fieldRails, getCategory, type CategorySlug } from "../../site.config.ts";
 import { EditorsNote } from "./editors-note.tsx";
 import { CategoryPeople } from "./category-people.tsx";
+import { CoverPlate } from "./cover-plate.tsx";
 import { StoryCard } from "./story-card.tsx";
 
 export function Edition({
@@ -60,9 +62,9 @@ export function Edition({
                   : null}
               </p>
             </div>
-            <div className="bento">
+            <div className={week.length % 2 === 1 ? "bento odd" : "bento"}>
               {week.map((story, index) => (
-                <div key={story.slug} className={index % 3 === 0 ? "bento-item feature" : "bento-item"}>
+                <div key={story.slug} className={bentoClass(bentoRole(index, week.length))}>
                   <StoryCard story={story} />
                 </div>
               ))}
@@ -91,7 +93,7 @@ function Lead({ story }: { story: Story }) {
         {story.hero?.image ? (
           <img src={story.hero.image} alt={story.hero.alt ?? ""} style={{ objectPosition: position }} fetchPriority="high" />
         ) : (
-          <span className="frame-fallback" style={{ background: category?.color }} />
+          <CoverPlate title={story.title} color={category?.color ?? "#1a1410"} />
         )}
         {story.hero?.credit ? <span className="shot-credit">{story.hero.credit}</span> : null}
       </Link>

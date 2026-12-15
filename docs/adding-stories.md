@@ -8,7 +8,7 @@ Read the stories already in `content/stories` before writing. They are the patte
 
 The Upside picks the optimistic side on purpose, and says so. It reports AI put to a concrete good a non-specialist can see: a map of a cell, a lesson, a tool someone can use, a proof a mathematician can check. It exists because that upside rarely gets covered. It does not cover doom, even to rebut it. The about page is the full note. Do not add a story whose point is a risk, a loss, or a warning, and do not add an incremental product rollout that reads as a company promotion.
 
-Optimistic does not mean impressed. If the system was slow, wrong some of the time, company-reported, a simulation, a creator's demo, or a proof other people are still reading, that sentence stays in the story. A good thing with the boundary sanded off is an advertisement. Card summaries are short on purpose, and the caveat has to survive a two-line clamp.
+Optimistic does not mean impressed. If the system was slow, wrong some of the time, company-reported, a simulation, a creator's demo, or a proof other people are still reading, that sentence stays in the story body. A good thing with the boundary sanded off is an advertisement. The card summary is the exciting line. The caveat lives in what happened and why it matters.
 
 ## The lead
 
@@ -37,7 +37,7 @@ Create `content/stories/{slug}.md`.
 
 ## The story itself
 
-`summary` is the card hook and the big italic sentence on the story page. 40–360 characters. Say what happened and the limit.
+`summary` is the card hook and the big italic sentence on the story page. 40–360 characters. Say what is exciting, in plain words. Put the caveat in the story body. A teaser that leads with "not a paper" or "not available everywhere" reads as a disclaimer, not a story.
 
 `whatHappened` and `whyItMatters` are the story. At least 80 characters each. Markdown is rendered (paragraphs and lists). Write for someone who does not work in the field. Name the people and the place. Say what was measured. Do not invent a number.
 
@@ -45,10 +45,11 @@ Anything after the closing `---` is optional notes. Most stories do not need it.
 
 ## Hero
 
-Use a picture of the work: a figure from the research, a photo, or the product in use.
+Use a picture of the work: a figure from the research, a photo, or the product in use. A published story has to include `hero.image`. `pnpm check` rejects an empty hero.
 
-- Never use a company logo, an app icon, or a wordmark. A giant mark should not fill the card. If the only image is a logo, omit `hero`. The card then uses the field color.
+- Never use a company logo, an app icon, or a wordmark. A giant mark should not fill the card. If the only image is a logo, do not use it.
 - Prefer a still from the cited post or a figure from the research, not a branded title card.
+- If the sources have no usable picture, draw a cover: a pattern or illustration with the headline, saved under `public/media/stories`, with `kind: generated`. A flat field color is not a hero.
 - Save it at `public/media/stories/{slug}.jpg` (or `.png` / `.svg`) and set `hero.image` to `/media/stories/{slug}.jpg`.
 - `alt`, `credit`, and `creditUrl` are required with an image. The reader should be able to see where the picture came from.
 - `kind: photo` for a picture from the source. `kind: generated` only when the sources have no usable picture. Say that in the alt text. The one drawn cover in the set is `a-second-set-of-ears`.
