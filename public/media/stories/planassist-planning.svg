@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-hidden="true">
+  <defs>
+    <pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="4" r="0.7" fill="#1a1410" opacity="0.09"/>
+      <circle cx="11" cy="13" r="0.55" fill="#1a1410" opacity="0.06"/>
+    </pattern>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1a1410" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="1000" fill="#f3eee4"/>
+  <rect width="1600" height="1000" fill="url(#grain)"/>
+  <rect width="28" height="1000" fill="#2c4a72"/>
+  <circle cx="1280" cy="160" r="220" fill="#2c4a72" opacity="0.08"/>
+  <circle cx="240" cy="860" r="160" fill="#2c4a72" opacity="0.06"/>
+  
+  <g filter="url(#soft)">
+    <rect x="140" y="220" width="700" height="560" rx="20" fill="#fffdf8" stroke="#1a1410" stroke-width="4"/>
+  </g>
+  <path d="M280 680 V420 H520 V300 H700 V680 Z" fill="#f6d7b8" stroke="#1a1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M500 680 V470 H760 V680" fill="none" stroke="#2c4a72" stroke-width="6" stroke-dasharray="14 10"/>
+  <rect x="560" y="500" width="70" height="70" fill="none" stroke="#2c4a72" stroke-width="4"/>
+  <path d="M300 300 L400 200 L500 300" fill="#c4b4a4" stroke="#1a1410" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="340" y="500" width="80" height="110" fill="#fffdf8" stroke="#1a1410" stroke-width="4"/>
+  <g filter="url(#soft)">
+    <rect x="960" y="200" width="480" height="600" rx="18" fill="#fffdf8" stroke="#1a1410" stroke-width="4"/>
+  </g>
+  <rect x="1020" y="270" width="280" height="22" rx="6" fill="#e7dfd2"/>
+  <rect x="1020" y="360" width="36" height="36" rx="8" fill="#2c4a72"/>
+  <path d="M1028 378 l8 8 16-18" fill="none" stroke="#fffdf8" stroke-width="4" stroke-linecap="round"/>
+  <rect x="1080" y="368" width="260" height="16" rx="6" fill="#e7dfd2"/>
+  <rect x="1020" y="440" width="36" height="36" rx="8" fill="#2c4a72"/>
+  <path d="M1028 458 l8 8 16-18" fill="none" stroke="#fffdf8" stroke-width="4" stroke-linecap="round"/>
+  <rect x="1080" y="448" width="220" height="16" rx="6" fill="#e7dfd2"/>
+  <rect x="1020" y="520" width="36" height="36" rx="8" fill="#fffdf8" stroke="#1a1410" stroke-width="3"/>
+  <rect x="1080" y="528" width="240" height="16" rx="6" fill="#e7dfd2"/>
+  <rect x="1020" y="640" width="340" height="28" rx="8" fill="#d9cfc2"/>
+  <rect x="1020" y="640" width="150" height="28" rx="8" fill="#2c4a72"/>
+
+</svg>
