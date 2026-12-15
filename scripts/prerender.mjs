@@ -37,7 +37,7 @@ try {
   fs.writeFileSync(path.join(outDir, "robots.txt"), mod.robots());
 
   const home = fs.readFileSync(path.join(outDir, "index.html"), "utf8");
-  if (!home.includes("We know this paper is one-sided.")) {
+  if (!home.includes("I pick the optimistic side of AI.")) {
     throw new Error("Homepage prerender is missing the honesty note.");
   }
   if (!home.includes('data-prerender="true"')) {

@@ -6,7 +6,7 @@
  * Extensionless HTML misses get the prerendered 404 page with a 404 status.
  * `html_handling` redirects `/404.html` to `/404`, so the fetch follows that.
  * Local preview does not apply `not_found_handling` before the Worker; this is
- * what serves the paper's 404. Other misses stay a small JSON 404.
+ * what serves the 404 page. Other misses stay a small JSON 404.
  */
 import { notFound, withSecurityHeaders } from "./http.ts";
 

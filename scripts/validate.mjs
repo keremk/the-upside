@@ -4,13 +4,29 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { siteConfig } from "../site.config.ts";
-import { loadAllStories } from "./load-stories.ts";
+import editionFile from "../content/edition.json" with { type: "json" };
 import profiles from "../content/profiles.json" with { type: "json" };
+import { siteConfig } from "../site.config.ts";
+import { editionSchema, profileSchema } from "../src/lib/schema.ts";
+import { visibleStories } from "../src/lib/story-logic.ts";
+import { loadAllStories } from "./load-stories.ts";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 
-loadAllStories();
+const stories = loadAllStories();
+const editionParsed = editionSchema.safeParse(editionFile);
+if (!editionParsed.success) {
+  const details = editionParsed.error.issues.map((issue) => issue.message).join("\n");
+  console.error(`Invalid content/edition.json\n${details}`);
+  process.exit(1);
+}
+const lead = visibleStories(stories).find((story) => story.slug === editionParsed.data.lead);
+if (!lead) {
+  console.error(
+    `content/edition.json lead "${editionParsed.data.lead}" must be the slug of a published story.`,
+  );
+  process.exit(1);
+}
 
 const directory = profiles;
 for (const [key, profile] of Object.entries(directory)) {
@@ -18,8 +34,16 @@ for (const [key, profile] of Object.entries(directory)) {
     console.error(`Profile key "${key}" must be lowercase.`);
     process.exit(1);
   }
-  if (!profile.avatar?.startsWith("/")) {
-    console.error(`Profile @${key} is missing an avatar path.`);
+  const parsed = profileSchema.safeParse(profile);
+  if (!parsed.success) {
+    const details = parsed.error.issues
+      .map((issue) => `${issue.path.join(".") || "profile"}: ${issue.message}`)
+      .join("\n");
+    console.error(`Invalid profile @${key}\n${details}`);
+    process.exit(1);
+  }
+  if (parsed.data.handle.toLowerCase() !== key) {
+    console.error(`Profile key "${key}" must match handle @${parsed.data.handle}.`);
     process.exit(1);
   }
   const file = path.join(root, "public", profile.avatar);

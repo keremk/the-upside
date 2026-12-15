@@ -2,12 +2,6 @@
 title: "Skydive: run a computer by talking to it"
 date: "2026-12-14"
 status: published
-hero:
-  image: /media/stories/skydive-by-voice.png
-  alt: "OpenAI graphic: the word Skydive beside a glowing cloud-shaped mark on a blue field."
-  credit: "OpenAI"
-  creditUrl: "https://openai.com/index/meet-skydive/"
-  kind: photo
 category: accessibility
 summary: "Talk to a Mac and it clicks for you. Mac-only, and not everywhere."
 whatHappened: |

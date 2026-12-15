@@ -1,10 +1,11 @@
 import { Link } from "react-router";
 import { formatSpan } from "../lib/dates.ts";
 import { splitEdition } from "../lib/digest.ts";
+import { edition } from "../lib/edition.ts";
 import type { Story } from "../lib/schema.ts";
 import { fieldRails, getCategory, type CategorySlug } from "../../site.config.ts";
 import { EditorsNote } from "./editors-note.tsx";
-import { EmailSignup } from "./email-signup.tsx";
+import { CategoryPeople } from "./category-people.tsx";
 import { StoryCard } from "./story-card.tsx";
 
 export function Edition({
@@ -17,11 +18,12 @@ export function Edition({
   mode: "home" | "field";
 }) {
   const filtered = active ? stories.filter((story) => story.category === active) : stories;
-  const edition = splitEdition(filtered);
+  const split = splitEdition(stories, edition.lead);
   const category = active ? getCategory(active) : undefined;
-  const week = edition.days.flatMap((day) => day.items);
+  const week = split.days.flatMap((day) => day.items);
+  const rails = stories.filter((story) => story.slug !== split.lead?.slug);
 
-  if (mode === "field") {
+  if (mode === "field" && active) {
     return (
       <div className="wrap field-page">
         <header className="field-intro">
@@ -29,14 +31,11 @@ export function Edition({
           <h1>{category?.label}</h1>
           <p>{category?.description}</p>
         </header>
+        <CategoryPeople category={active} />
         {filtered.length === 0 ? (
-          <p className="empty-field">Nothing in this field yet. The other fields are on the front page.</p>
+          <p className="empty-field">Nothing in this field yet.</p>
         ) : (
-          <div className="field-grid">
-            {filtered.map((story) => (
-              <StoryCard key={story.slug} story={story} />
-            ))}
-          </div>
+          <Rail id="field-stories" label="Stories" stories={filtered} />
         )}
       </div>
     );
@@ -46,14 +45,14 @@ export function Edition({
     <>
       <EditorsNote showingSamples={stories.some((story) => story.status === "sample")} />
       <div className="wrap home">
-        {edition.lead ? <Lead story={edition.lead} /> : null}
+        {split.lead ? <Lead story={split.lead} /> : null}
 
         {week.length > 0 ? (
           <section className="block" aria-labelledby="week-heading">
             <div className="block-head">
               <h2 id="week-heading">This week</h2>
               <p>
-                {edition.window
+                {split.window
                   ? formatSpan(
                       week.reduce((earliest, story) => (story.date < earliest ? story.date : earliest), week[0].date),
                       week[0].date,
@@ -72,14 +71,11 @@ export function Edition({
         ) : null}
 
         {fieldRails.map((rail) => {
-          const items = stories.filter((story) => rail.slugs.includes(story.category));
+          const items = rails.filter((story) => rail.slugs.includes(story.category));
           if (items.length === 0) return null;
           return <Rail key={rail.id} id={rail.id} label={rail.label} stories={items} />;
         })}
-
-        {edition.earlier.length > 0 ? <Rail id="earlier" label="Earlier" stories={edition.earlier} /> : null}
       </div>
-      <EmailSignup />
     </>
   );
 }
@@ -94,7 +90,9 @@ function Lead({ story }: { story: Story }) {
       <Link to={`/stories/${story.slug}`} className="lead-media">
         {story.hero?.image ? (
           <img src={story.hero.image} alt={story.hero.alt ?? ""} style={{ objectPosition: position }} fetchPriority="high" />
-        ) : null}
+        ) : (
+          <span className="frame-fallback" style={{ background: category?.color }} />
+        )}
         {story.hero?.credit ? <span className="shot-credit">{story.hero.credit}</span> : null}
       </Link>
       <div className="lead-copy">
@@ -124,7 +122,7 @@ function Rail({ id, label, stories }: { id: string; label: string; stories: read
           {stories.length} {stories.length === 1 ? "story" : "stories"}
         </p>
       </div>
-      <div className="rail" tabIndex={0} aria-label={`${label} stories`}>
+      <div className="rail" tabIndex={0} aria-label={`${label}, newest first`}>
         {stories.map((story) => (
           <StoryCard key={story.slug} story={story} />
         ))}

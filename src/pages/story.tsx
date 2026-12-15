@@ -110,7 +110,7 @@ export function StoryPage() {
 
         {related.length > 0 ? (
           <section className="more" aria-labelledby="more-stories">
-            <h2 id="more-stories">More from the paper</h2>
+            <h2 id="more-stories">More stories</h2>
             <div className="more-grid">
               {related.map((item) => (
                 <StoryCard key={item.slug} story={item} />

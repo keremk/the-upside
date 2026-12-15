@@ -1,8 +1,8 @@
 # The Upside
 
-A public, visual-first paper for the hopeful half of AI news. Mainstream reporting already spends its time on job losses, attacks, extinction odds, and data centers. This one does not. It explains developments a non-specialist can use, says out loud that the choice is one-sided, and points each story at the original X post, paper, or person.
+A public, visual-first site for the optimistic side of AI news. The upside rarely gets covered. This site fills that void, says which side it picks, explains developments a non-specialist can use, and points each story at the original X post, research, or person.
 
-The stories in the repo today are the researched edition (18 published pieces). Where a claim is still under review, rests on a company's own post, or is a creator's demo, the story says so. `includeSamples` is false, so design samples stay hidden. Drafts are never shown.
+The stories in the repo today are the researched set (17 published pieces). Where a claim is still under review, rests on a company's own post, or is a creator's demo, the story says so. `includeSamples` is false, so design samples stay hidden. Drafts are never shown.
 
 ## Run
 
@@ -58,8 +58,9 @@ Security headers match the approach in Previously: a `_headers` file on the stat
 | Path | What |
 | --- | --- |
 | `site.config.ts` | Name, tagline, domain, field colors, homepage rails |
+| `content/edition.json` | Homepage lead slug. Must be a published story |
 | `content/stories` | One Markdown file per story |
-| `content/profiles.json` | Avatar lookup, keyed by lowercase X handle |
+| `content/profiles.json` | Avatar lookup, keyed by lowercase X handle. Optional `categories`, `group`, and `why` place someone in the directory |
 | `public/media` | Story images and avatars |
 | `src/` | React pages |
 | `worker/` | Asset Worker, plus `www.ts` for the apex redirect |
@@ -144,25 +145,23 @@ people:                        # default []
 
 Field colors live on those categories in `site.config.ts`. Homepage rails group them (Science, Health, Accessibility, Creativity, Work and software, New models). Law has a field page and no homepage rail until a story uses it.
 
-Sort order is date descending, then `originalDate` descending, then title. The newest story is the lead. "This week" is the seven days ending on that date, excluding the lead. Older stories go to Earlier.
+Sort order is date descending, then `originalDate` descending, then title. The homepage lead is the `lead` slug in `content/edition.json`, not automatically the newest file. "This week" is the seven days ending on the newest story, excluding that lead. Older stories are listed on each field page, newest first. They are not repeated in an Earlier row on the homepage.
 
-The people page aggregates `people[]` across visible stories, plus any X-source handle not already listed. The same handle keeps the longest `why`. Avatars come from `content/profiles.json`.
+The people page groups directory entries from `content/profiles.json`. A profile stays an avatar lookup until it has `categories` (field slugs) and/or `group: lab-researchers`, plus a `why` of 40–320 characters. Empty groups are omitted. Story pages still list the `people` on that story. Avatars are files under `public/media/avatars`.
 
-`hero.image` must exist on disk when it starts with `/` (`public` + that path). `hero.videoUrl` must be a YouTube or Vimeo URL. The page shows a play button, then the embed.
+`hero.image` must exist on disk when it starts with `/` (`public` + that path). Do not use a company logo or a wordmark as the hero. Use a figure from the work, a photo, or the product in use. If none of those exists, omit `hero` and the card uses the field color. `hero.videoUrl` must be a YouTube or Vimeo URL. The page shows a play button, then the embed.
 
 For the day-to-day rules an agent should follow when adding a story, see [docs/adding-stories.md](docs/adding-stories.md).
 
 ## Pages
 
-- `/` — honesty note, lead story, this week, field rails, earlier, email preview
+- `/` — one-line note, lead story, this week, field rails
 - `/stories/{slug}` — the story, sources, people, related stories
-- `/field/{category}` — one field
-- `/people` — X accounts cited in visible stories
-- `/about` — why this paper is one-sided
+- `/field/{category}` — one field, its stories newest first, and people in that field when any are listed
+- `/people` — people to follow, grouped by field, plus lab researchers
+- `/about` — why the site picks the optimistic side
 - `/feed.xml` — RSS
 - `/sitemap.xml`, `/robots.txt`
-
-The email form is a preview. Submitting it tells the reader nothing was saved and no mail was sent.
 
 ## Voice
 

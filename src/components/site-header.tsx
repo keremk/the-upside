@@ -1,10 +1,13 @@
+import { useState } from "react";
 import { Link } from "react-router";
 import { siteConfig } from "../../site.config.ts";
-import { SiteNav } from "./site-nav.tsx";
+import { FieldNav, SectionNav } from "./site-nav.tsx";
 import { SunMark } from "./sun-mark.tsx";
 import { ThemeToggle } from "./theme-toggle.tsx";
 
 export function SiteHeader({ editionLabel }: { editionLabel: string }) {
+  const [fieldsOpen, setFieldsOpen] = useState(false);
+
   return (
     <header className="site-header">
       <div className="wrap bar">
@@ -12,12 +15,17 @@ export function SiteHeader({ editionLabel }: { editionLabel: string }) {
           <SunMark size={26} />
           <span>{siteConfig.name}</span>
         </Link>
-        <SiteNav />
+        <SectionNav
+          fieldsOpen={fieldsOpen}
+          onToggleFields={() => setFieldsOpen((open) => !open)}
+          onNavigate={() => setFieldsOpen(false)}
+        />
         <div className="bar-tools">
           <p className="dateline">{editionLabel}</p>
           <ThemeToggle />
         </div>
       </div>
+      <FieldNav open={fieldsOpen} onNavigate={() => setFieldsOpen(false)} />
     </header>
   );
 }
