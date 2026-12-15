@@ -10,8 +10,7 @@ export function SiteFooter() {
           {siteConfig.name}
         </Link>
         <p className="footer-note">
-          {siteConfig.tagline} One-sided on purpose. The worries are well reported elsewhere. This is the missing half,
-          with the sources attached.
+          {siteConfig.tagline} The upside of AI rarely gets covered. Each story links the original sources.
         </p>
         <nav className="footer-links" aria-label="Footer">
           <Link to="/">Stories</Link>

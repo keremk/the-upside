@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import editionFile from "../content/edition.json" with { type: "json" };
 import { weekWindow, splitEdition } from "../src/lib/digest.ts";
 import { aggregatePeople } from "../src/lib/people.ts";
 import { buildRss } from "../src/lib/rss.ts";
-import { storySchema } from "../src/lib/schema.ts";
+import { editionSchema, profileSchema, storySchema } from "../src/lib/schema.ts";
 import { getVisibleStories, loadAllStories } from "../scripts/load-stories.ts";
 import { isListed } from "../src/lib/story-logic.ts";
 import { toEmbedUrl } from "../src/lib/video.ts";
@@ -22,12 +23,19 @@ describe("stories", () => {
   const stories = loadAllStories();
 
   it("loads the researched edition", () => {
-    assert.equal(stories.length, 18);
+    assert.equal(stories.length, 17);
+    assert.equal(stories.some((story) => story.slug === "a-gemini-agent-rolls-out"), false);
     assert.ok(stories.every((story) => story.status === "published"));
     assert.ok(stories.every((story) => story.sources.length >= 1));
-    assert.ok(stories.every((story) => story.hero?.image && story.hero.credit && story.hero.creditUrl));
+    assert.ok(stories.every((story) => !story.hero?.image || (story.hero.credit && story.hero.creditUrl)));
     assert.ok(stories.some((story) => story.sources.some((source) => source.type === "x" && source.text)));
     assert.ok(stories.some((story) => story.people.length > 0));
+  });
+
+  it("uses the editor's published lead", () => {
+    const parsed = editionSchema.parse(editionFile);
+    const visible = getVisibleStories();
+    assert.ok(visible.some((story) => story.slug === parsed.lead && story.status === "published"));
   });
 
   it("hides drafts and can hide samples", () => {
@@ -70,6 +78,55 @@ describe("digest", () => {
       [["mid"]],
     );
     assert.equal(edition.earlier[0]?.slug, "old");
+  });
+
+  it("uses an editor lead that is not the newest story", () => {
+    const edition = splitEdition(
+      [
+        { slug: "new", date: "2026-12-15" },
+        { slug: "mid", date: "2026-12-12" },
+        { slug: "old", date: "2026-01-01" },
+      ],
+      "old",
+    );
+    assert.equal(edition.lead?.slug, "old");
+    assert.deepEqual(edition.window, weekWindow("2026-12-15"));
+    assert.deepEqual(
+      edition.days.flatMap((day) => day.items.map((item) => item.slug)),
+      ["new", "mid"],
+    );
+    assert.equal(edition.earlier.length, 0);
+  });
+});
+
+describe("profiles", () => {
+  it("requires a why when a profile is placed in the directory", () => {
+    const listed = profileSchema.safeParse({
+      name: "Ada Lovelace",
+      handle: "adalovelace",
+      avatar: "/media/avatars/adalovelace.jpg",
+      categories: ["math"],
+      group: "lab-researchers",
+      why: "Writes the notes this field actually uses, with the sources attached.",
+    });
+    assert.equal(listed.success, true);
+
+    const missingWhy = profileSchema.safeParse({
+      name: "Ada Lovelace",
+      handle: "adalovelace",
+      avatar: "/media/avatars/adalovelace.jpg",
+      categories: ["math"],
+    });
+    assert.equal(missingWhy.success, false);
+
+    const badGroup = profileSchema.safeParse({
+      name: "Ada Lovelace",
+      handle: "adalovelace",
+      avatar: "/media/avatars/adalovelace.jpg",
+      group: "celebrities",
+      why: "Writes the notes this field actually uses, with the sources attached.",
+    });
+    assert.equal(badGroup.success, false);
   });
 });
 

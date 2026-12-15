@@ -72,6 +72,46 @@ export const personSchema = z.strictObject({
   why: z.string().min(40).max(320),
 });
 
+export const profileGroups = ["lab-researchers"] as const;
+
+/** Avatar lookup, plus an optional directory entry. Omit categories and group for an avatar-only record. */
+export const profileSchema = z
+  .strictObject({
+    name: z.string().min(1),
+    handle,
+    avatar: z.string().regex(/^\//, "avatar must be a site path starting with /"),
+    categories: z.array(z.enum(categorySlugs)).min(1).optional(),
+    group: z.enum(profileGroups).optional(),
+    why: z.string().min(40).max(320).optional(),
+  })
+  .superRefine((profile, ctx) => {
+    if (profile.categories) {
+      const seen = new Set<string>();
+      profile.categories.forEach((category, index) => {
+        if (seen.has(category)) {
+          ctx.addIssue({
+            code: "custom",
+            message: `Duplicate category ${category}`,
+            path: ["categories", index],
+          });
+        }
+        seen.add(category);
+      });
+    }
+    const listed = Boolean(profile.categories?.length || profile.group);
+    if (listed && !profile.why) {
+      ctx.addIssue({
+        code: "custom",
+        message: "why is required when categories or group is set",
+        path: ["why"],
+      });
+    }
+  });
+
+export const editionSchema = z.strictObject({
+  lead: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "lead must be a story slug"),
+});
+
 export const heroSchema = z
   .strictObject({
     image: z.string().min(1).optional(),
@@ -135,6 +175,8 @@ export const storySchema = z
 
 export type Source = z.infer<typeof sourceSchema>;
 export type Person = z.infer<typeof personSchema>;
+export type ProfileRecord = z.infer<typeof profileSchema>;
+export type EditionFile = z.infer<typeof editionSchema>;
 export type Hero = z.infer<typeof heroSchema>;
 export type StoryFrontmatter = z.infer<typeof storySchema>;
 export type StoryStatus = StoryFrontmatter["status"];

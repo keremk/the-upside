@@ -4,11 +4,21 @@ This is the daily job: one new Markdown file in `content/stories`, committed to 
 
 Read the stories already in `content/stories` before writing. They are the pattern, including where they name a caveat.
 
-## What this paper is
+## What this site is
 
-The Upside is one-sided on purpose. It reports AI put to a concrete good a non-specialist can see: a map of a cell, a lesson, a tool someone can use, a proof a mathematician can check. It does not cover doom, even to rebut it. The about page explains that absence. Do not add a story whose point is a risk, a loss, or a warning.
+The Upside picks the optimistic side on purpose, and says so. It reports AI put to a concrete good a non-specialist can see: a map of a cell, a lesson, a tool someone can use, a proof a mathematician can check. It exists because that upside rarely gets covered. It does not cover doom, even to rebut it. The about page is the full note. Do not add a story whose point is a risk, a loss, or a warning, and do not add an incremental product rollout that reads as a company promotion.
 
-Hopeful does not mean impressed. If the system was slow, wrong some of the time, company-reported, a simulation, a creator's demo, or a proof other people are still reading, that sentence stays in the story. A good thing with the boundary sanded off is an advertisement. Card summaries are short on purpose, and the caveat has to survive a two-line clamp.
+Optimistic does not mean impressed. If the system was slow, wrong some of the time, company-reported, a simulation, a creator's demo, or a proof other people are still reading, that sentence stays in the story. A good thing with the boundary sanded off is an advertisement. Card summaries are short on purpose, and the caveat has to survive a two-line clamp.
+
+## The lead
+
+The homepage headline is not the newest file. Set it in `content/edition.json`:
+
+```json
+{ "lead": "alphafold-kinome" }
+```
+
+`lead` is a story slug. It must already exist and be published (`draft` and hidden samples fail `pnpm check`). Change this when the day's headline changes. Pick the story that best shows what AI can do. Do not lead with a company's internal headcount.
 
 Do not invent a source, a handle, a quotation, a status id, or a number. If you have a post but not its exact words, link the status URL and omit `text`. Quote posts accurately. Link the critique when there is one.
 
@@ -35,12 +45,13 @@ Anything after the closing `---` is optional notes. Most stories do not need it.
 
 ## Hero
 
-Every story should have one picture.
+Use a picture of the work: a figure from the research, a photo, or the product in use.
 
-- Prefer a still from the cited post or the announcement's own image.
+- Never use a company logo, an app icon, or a wordmark. A giant mark should not fill the card. If the only image is a logo, omit `hero`. The card then uses the field color.
+- Prefer a still from the cited post or a figure from the research, not a branded title card.
 - Save it at `public/media/stories/{slug}.jpg` (or `.png` / `.svg`) and set `hero.image` to `/media/stories/{slug}.jpg`.
 - `alt`, `credit`, and `creditUrl` are required with an image. The reader should be able to see where the picture came from.
-- `kind: photo` for a picture from the source. `kind: generated` only when the sources have no usable picture. Say that in the alt text. The one drawn cover in the edition is `a-second-set-of-ears`.
+- `kind: photo` for a picture from the source. `kind: generated` only when the sources have no usable picture. Say that in the alt text. The one drawn cover in the set is `a-second-set-of-ears`.
 - `focus` is `center`, `left`, or `top`. It only changes the crop.
 - A local path has to exist or the check fails. An `https://` URL is allowed when you cannot store the file.
 - `videoUrl` is optional and must be YouTube or Vimeo. `videoTitle` is required with it. Other hosts are rejected.
@@ -50,27 +61,34 @@ Every story should have one picture.
 At least one.
 
 - `x` — `url` is `https://x.com/{handle}/status/{id}` or a profile URL (`https://x.com/{handle}` or `twitter.com`). `handle` is the username without `@`, 1–15 letters, numbers, or underscores. `text` is the post's own words and is allowed only on a status URL. `posted` is optional, `YYYY-MM-DD`.
-- `paper` — `title`, `url`, `author`, `publication`.
-- `blog` — same fields as paper. Use it for a lab note or a university page.
+- `paper` — a research paper. `title`, `url`, `author`, `publication`.
+- `blog` — same required fields. Use it for a lab note or a university page.
 - `other` — `title` and `url`. `author` and `publication` optional. Use it for a news report or a critique.
 
 ## People
 
-`people` feeds `/people`. Each entry needs `name`, `handle`, and `why` (40–320 characters, specific, not praise). Handles may not repeat inside one story.
+`people` on a story are the accounts that story cites. Each entry needs `name`, `handle`, and `why` (40–320 characters, specific, not praise). Handles may not repeat inside one story. Only cite an account you have confirmed. Do not guess a handle from a person's name.
 
-The page also lists an X source whose handle is not in `people`, with a generic "Cited from a post…" note. Write the note yourself when you can. Only cite an account you have confirmed. Do not guess a handle from a person's name.
-
-If you have a profile image, add it to `content/profiles.json` under the lowercase handle and save the file at `public/media/avatars/{handle}.jpg`:
+The People page and the people row on a field page do not read that list. They read `content/profiles.json` entries that opt in:
 
 ```json
 "adalovelace": {
   "name": "Ada Lovelace",
   "handle": "adalovelace",
-  "avatar": "/media/avatars/adalovelace.jpg"
+  "avatar": "/media/avatars/adalovelace.jpg",
+  "categories": ["math"],
+  "group": "lab-researchers",
+  "why": "40–320 characters. Specific, not praise. Required when categories or group is set."
 }
 ```
 
-The check fails if that file is missing. A missing profile is allowed; the page shows a monogram.
+- `categories` is an array of field slugs (`math`, `biology`, and the rest). The person shows on those field pages (up to four) and under that field on `/people`.
+- `group` is optional. The only value today is `lab-researchers`: researchers at AI labs who share great work. They get their own section on `/people`.
+- Omit `categories` and `group` for an avatar-only record. Those records are not listed, and an empty section is hidden.
+- Do not invent people. Add a directory entry only when the editor has named that person.
+- The check fails if the avatar file is missing, a category slug is unknown, `group` is not `lab-researchers`, or `why` is missing on a listed person.
+
+A story can still cite someone who has no profile image. The story page shows a monogram. Save an avatar at `public/media/avatars/{handle}.jpg` when you have one, and key the profile by the lowercase handle.
 
 ## Before you commit
 

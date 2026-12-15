@@ -24,7 +24,7 @@ function ScrollToTop() {
 
 export function Layout() {
   const stories = getVisibleStories();
-  const editionLabel = stories[0] ? `Edition of ${formatDate(stories[0].date)}` : "Awaiting a first story";
+  const editionLabel = stories[0] ? formatDate(stories[0].date) : "Awaiting a first story";
 
   return (
     <>

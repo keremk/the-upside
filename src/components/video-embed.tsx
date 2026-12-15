@@ -25,7 +25,7 @@ export function VideoEmbed({ url, title }: { url: string; title: string }) {
         </button>
       )}
       <p className="video-note">
-        Film from the original source, not a production of this paper.{" "}
+        Film from the original source.{" "}
         <ExternalLink href={url}>Watch on the source site</ExternalLink>
       </p>
     </div>

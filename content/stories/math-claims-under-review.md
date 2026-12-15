@@ -21,9 +21,9 @@ whatHappened: |
 
   Andrew Sutherland at MIT checked the files. All 41 Alpöge statements pass his checks, and he writes that whether they say what was intended is a separate question. For OpenAI's abc family, 3 of 4 challenges pass. One fails because an instance and a proof do not match. There is also public argument about Lean code that is hard to read.
 whyItMatters: |
-  These problems have stood for decades, so a real proof would matter, and a file someone else can rerun is the hopeful part.
+  These problems have stood for decades, so a real proof would matter, and a file someone else can rerun is the part worth keeping.
 
-  A check confirms that a Lean file proves the sentence written in it. It does not confirm that the sentence is the famous theorem. Steven Strogatz asked whether the work might explain what the Riemann hypothesis is really about. That is a hope, not a proof. Until working mathematicians sign off, this paper will not call the problems solved.
+  A check confirms that a Lean file proves the sentence written in it. It does not confirm that the sentence is the famous theorem. Steven Strogatz asked whether the work might explain what the Riemann hypothesis is really about. That is a question, not a proof. Until working mathematicians sign off, this site will not call the problems solved.
 sources:
   - type: other
     title: "The AI avalanche continues to sweep over math"

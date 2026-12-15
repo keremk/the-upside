@@ -1,14 +1,14 @@
 /**
  * Site-wide settings. The publication name and the domain are these values.
- * Rename the paper here and the masthead, titles, feeds, and share cards follow.
+ * Rename the site here and the masthead, titles, feeds, and share cards follow.
  * The hostname lives only here. Wrangler route comments must match it;
  * `pnpm validate` checks that.
  */
 export const siteConfig = {
   name: "The Upside",
-  tagline: "The hopeful half of the record.",
+  tagline: "Optimistic on purpose.",
   description:
-    "A one-sided paper on purpose: careful, plain-language reports of AI being put to a good use, each one linked to its original sources. The worries are covered everywhere else. This is the missing half.",
+    "Plain-language reports of AI put to a good use, each one linked to its sources. The upside rarely gets covered. This site does, and it says which side it picks.",
   locale: "en-US",
   /**
    * Planned apex domain. It is not attached to Cloudflare yet.

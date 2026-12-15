@@ -1,5 +1,6 @@
 import { getCategory, getSiteUrl, isCategory, siteConfig } from "../../site.config.ts";
 import { getVisibleStories } from "./catalog.ts";
+import { edition } from "./edition.ts";
 import type { Story } from "./schema.ts";
 
 export type PageMeta = {
@@ -35,8 +36,9 @@ function storyTitle(story: Story): string {
 export function metaForPath(pathname: string): PageMeta {
   const path = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
   const stories = getVisibleStories();
-  const leadImage = stories[0]?.hero?.image;
-  const leadAlt = stories[0]?.hero?.alt;
+  const lead = stories.find((story) => story.slug === edition.lead) ?? stories[0];
+  const leadImage = lead?.hero?.image;
+  const leadAlt = lead?.hero?.alt;
 
   if (path === "/") {
     return {
@@ -53,7 +55,7 @@ export function metaForPath(pathname: string): PageMeta {
   if (path === "/about") {
     return {
       title: `Why this site exists · ${siteConfig.name}`,
-      description: `Why ${siteConfig.name} publishes only the hopeful half of AI news, and how every story points back to its sources.`,
+      description: `Why ${siteConfig.name} picks the optimistic side of AI, and how each story points back to its sources.`,
       path: "/about",
       image: leadImage ? abs(leadImage) : undefined,
       imageAlt: leadAlt,
@@ -65,7 +67,7 @@ export function metaForPath(pathname: string): PageMeta {
   if (path === "/people") {
     return {
       title: `People to follow · ${siteConfig.name}`,
-      description: `X accounts cited by ${siteConfig.name}, with a short note on why each feed is worth adding.`,
+      description: `People to follow on ${siteConfig.name}, grouped by field, including researchers at AI labs.`,
       path: "/people",
       image: leadImage ? abs(leadImage) : undefined,
       imageAlt: leadAlt,
@@ -123,7 +125,7 @@ export function metaForPath(pathname: string): PageMeta {
   }
 
   return {
-    title: `This page is not in the paper · ${siteConfig.name}`,
+    title: `This page is not on the site · ${siteConfig.name}`,
     description: `The link may be old, or the story may still be a draft. ${siteConfig.name} shows published stories.`,
     path,
     type: "website",

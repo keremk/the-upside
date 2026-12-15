@@ -40,16 +40,17 @@ export function groupByDay<T extends DatedItem>(items: T[]): DayGroup<T>[] {
 }
 
 /**
- * The newest story is the lead. The rest of that seven-day window is the
- * daily digest. Older stories fall into "earlier" so nothing is dropped.
+ * `leadSlug` is the editor's homepage headline. Stories are newest-first.
+ * The week is the seven days ending on the newest story, excluding the lead.
+ * Anything older is `earlier` (category pages list those; the homepage does not).
  */
-export function splitEdition<T extends DatedItem>(stories: readonly T[]): EditionSplit<T> {
+export function splitEdition<T extends DatedItem>(stories: readonly T[], leadSlug?: string): EditionSplit<T> {
   if (stories.length === 0) {
     return { lead: null, days: [], earlier: [], window: null };
   }
-  const lead = stories[0];
-  const window = weekWindow(lead.date);
-  const rest = stories.slice(1);
+  const lead = stories.find((story) => story.slug === leadSlug) ?? stories[0];
+  const window = weekWindow(stories[0].date);
+  const rest = stories.filter((story) => story.slug !== lead.slug);
   const inWeek = rest.filter((story) => story.date >= window.start && story.date <= window.end);
   const earlier = rest.filter((story) => story.date < window.start);
   return { lead, days: groupByDay(inWeek), earlier, window };

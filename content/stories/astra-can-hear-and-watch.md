@@ -2,12 +2,6 @@
 title: "GPT-6.3 Astra can finally hear and watch"
 date: "2026-12-11"
 status: published
-hero:
-  image: /media/stories/astra-can-hear-and-watch.jpg
-  alt: "OpenAI graphic for GPT-6.3 Astra: a dark field of blue points rising into a bright arc, with the words GPT-6.3 and Astra."
-  credit: "OpenAI"
-  creditUrl: "https://openai.com/index/introducing-gpt-6-3-astra/"
-  kind: photo
 category: models
 summary: "GPT-6.3 Astra takes in sound and motion, and people used it on music."
 whatHappened: |

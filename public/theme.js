@@ -9,6 +9,6 @@
       document.documentElement.dataset.theme = "dark";
     }
   } catch (e) {
-    /* the paper still reads in the default theme */
+    /* the site still reads in the default theme */
   }
 })();

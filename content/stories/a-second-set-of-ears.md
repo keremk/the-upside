@@ -4,7 +4,7 @@ date: "2026-12-11"
 status: published
 hero:
   image: /media/stories/a-second-set-of-ears.svg
-  alt: "A drawn cover of coral sound-waves on warm paper, made for this story because the post included no image."
+  alt: "A drawn cover of coral sound-waves on a warm ground, made for this story because the post included no image."
   credit: "Drawn for The Upside"
   creditUrl: "https://x.com/sound4movement/status/2131466762399162531"
   kind: generated
