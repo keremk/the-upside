@@ -4,6 +4,7 @@ import editionFile from "../content/edition.json" with { type: "json" };
 import { bentoColumns, bentoRole } from "../src/lib/bento.ts";
 import { weekWindow, splitEdition } from "../src/lib/digest.ts";
 import { aggregatePeople } from "../src/lib/people.ts";
+import { fieldPreview, labResearchers, profilesInCategory } from "../src/lib/profiles.ts";
 import { buildRss } from "../src/lib/rss.ts";
 import { editionSchema, profileSchema, storySchema } from "../src/lib/schema.ts";
 import { getVisibleStories, loadAllStories } from "../scripts/load-stories.ts";
@@ -14,8 +15,8 @@ import { getSiteUrl, siteConfig } from "../site.config.ts";
 describe("site config", () => {
   it("keeps the publication name and domain in one place", () => {
     assert.equal(siteConfig.name, "The Upside");
-    assert.equal(siteConfig.domain, "theupside.ai");
-    assert.equal(getSiteUrl(), "https://theupside.ai");
+    assert.equal(siteConfig.domain, "readtheupside.com");
+    assert.equal(getSiteUrl(), "https://readtheupside.com");
     assert.equal(siteConfig.includeSamples, false);
   });
 });
@@ -198,6 +199,20 @@ describe("profiles", () => {
       why: "Writes the notes this field actually uses, with the sources attached.",
     });
     assert.equal(badGroup.success, false);
+  });
+
+  it("lists the verified directory without research fields", () => {
+    const math = profilesInCategory("math");
+    assert.ok(math.some((person) => person.handle.toLowerCase() === "stevenstrogatz"));
+    const preview = fieldPreview("math");
+    assert.ok(preview.length >= 3 && preview.length <= 6);
+    assert.equal(preview[0]?.categories?.[0], "math");
+    assert.equal(labResearchers().length, 16);
+    for (const person of [...math, ...labResearchers()]) {
+      assert.equal("source" in person, false);
+      assert.ok(person.why && person.why.length >= 40);
+      assert.ok(person.avatar.startsWith("/media/avatars/"));
+    }
   });
 });
 

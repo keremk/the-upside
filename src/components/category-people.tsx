@@ -1,12 +1,12 @@
 import { Link } from "react-router";
 import type { CategorySlug } from "../../site.config.ts";
-import { profilesInCategory } from "../lib/profiles.ts";
+import { fieldPreview, profilesInCategory } from "../lib/profiles.ts";
 import { PersonCard } from "./person-card.tsx";
 
 export function CategoryPeople({ category }: { category: CategorySlug }) {
   const people = profilesInCategory(category);
-  if (people.length === 0) return null;
-  const shown = people.slice(0, 4);
+  const shown = fieldPreview(category);
+  if (shown.length === 0) return null;
 
   return (
     <section className="field-people-block" aria-labelledby="field-people">

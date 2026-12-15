@@ -58,7 +58,7 @@ if (target === "www") {
   console.log(
     dryRun
       ? `\nDry run of the-upside-www at ${commit}.`
-      : `\nDeployed the-upside-www at ${commit}. Uncomment its route (www.${siteConfig.domain}) once the domain is on this account.`,
+      : `\nDeployed the-upside-www at ${commit}. www.${siteConfig.domain} redirects to https://${siteConfig.domain}.`,
   );
   process.exit(0);
 }
@@ -68,5 +68,5 @@ run("pnpm", ["exec", "wrangler", "deploy", "--tag", commit, "--message", message
 console.log(
   dryRun
     ? `\nDry run of ${WORKERS[target]} at ${commit}.`
-    : `\nDeployed ${WORKERS[target]} at ${commit}. The apex route stays commented until ${siteConfig.domain} is on this account. To undo: pnpm rollback:production`,
+    : `\nDeployed ${WORKERS[target]} at ${commit} on https://${siteConfig.domain}. To undo: pnpm rollback:production`,
 );

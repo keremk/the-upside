@@ -26,7 +26,7 @@ pnpm preview   # the built site, including prerendered HTML, on port 5190
 `pnpm check` is typecheck, then validate, then build.
 
 - **typecheck** generates Worker types (`wrangler types`) and runs `tsc -b`.
-- **validate** parses every file in `content/stories`, checks that local hero images and profile avatars exist, checks that the Wrangler route comments name the same host as `domain` in `site.config.ts`, and runs `tests/content.test.ts`.
+- **validate** parses every file in `content/stories`, checks that local hero images and profile avatars exist, checks that the Wrangler routes name the same host as `domain` in `site.config.ts`, and runs `tests/content.test.ts`.
 - **build** produces the client bundle, the Worker, and one HTML file per route, plus `/feed.xml`, `/sitemap.xml`, `/robots.txt`, and `/404.html`.
 
 A story that fails the schema fails the check, with the filename and the field that broke.
@@ -43,9 +43,9 @@ pnpm deploy:www             # the www -> apex redirect Worker
 
 `pnpm deploy:production --dry-run` builds and lets Wrangler check the upload without sending it. The uncommitted-changes rule is skipped on a dry run, because nothing goes out.
 
-The planned domain is `theupside.ai`. It is not on the Cloudflare account yet, so the custom-domain routes in `wrangler.jsonc` and `wrangler.www.jsonc` are comments. The hostname itself lives only in `site.config.ts` (`domain`). Canonical URLs, Open Graph tags, the sitemap, RSS, and the www redirect all read that value. When the domain is attached, uncomment the route lines. The pattern strings have to keep matching `domain`; `pnpm validate` fails if they drift.
+The site is `https://readtheupside.com`, on the same Cloudflare account as previously.fyi. The hostname lives only in `site.config.ts` (`domain`). Canonical URLs, Open Graph tags, the sitemap, RSS, and the www redirect all read that value. `wrangler.jsonc` attaches the apex as a custom domain, and `wrangler.www.jsonc` attaches `www.readtheupside.com`, which 301s to the apex. Those pattern strings have to keep matching `domain`; `pnpm validate` fails if they drift.
 
-Until then, `pnpm deploy:production` publishes the Worker on its `workers.dev` hostname.
+Deploys stay on the maintainer's laptop. See [docs/operations/deploy.md](docs/operations/deploy.md).
 
 ## How the site is built
 
@@ -147,7 +147,7 @@ Field colors live on those categories in `site.config.ts`. Homepage rails group 
 
 Sort order is date descending, then `originalDate` descending, then title. The homepage lead is the `lead` slug in `content/edition.json`, not automatically the newest file. "This week" is the seven days ending on the newest story, excluding that lead. Older stories are listed on each field page, newest first. They are not repeated in an Earlier row on the homepage.
 
-The people page groups directory entries from `content/profiles.json`. A profile stays an avatar lookup until it has `categories` (field slugs) and/or `group: lab-researchers`, plus a `why` of 40–320 characters. Empty groups are omitted. Story pages still list the `people` on that story. Avatars are files under `public/media/avatars`.
+The people page groups directory entries from `content/profiles.json`. A profile stays an avatar lookup until it has `categories` (field slugs) and/or `group: lab-researchers`, plus a `why` of 40–320 characters. Empty groups are omitted. A field page shows three to six of those people, preferring the ones whose first field is that page and whose note is the most specific. Story pages still list the `people` on that story. Avatars are files under `public/media/avatars`, not remote URLs.
 
 A published story needs `hero.image`. The file must exist on disk when the path starts with `/` (`public` + that path). Do not use a company logo or a wordmark as the hero. Use a figure from the work, a photo, or the product in use. If none of those exists, save a drawn cover (a pattern or illustration with the headline) and set `kind: generated`. A flat field color is not a hero. `hero.videoUrl` must be a YouTube or Vimeo URL. The page shows a play button, then the embed. Card summaries say what is exciting. Caveats stay in the story body.
 

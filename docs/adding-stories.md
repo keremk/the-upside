@@ -83,7 +83,7 @@ The People page and the people row on a field page do not read that list. They r
 }
 ```
 
-- `categories` is an array of field slugs (`math`, `biology`, and the rest). The person shows on those field pages (up to four) and under that field on `/people`.
+- `categories` is an array of field slugs (`math`, `biology`, and the rest). The first slug is the person's primary field. A field page shows three to six people, primary field first, then the longest notes. `/people` lists everyone in the field.
 - `group` is optional. The only value today is `lab-researchers`: researchers at AI labs who share great work. They get their own section on `/people`.
 - Omit `categories` and `group` for an avatar-only record. Those records are not listed, and an empty section is hidden.
 - Do not invent people. Add a directory entry only when the editor has named that person.
