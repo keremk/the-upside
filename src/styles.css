@@ -31,9 +31,18 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: var(--header-offset); }
+/* The page never scrolls sideways on a phone: anything wider than the
+   screen is clipped (clip, not hidden, so the sticky header still works),
+   and a sideways swipe does not bounce the page. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-offset);
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
 body {
   margin: 0;
+  overflow-x: clip;
   background:
     radial-gradient(1200px 500px at 90% -10%, rgba(244, 176, 104, 0.18), transparent 60%),
     var(--paper);
@@ -427,6 +436,7 @@ main,
    (such as .sr-only link labels); otherwise those widen the page on phones. */
 .rail {
   position: relative;
+  overscroll-behavior-x: contain;
   display: flex;
   gap: 16px;
   overflow-x: auto;
@@ -608,6 +618,7 @@ main,
 .field-people-block { margin-top: 1.4rem; }
 .field-people {
   position: relative;
+  overscroll-behavior-x: contain;
   list-style: none;
   padding: 0.2rem 0 0.6rem;
   margin: 0;
