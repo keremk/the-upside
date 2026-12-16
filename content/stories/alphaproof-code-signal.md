@@ -2,7 +2,7 @@
 title: "AI proves the code behind Signal's encryption meets its spec"
 date: "2026-11-10"
 status: published
-category: software
+category: computer-science
 summary: "Google DeepMind used AI agents to formally verify key security properties of the actual code of the Signal protocol."
 whatHappened: |
   On 10 November 2026, Pushmeet Kohli and Swarat Chaudhuri at Google DeepMind reported that researchers had guided AI agents to formally verify key security properties of the actual code of the Signal protocol. That protocol protects private messages in apps such as Signal and Google Messages. The agents generated more than six million lines of Lean proofs.
