@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router";
 import { formatDate } from "../lib/dates.ts";
 import { getEditionDate } from "../lib/catalog.ts";
 import { applyMeta, metaForPath } from "../lib/meta.ts";
+import { Analytics } from "./consent.tsx";
 import { SiteFooter } from "./site-footer.tsx";
 import { SiteHeader } from "./site-header.tsx";
 
@@ -38,6 +39,7 @@ export function Layout() {
         <Outlet />
       </main>
       <SiteFooter />
+      <Analytics />
     </>
   );
 }

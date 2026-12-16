@@ -23,7 +23,7 @@ export function StoryFigure({ story, priority = false }: { story: Story; priorit
       )}
       {hero?.credit && hero.creditUrl ? (
         <figcaption>
-          <ExternalLink href={hero.creditUrl}>{hero.credit}</ExternalLink>
+          <ExternalLink href={hero.creditUrl} what="credit">{hero.credit}</ExternalLink>
           {hero.kind === "generated" ? <span> · Drawn for this story</span> : null}
         </figcaption>
       ) : null}

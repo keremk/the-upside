@@ -31,14 +31,18 @@ function XCard({ source }: { source: Extract<Source, { type: "x" }> }) {
         <div>
           <p className="source-kicker">{post ? "Post on X" : "Account on X"}</p>
           <h3>
-            {source.name} <ExternalLink href={`https://x.com/${source.handle}`}>@{source.handle}</ExternalLink>
+            {source.name} <ExternalLink href={`https://x.com/${source.handle}`} what="person">
+              @{source.handle}
+            </ExternalLink>
           </h3>
         </div>
       </div>
       {source.text ? <blockquote>{source.text}</blockquote> : null}
       <p className="source-byline">
         {source.posted ? <span>{formatDate(source.posted)}. </span> : null}
-        <ExternalLink href={source.url}>{post ? "Read the post" : "Open the account"}</ExternalLink>
+        <ExternalLink href={source.url} what="source" sourceType="x">
+          {post ? "Read the post" : "Open the account"}
+        </ExternalLink>
       </p>
     </article>
   );
@@ -51,7 +55,9 @@ function Citation({ source }: { source: Exclude<Source, { type: "x" }> }) {
     <article className="citation">
       <p className="source-kicker">{label}</p>
       <h3>
-        <ExternalLink href={source.url}>{source.title}</ExternalLink>
+        <ExternalLink href={source.url} what="source" sourceType={source.type}>
+          {source.title}
+        </ExternalLink>
       </h3>
       {byline ? <p className="source-byline">{byline}</p> : null}
     </article>

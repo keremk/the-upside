@@ -64,6 +64,16 @@ export function metaForPath(pathname: string): PageMeta {
     };
   }
 
+  if (path === "/privacy") {
+    return {
+      title: `Privacy notice · ${siteConfig.name}`,
+      description: `How ${siteConfig.domain} handles information: hosting, videos, and the analytics you can turn off.`,
+      path: "/privacy",
+      type: "website",
+      jsonLd: [websiteLd()],
+    };
+  }
+
   if (path === "/week") {
     return {
       title: `This week · ${siteConfig.name}`,

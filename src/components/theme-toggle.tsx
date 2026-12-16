@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { track } from "../lib/analytics.ts";
 
 type Theme = "light" | "dark";
 
@@ -63,6 +64,7 @@ export function ThemeToggle() {
           /* the choice still applies for this view */
         }
         emit();
+        track("theme_changed", { theme: next });
       }}
     >
       {theme === "dark" ? <SunIcon /> : <MoonIcon />}

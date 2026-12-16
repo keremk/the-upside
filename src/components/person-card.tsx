@@ -20,7 +20,7 @@ export function PersonCard({ person, compact = false }: { person: Profile; compa
         </span>
       )}
       <h3>{person.name}</h3>
-      <ExternalLink className="handle" href={`https://x.com/${person.handle}`}>
+      <ExternalLink className="handle" href={`https://x.com/${person.handle}`} what="person">
         @{person.handle}
       </ExternalLink>
       {person.why ? <p className="person-why">{person.why}</p> : null}

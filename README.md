@@ -53,7 +53,7 @@ Vite 8, React 19, and React Router render the pages. Content stays in this repo 
 
 The production build prerenders every route to static HTML (home, about, people, each field, each visible story) and writes the feed, sitemap, and robots file next to it. Crawlers get the article text, a canonical URL, and per-story Open Graph and Twitter tags. The hero image is the link-preview image. The browser then hydrates that HTML, so moving between stories does not require a full reload. Unknown HTML paths return the prerendered 404 page with status 404.
 
-Security headers match the approach in Previously: a `_headers` file on the static assets (CSP, HSTS, nosniff, referrer policy, permissions policy), and the same headers on Worker responses that are not pages. The CSP allows this site's scripts, styles and fonts from Google Fonts, YouTube and Vimeo frames, and https images. The theme boot is `/theme.js`, not an inline script.
+Security headers match the approach in Previously: a `_headers` file on the static assets (CSP, HSTS, nosniff, referrer policy, permissions policy), and the same headers on Worker responses that are not pages. The CSP allows this site's scripts, styles and fonts from Google Fonts, YouTube and Vimeo frames, https images, and PostHog's EU endpoint. The theme boot is `/theme.js`, not an inline script.
 
 | Path | What |
 | --- | --- |
@@ -68,6 +68,7 @@ Security headers match the approach in Previously: a `_headers` file on the stat
 | `wrangler.www.jsonc` | `www` → apex |
 | `scripts/validate.mjs` | Content check |
 | `scripts/deploy.mjs` | `deploy:production`, `rollback:production`, `deploy:www` |
+| `scripts/analytics/publish-dashboard.mjs` | Creates or updates the PostHog dashboard |
 | `docs/adding-stories.md` | Notes for the agent that adds a story |
 
 ## Content schema
@@ -156,6 +157,10 @@ The people page groups directory entries from `content/profiles.json`. A profile
 
 A published story needs `hero.image`. The file must exist on disk when the path starts with `/` (`public` + that path). Do not use a company logo or a wordmark as the hero. Use a figure from the work, a photo, or the product in use. If none of those exists, save a drawn cover (a pattern or illustration with the headline) and set `kind: generated`. A flat field color is not a hero. `hero.videoUrl` must be a YouTube or Vimeo URL. The page shows a play button, then the embed. Card summaries say what is exciting. Caveats stay in the story body.
 
+## Analytics
+
+PostHog's EU service counts visits, with an analytics banner and the same consent model as previously.fyi: page views are counted anonymously (nothing stored in the browser) until the visitor answers, Yes adds a browser identifier and a few events, and No turns analytics off. The privacy notice is `/privacy`. The events, the consent states and the dashboard script are in [docs/operations/analytics.md](docs/operations/analytics.md).
+
 For the day-to-day rules an agent should follow when adding a story, see [docs/adding-stories.md](docs/adding-stories.md).
 
 ## Pages
@@ -166,6 +171,7 @@ For the day-to-day rules an agent should follow when adding a story, see [docs/a
 - `/field/{category}` — one field, all of its stories newest first, and people in that field when any are listed
 - `/people` — people to follow, grouped by field, plus lab researchers
 - `/about` — why the site picks the optimistic side
+- `/privacy` — privacy notice and the analytics choice
 - `/feed.xml` — RSS
 - `/sitemap.xml`, `/robots.txt`
 

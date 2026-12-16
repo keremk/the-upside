@@ -70,7 +70,7 @@ export function StoryPage() {
           <blockquote className="pull">
             <p>{pull.text}</p>
             <footer>
-              <ExternalLink href={pull.url}>
+              <ExternalLink href={pull.url} what="quote">
                 {pull.name}, @{pull.handle}
               </ExternalLink>
             </footer>
@@ -94,7 +94,9 @@ export function StoryPage() {
                   <li key={person.handle}>
                     {avatar ? <img src={avatar} alt="" className="avatar" /> : null}
                     <div>
-                      <ExternalLink href={`https://x.com/${person.handle}`}>{person.name}</ExternalLink>
+                      <ExternalLink href={`https://x.com/${person.handle}`} what="person">
+                        {person.name}
+                      </ExternalLink>
                       <p>@{person.handle}</p>
                     </div>
                   </li>

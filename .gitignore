@@ -6,6 +6,7 @@ dist/
 
 # secrets and local config
 .dev.vars*
+.publish.vars
 .env*
 
 # noise

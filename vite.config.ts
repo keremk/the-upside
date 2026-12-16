@@ -8,8 +8,8 @@ import { contentPlugin } from "./vite.content.ts";
 /**
  * Static-asset `_headers` (Workers static assets apply it). The CSP allows
  * scripts only from this site, styles and fonts from Google Fonts, YouTube
- * and Vimeo embeds, and https images (stories may point at an https hero).
- * There is no analytics endpoint.
+ * and Vimeo embeds, https images (stories may point at an https hero), and
+ * PostHog's EU endpoint (src/lib/analytics.ts, docs/operations/analytics.md).
  */
 function staticHeaders(): Plugin {
   const csp = [
@@ -19,7 +19,7 @@ function staticHeaders(): Plugin {
     "font-src https://fonts.gstatic.com",
     "img-src 'self' data: https:",
     "frame-src https://www.youtube-nocookie.com https://player.vimeo.com",
-    "connect-src 'self'",
+    "connect-src 'self' https://eu.i.posthog.com",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
