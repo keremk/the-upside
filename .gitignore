@@ -18,3 +18,6 @@ worker-configuration.d.ts
 
 # local pull-request review screenshots (scripts/review-artifact.mjs)
 review-out/
+
+# personal Claude Code settings (.claude/launch.json is shared and tracked)
+.claude/settings.local.json
