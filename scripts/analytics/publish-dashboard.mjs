@@ -22,7 +22,7 @@ const DASHBOARD_NAME = "The Upside";
 const DASHBOARD_DESCRIPTION =
   "readtheupside.com: visits, stories, fields and the sources people open. Managed by scripts/analytics/publish-dashboard.mjs in the the-upside repository; edits made here are overwritten.";
 const NOTE_HEAD = "## readtheupside.com";
-const NOTE = `${NOTE_HEAD}\n\nVisits count everyone except visitors who chose No in the analytics banner, and are counted as sessions, because visitors who have not answered are new each day. Link opens and other actions count only visitors who chose Yes. Local traffic is left out.`;
+const NOTE = `${NOTE_HEAD}\n\nVisits count everyone except visitors who chose No in the analytics banner, and are counted as sessions, because visitors who have not answered are new each day. Unique visitors are counted per day for the same reason. Link opens and other actions count only visitors who chose Yes. Local traffic is left out.`;
 
 /* ── chart builders ── */
 
@@ -83,6 +83,13 @@ const CHARTS = [
       q.source.compareFilter = { compare: true };
       return q;
     })(),
+  },
+  {
+    name: "The Upside unique visitors per day",
+    description:
+      "Different browsers that visited each day, last 30 days. A visitor who has not answered the banner gets a new code every day, and one who clicks Yes is counted again under their new identifier, so a person can count twice on the day they answer. Use visits for totals over longer periods.",
+    width: 12,
+    query: trends([series("$pageview", { math: "dau", name: "Unique visitors" })], { display: "ActionsLineGraph" }),
   },
   {
     name: "The Upside visits by page type",
