@@ -1093,5 +1093,44 @@
       "creative"
     ],
     "why": "WAMU 88.5 reported the Jazzed album, which isolates Eva Cassidy's original vocals from old recordings."
+  },
+  "dimitrispapail": {
+    "name": "Dimitris Papailiopoulos",
+    "handle": "DimitrisPapail",
+    "avatar": "/media/avatars/dimitrispapail.jpg",
+    "categories": [
+      "math",
+      "software"
+    ],
+    "why": "Microsoft researcher and UW-Madison professor who runs swarms of AI agents on open problems in information theory and posts Lean-verified results, including uncomputable network capacities."
+  },
+  "danintheory": {
+    "name": "Dan Roberts",
+    "handle": "danintheory",
+    "avatar": "/media/avatars/danintheory.jpg",
+    "categories": [
+      "math"
+    ],
+    "group": "lab-researchers",
+    "why": "OpenAI scientist and co-author of The Principles of Deep Learning Theory who posts updates to OpenAI's public math repository, including the December Beal's conjecture batch."
+  },
+  "jueseph": {
+    "name": "Jue Wang",
+    "handle": "jueseph",
+    "avatar": "/media/avatars/jueseph.jpg",
+    "categories": [
+      "biology"
+    ],
+    "group": "lab-researchers",
+    "why": "Google DeepMind protein designer, formerly at UW's Institute for Protein Design, who co-led wet-lab tests of Gemini-designed enzymes, including faster Rubisco variants."
+  },
+  "alexolegimas": {
+    "name": "Alex Imas",
+    "handle": "alexolegimas",
+    "avatar": "/media/avatars/alexolegimas.jpg",
+    "categories": [
+      "work"
+    ],
+    "why": "Director of AGI Economics at Google DeepMind, on leave from Chicago Booth; co-led the study of how 1,600 scientists actually use AI and how much time it saves them."
   }
 }
