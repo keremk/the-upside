@@ -2,7 +2,7 @@
 title: "AI agents proved a 50-year-old formula search has no answer"
 date: "2026-12-16"
 originalDate: "2026-12-16"
-status: draft
+status: published
 category: computer-science
 summary: "For 50 years, engineers looked for a formula giving the most data a shared network can carry. Swarms of AI agents proved no such formula can exist, checked it by computer, and found better codes along the way."
 whatHappened: |

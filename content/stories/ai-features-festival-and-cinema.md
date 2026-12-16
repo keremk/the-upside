@@ -2,7 +2,7 @@
 title: "AI-made feature films reached a festival competition and US cinemas"
 date: "2026-12-16"
 originalDate: "2026-12-04"
-status: draft
+status: published
 category: filmmaking
 summary: "This autumn, Vikki Bardot's A Woman Asleep was selected for an established festival's main competition, which Screen called a first, and Gods Don't Give Gifts opened in Los Angeles cinemas."
 whatHappened: |

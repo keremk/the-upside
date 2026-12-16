@@ -7,8 +7,7 @@ export function NotFoundPage() {
       <p className="kicker">404</p>
       <h1>This page is not on the site.</h1>
       <p>
-        The link may be old, or the story may still be a draft. {siteConfig.name} shows published stories. Drafts stay
-        off the site.
+        The link may be old. {siteConfig.name} shows the stories that are filed.
       </p>
       <p style={{ marginTop: "1.25rem" }}>
         <Link to="/">Back to the stories</Link>

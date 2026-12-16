@@ -2,7 +2,7 @@
 title: "OpenAI's AI claims a $1 million prize problem, and a new proof of Fermat"
 date: "2026-12-16"
 originalDate: "2026-12-15"
-status: draft
+status: published
 hero:
   image: /media/stories/beal-conjecture-ai-proof.png
   alt: "First page of OpenAI's preprint Beal's conjecture and primes of order three, dated 14 December 2026, showing the abstract and the statement x^i + y^j = z^k."

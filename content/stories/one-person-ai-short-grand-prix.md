@@ -2,7 +2,7 @@
 title: "A storyboard artist made an AI short alone in two weeks, and it keeps winning"
 date: "2026-12-16"
 originalDate: "2026-12-13"
-status: draft
+status: published
 category: filmmaking
 summary: "Robert Gaudette draws storyboards for other people's films. Working alone for two weeks with AI video tools, he made A Face Only A Mother Could Love, which won Runway's Grand Prix and a string of festivals since."
 whatHappened: |

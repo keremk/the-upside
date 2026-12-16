@@ -64,6 +64,18 @@ export function metaForPath(pathname: string): PageMeta {
     };
   }
 
+  if (path === "/week") {
+    return {
+      title: `This week · ${siteConfig.name}`,
+      description: `Every story filed this week on ${siteConfig.name}, newest first.`,
+      path: "/week",
+      image: leadImage ? abs(leadImage) : undefined,
+      imageAlt: leadAlt,
+      type: "website",
+      jsonLd: [websiteLd()],
+    };
+  }
+
   if (path === "/people") {
     return {
       title: `People to follow · ${siteConfig.name}`,
@@ -126,7 +138,7 @@ export function metaForPath(pathname: string): PageMeta {
 
   return {
     title: `This page is not on the site · ${siteConfig.name}`,
-    description: `The link may be old, or the story may still be a draft. ${siteConfig.name} shows published stories.`,
+    description: `The link may be old. ${siteConfig.name} shows the stories that are filed.`,
     path,
     type: "website",
     jsonLd: [websiteLd()],

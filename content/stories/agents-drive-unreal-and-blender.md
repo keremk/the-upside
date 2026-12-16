@@ -2,7 +2,7 @@
 title: "AI agents now work inside Unreal Engine and Blender, and GPT-6.3 Astra made it click"
 date: "2026-12-16"
 originalDate: "2026-12-10"
-status: draft
+status: published
 category: gamedev
 summary: "Unreal Engine 5.9 lets coding agents work directly in the editor, and Blender has an open bridge for the same. Since GPT-6.3 Astra arrived, game makers report agents shipping builds, rigging characters and fixing errors that once took days."
 whatHappened: |

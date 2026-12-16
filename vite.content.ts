@@ -6,7 +6,7 @@ import { visibleStories } from "./src/lib/story-logic.ts";
 const virtualId = "virtual:stories";
 const resolved = "\0virtual:stories";
 
-/** Stories are parsed in Node and handed to the client as data, so drafts never ship. */
+/** Stories are parsed in Node and handed to the client as data. Hidden samples stay out of the bundle. */
 export function contentPlugin(): Plugin {
   const load = () => {
     const stories = visibleStories(loadAllStories());

@@ -2,7 +2,7 @@
 title: "AI-designed enzymes, including faster versions of photosynthesis's slow workhorse"
 date: "2026-12-16"
 originalDate: "2026-12-15"
-status: draft
+status: published
 hero:
   image: https://antigravity.google/assets/image/blog/enzyme-rubisco/figure-1.png
   alt: "Figure 1 from Google DeepMind's enzyme post. Diagrams show local edits, protein-language-model leaps and de novo folds, and three target enzymes drawn to scale: a model esterase, a DEHP-degrading esterase and bacterial Rubisco."

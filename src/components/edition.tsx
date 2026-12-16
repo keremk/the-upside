@@ -1,14 +1,17 @@
 import { Link } from "react-router";
 import { bentoClass, bentoRole } from "../lib/bento.ts";
-import { formatSpan } from "../lib/dates.ts";
-import { splitEdition } from "../lib/digest.ts";
+import { formatShortDate, formatSpan } from "../lib/dates.ts";
+import { splitEdition, storiesThisWeek, WEEK_HOME_CAP } from "../lib/digest.ts";
 import { edition } from "../lib/edition.ts";
+import { featureGroup, GROUP_FEATURE_CAP, newestFilingDate } from "../lib/rank.ts";
+import { compareStories } from "../lib/story-logic.ts";
 import type { Story } from "../lib/schema.ts";
-import { fieldRails, getCategory, type CategorySlug } from "../../site.config.ts";
+import { fieldGroups, getCategory, type CategorySlug } from "../../site.config.ts";
 import { EditorsNote } from "./editors-note.tsx";
 import { CategoryPeople } from "./category-people.tsx";
 import { CoverPlate } from "./cover-plate.tsx";
 import { StoryCard } from "./story-card.tsx";
+import { StoryRail } from "./story-rail.tsx";
 
 export function Edition({
   stories,
@@ -19,11 +22,14 @@ export function Edition({
   active?: CategorySlug;
   mode: "home" | "field";
 }) {
-  const filtered = active ? stories.filter((story) => story.category === active) : stories;
+  const newest = newestFilingDate(stories) ?? undefined;
+  const filtered = active
+    ? stories.filter((story) => story.category === active).slice().sort(compareStories)
+    : stories;
   const split = splitEdition(stories, edition.lead);
   const category = active ? getCategory(active) : undefined;
-  const week = split.days.flatMap((day) => day.items);
-  const rails = stories.filter((story) => story.slug !== split.lead?.slug);
+  const week = storiesThisWeek(stories, edition.lead, false);
+  const shown = week.slice(0, WEEK_HOME_CAP);
 
   if (mode === "field" && active) {
     return (
@@ -32,60 +38,112 @@ export function Edition({
           <p className="kicker">Field</p>
           <h1>{category?.label}</h1>
           <p>{category?.description}</p>
+          {filtered.length > 0 ? (
+            <p className="field-count">
+              {filtered.length} {filtered.length === 1 ? "story" : "stories"}, newest first.
+            </p>
+          ) : null}
         </header>
         <CategoryPeople category={active} />
         {filtered.length === 0 ? (
           <p className="empty-field">Nothing in this field yet.</p>
         ) : (
-          <Rail id="field-stories" label="Stories" stories={filtered} />
+          <div className="field-grid">
+            {filtered.map((story) => (
+              <StoryCard key={story.slug} story={story} newestDate={newest} />
+            ))}
+          </div>
         )}
       </div>
     );
   }
 
+  const weekSpan =
+    week.length > 0
+      ? formatSpan(
+          week.reduce((earliest, story) => (story.date < earliest ? story.date : earliest), week[0].date),
+          week[0].date,
+        )
+      : null;
+
   return (
     <>
       <EditorsNote showingSamples={stories.some((story) => story.status === "sample")} />
       <div className="wrap home">
-        {split.lead ? <Lead story={split.lead} /> : null}
+        {split.lead ? <Lead story={split.lead} newestDate={newest} /> : null}
 
-        {week.length > 0 ? (
+        {shown.length > 0 ? (
           <section className="block" aria-labelledby="week-heading">
             <div className="block-head">
-              <h2 id="week-heading">This week</h2>
-              <p>
-                {split.window
-                  ? formatSpan(
-                      week.reduce((earliest, story) => (story.date < earliest ? story.date : earliest), week[0].date),
-                      week[0].date,
-                    )
-                  : null}
-              </p>
+              <div>
+                <h2 id="week-heading">This week</h2>
+                <p>{weekSpan}</p>
+              </div>
+              <Link to="/week" className="more-link">
+                More<span className="sr-only"> stories from this week</span>
+              </Link>
             </div>
-            <div className={week.length % 2 === 1 ? "bento odd" : "bento"}>
-              {week.map((story, index) => (
-                <div key={story.slug} className={bentoClass(bentoRole(index, week.length))}>
-                  <StoryCard story={story} />
+            <div className={shown.length % 2 === 1 ? "bento odd" : "bento"}>
+              {shown.map((story, index) => (
+                <div key={story.slug} className={bentoClass(bentoRole(index, shown.length))}>
+                  <StoryCard story={story} newestDate={newest} />
                 </div>
               ))}
             </div>
           </section>
         ) : null}
 
-        {fieldRails.map((rail) => {
-          const items = rails.filter((story) => rail.slugs.includes(story.category));
+        {fieldGroups.map((group) => {
+          const items = featureGroup(
+            stories,
+            group.slugs,
+            newest ?? stories[0]?.date ?? "",
+            GROUP_FEATURE_CAP,
+            split.lead?.slug,
+          );
           if (items.length === 0) return null;
-          return <Rail key={rail.id} id={rail.id} label={rail.label} stories={items} />;
+          return (
+            <StoryRail
+              key={group.id}
+              id={group.id}
+              label={group.label}
+              stories={items}
+              newestDate={newest}
+              aside={
+                <>
+                  <p>{group.description}</p>
+                  <GroupLinks slugs={group.slugs} />
+                </>
+              }
+            />
+          );
         })}
       </div>
     </>
   );
 }
 
-function Lead({ story }: { story: Story }) {
+function GroupLinks({ slugs }: { slugs: readonly CategorySlug[] }) {
+  return (
+    <ul className="group-links">
+      {slugs.map((slug) => {
+        const category = getCategory(slug);
+        if (!category) return null;
+        return (
+          <li key={slug}>
+            <Link to={`/field/${slug}`}>{category.label}</Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function Lead({ story, newestDate }: { story: Story; newestDate?: string }) {
   const category = getCategory(story.category);
   const focus = story.hero?.focus ?? "center";
   const position = focus === "left" ? "left center" : focus === "top" ? "center top" : "center";
+  const isNew = newestDate !== undefined && story.date === newestDate;
 
   return (
     <article className="lead">
@@ -98,11 +156,18 @@ function Lead({ story }: { story: Story }) {
         {story.hero?.credit ? <span className="shot-credit">{story.hero.credit}</span> : null}
       </Link>
       <div className="lead-copy">
-        {category ? (
-          <Link to={`/field/${category.slug}`} className="pill" style={{ background: category.color }}>
-            {category.label}
-          </Link>
-        ) : null}
+        <p className="card-meta">
+          {category ? (
+            <Link to={`/field/${category.slug}`} className="pill" style={{ background: category.color }}>
+              {category.label}
+            </Link>
+          ) : null}
+          {isNew ? (
+            <span className="fresh">New</span>
+          ) : (
+            <time dateTime={story.date}>{formatShortDate(story.date)}</time>
+          )}
+        </p>
         <h1>
           <Link to={`/stories/${story.slug}`}>{story.title}</Link>
         </h1>
@@ -112,23 +177,5 @@ function Lead({ story }: { story: Story }) {
         </Link>
       </div>
     </article>
-  );
-}
-
-function Rail({ id, label, stories }: { id: string; label: string; stories: readonly Story[] }) {
-  return (
-    <section className="block" aria-labelledby={`${id}-heading`}>
-      <div className="block-head">
-        <h2 id={`${id}-heading`}>{label}</h2>
-        <p>
-          {stories.length} {stories.length === 1 ? "story" : "stories"}
-        </p>
-      </div>
-      <div className="rail" tabIndex={0} aria-label={`${label}, newest first`}>
-        {stories.map((story) => (
-          <StoryCard key={story.slug} story={story} />
-        ))}
-      </div>
-    </section>
   );
 }

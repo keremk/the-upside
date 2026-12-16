@@ -2,7 +2,7 @@
 title: "Open-source kits teach AI agents to write shaders and cut videos in code"
 date: "2026-12-16"
 originalDate: "2026-12-11"
-status: draft
+status: published
 category: gamedev
 summary: "Two open-source projects give coding agents a craft library: shader-skills, a curated set of GLSL graphics techniques, and fframes, a fast Rust framework for rendering video from code."
 whatHappened: |

@@ -149,7 +149,7 @@ export const storySchema = z
     title: z.string().min(8).max(140),
     date: isoDate,
     originalDate: isoDate.optional(),
-    status: z.enum(["draft", "sample", "published"]),
+    status: z.enum(["sample", "published"]),
     category: z.enum(categorySlugs),
     summary: z.string().min(40).max(360),
     whatHappened: z.string().min(80),

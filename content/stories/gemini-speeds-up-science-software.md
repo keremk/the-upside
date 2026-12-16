@@ -2,7 +2,7 @@
 title: "An AI quietly sped up the software behind drug, weather and climate research"
 date: "2026-12-16"
 originalDate: "2026-12-15"
-status: draft
+status: published
 hero:
   image: https://pbs.twimg.com/media/HZmRomaW0AA_kqW.jpg
   alt: "Bar chart from Google DeepMind of average time saved per simulation engine: APBS/PDB2PQR 54%, xTB 44%, AutoDock Vina 29%, LAMMPS 24%, CP2K 21%, SWAT+ 21%, WRF 20%, CESM 20%, GROMACS 5%, with merged and in-review patch counts."

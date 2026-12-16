@@ -2,7 +2,7 @@
 title: "Nucleo, an open model that predicts RNA shapes, tops a blind contest"
 date: "2026-12-16"
 originalDate: "2026-12-14"
-status: draft
+status: published
 category: biology
 summary: "RNA does much of the work inside cells, but its 3D shapes are hard to predict. Nucleo, an open model from Stanford, HHMI Janelia, NVIDIA and UC San Diego, ranked first in the blind CASP17 assessment for RNA."
 whatHappened: |
