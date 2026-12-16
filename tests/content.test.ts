@@ -8,7 +8,9 @@ import { aggregatePeople } from "../src/lib/people.ts";
 import { fieldPreview, labResearchers, profilesInCategory } from "../src/lib/profiles.ts";
 import { buildRss } from "../src/lib/rss.ts";
 import { editionSchema, profileSchema, storySchema, type Story } from "../src/lib/schema.ts";
+import { addedOnForVisible, storyAddedOn } from "../scripts/added-on.ts";
 import { getVisibleStories, loadAllStories } from "../scripts/load-stories.ts";
+import { latestEditionDate } from "../src/lib/edition-date.ts";
 import { isListed } from "../src/lib/story-logic.ts";
 import { toEmbedUrl } from "../src/lib/video.ts";
 import { categorySlugs, fieldGroups, getSiteUrl, siteConfig } from "../site.config.ts";
@@ -331,6 +333,61 @@ describe("people", () => {
     assert.ok(lab.stories.length >= 2);
     assert.ok(people.some((person) => person.handle === "thesteveway"));
     assert.ok(people.some((person) => person.handle === "astro_nolan"));
+  });
+});
+
+describe("header date", () => {
+  it("follows a story filed later than anything already listed", () => {
+    assert.equal(
+      latestEditionDate([
+        { slug: "current", date: "2026-12-15" },
+        { slug: "newer", date: "2026-12-16" },
+      ]),
+      "2026-12-16",
+    );
+  });
+
+  it("follows the day an older story was added", () => {
+    assert.equal(
+      latestEditionDate(
+        [
+          { slug: "backfill", date: "2026-10-21" },
+          { slug: "current", date: "2026-12-15" },
+        ],
+        new Map([
+          ["backfill", "2026-12-20"],
+          ["current", "2026-12-15"],
+        ]),
+      ),
+      "2026-12-20",
+    );
+  });
+
+  it("leaves drafts out when they are not in the visible list", () => {
+    const added = new Map([
+      ["current", "2026-12-15"],
+      ["draft", "2026-12-16"],
+    ]);
+    assert.equal(latestEditionDate([{ slug: "current", date: "2026-12-15" }], added), "2026-12-15");
+  });
+
+  it("is empty when nothing is listed", () => {
+    assert.equal(latestEditionDate([]), null);
+  });
+
+  it("reads add days from git and keeps the header on visible stories", () => {
+    const added = storyAddedOn();
+    assert.ok(added);
+    assert.equal(added.get("forty-three-thousand-agents"), "2026-12-15");
+
+    const visible = getVisibleStories();
+    const header = latestEditionDate(visible, addedOnForVisible(visible));
+    assert.equal(typeof header, "string");
+    for (const story of visible) {
+      assert.ok(header && story.date <= header);
+      const joinedOn = added.get(story.slug);
+      if (joinedOn) assert.ok(header && joinedOn <= header);
+    }
   });
 });
 

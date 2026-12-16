@@ -178,7 +178,7 @@ main,
 .field-panel a[aria-current="page"] { background: var(--ink); color: var(--paper); }
 .field-dot { width: 0.55rem; height: 0.55rem; border-radius: 999px; flex: none; }
 .bar-tools { margin-left: auto; display: flex; align-items: center; gap: 0.7rem; }
-.dateline { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.dateline { margin: 0; color: var(--muted); font-size: 0.92rem; white-space: nowrap; }
 .theme-toggle {
   border: 0;
   background: transparent;
@@ -678,8 +678,9 @@ main,
   .lead-media { aspect-ratio: 16 / 10; max-height: 260px; min-height: 0; }
   .split section:first-child { padding-right: 0; border-right: 0; }
   .avatar-grid { grid-template-columns: 1fr; }
-  .dateline { display: none; }
   .bar { flex-wrap: wrap; padding: 0.4rem 0; }
+  .bar-tools { gap: 0.35rem; }
+  .dateline { font-size: 0.82rem; }
   .nav-links { order: 3; width: 100%; margin-left: 0; }
   .nav-menu { display: inline-flex; }
   .site-header:has(.field-panel.is-open) { position: relative; }
