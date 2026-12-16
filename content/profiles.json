@@ -385,6 +385,16 @@
     ],
     "why": "An engineer focused on evaluating AI systems, who shares practical advice on testing whether AI products actually work."
   },
+  "dimillian": {
+    "name": "Thomas Ricouard",
+    "handle": "Dimillian",
+    "avatar": "/media/avatars/dimillian.jpg",
+    "categories": [
+      "software",
+      "creative"
+    ],
+    "why": "A Swift and iOS developer who works on developer experience for Codex at OpenAI. He posts the 3D places he builds with GPT-6.3 Astra, including a pool you can walk through in a browser."
+  },
   "emollick": {
     "name": "Ethan Mollick",
     "handle": "emollick",
