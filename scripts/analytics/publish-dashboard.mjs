@@ -87,7 +87,7 @@ const CHARTS = [
   {
     name: "The Upside unique visitors per day",
     description:
-      "Different browsers that visited each day, last 30 days. A visitor who has not answered the banner gets a new code every day, and one who clicks Yes is counted again under their new identifier, so a person can count twice on the day they answer. Use visits for totals over longer periods.",
+      "Different browsers that visited each day, last 30 days. A visitor who has not answered the banner gets a new code every day, so add up days with care; one who clicks Yes is counted once. On 16 December 2026, the first day, a visitor who clicked Yes could be counted twice.",
     width: 12,
     query: trends([series("$pageview", { math: "dau", name: "Unique visitors" })], { display: "ActionsLineGraph" }),
   },

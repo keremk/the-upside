@@ -29,9 +29,9 @@ in `src/lib/analytics.ts` and the project name in the dashboard script.
 
 | Banner answer | What happens |
 | --- | --- |
-| Not answered | The banner shows. PostHog loads and counts page views only, under a code it computes on its servers and changes daily (`cookieless_mode: 'on_reject'` with `opt_out_capturing_by_default: true`). Nothing is stored in the browser. `before_send` keeps only the properties in `COUNT_PROPS` (page, section, story, field, referring domain, UTM tags and PostHog's own counting fields), sets `$geoip_disable`, and drops every other event, page leaves included. |
-| Yes | PostHog stores a browser identifier in `localStorage` and receives page views, page-leave times and every event below. The page in view when Yes is clicked was already counted, so it is not sent again. |
-| No | Nothing is sent. PostHog is not loaded on later visits, and on the page where No is clicked `before_send` drops everything. Only the choice is stored. |
+| Not answered | The banner shows. Page views are held in the page (with their time, address, title and UTM tags) until the visitor answers or leaves; leaving or switching away (`visibilitychange` to hidden, or `pagehide`) sends them. PostHog loads and counts page views only, under a code it computes on its servers and changes daily (`cookieless_mode: 'on_reject'` with `opt_out_capturing_by_default: true`). Nothing is stored in the browser. `before_send` keeps only the properties in `COUNT_PROPS` (page, section, story, field, referring domain, UTM tags and PostHog's own counting fields), sets `$geoip_disable`, and drops every other event, page leaves included. |
+| Yes | PostHog stores a browser identifier in `localStorage` and receives page views, page-leave times and every event below. The page views held before the answer are sent then, under the identifier and with their original times, so a visitor who clicks Yes is counted once, not once anonymously and once identified. |
+| No | Nothing is sent: the held page views are dropped. PostHog is not loaded on later visits, and on the page where No is clicked `before_send` drops everything. Only the choice is stored. |
 | Yes changed to No | PostHog deletes its identifier; nothing is sent from then on. |
 
 The choice is stored as `upside_analytics_consent`. **Analytics choice** in

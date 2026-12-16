@@ -3,8 +3,11 @@
  * `trackPage` on every route change, and a few components call `track`.
  *
  * Consent (docs/operations/analytics.md, the same model as previously.fyi):
- * - no answer yet: page views are counted and nothing else. Nothing is
- *   stored in the browser; PostHog tells a day's visits apart with a code it
+ * - no answer yet: page views are counted and nothing else. They are held
+ *   in the page until the visitor answers or leaves: Yes sends them once,
+ *   under the new identifier, No drops them, and leaving or switching away
+ *   sends them anonymously. So a visitor who clicks Yes is not counted twice
+ *   (once anonymously, once identified). Nothing is stored in the browser; PostHog tells a day's visits apart with a code it
  *   computes on its servers and changes daily (`cookieless_mode: 'on_reject'`
  *   with `opt_out_capturing_by_default`). `before_send` cuts each page view
  *   down to `COUNT_PROPS`, so no browser, device, screen or click-id details
@@ -67,6 +70,8 @@ const COUNT_PROPS = new Set([
 let posthog: PostHog | null = null;
 let loading: Promise<PostHog> | null = null;
 let page: Record<string, string> | null = null;
+/** Page views of a visitor who has not answered yet, with the time each was viewed. */
+let held: { props: Record<string, string>; at: Date }[] = [];
 let pagePath = "";
 let started = false;
 const listeners = new Set<() => void>();
@@ -141,7 +146,39 @@ function load(): Promise<PostHog> {
 }
 
 function sendPage() {
-  if (posthog && page) posthog.capture("$pageview", page);
+  if (!page) return;
+  const choice = storedConsent();
+  if (choice === "no") return;
+  if (choice === "yes") {
+    posthog?.capture("$pageview", page);
+    return;
+  }
+  // No answer yet: keep it until the visitor answers or leaves. The address,
+  // title and campaign tags go with it, because it may be sent after the
+  // visitor has moved on (PostHog reads them from the page at send time).
+  const campaign: Record<string, string> = {};
+  for (const [key, value] of new URLSearchParams(location.search)) {
+    if (/^utm_(source|medium|campaign|content|term)$/.test(key) && value) campaign[key] = value;
+  }
+  held.push({
+    props: { ...page, ...campaign, $current_url: location.href, $pathname: location.pathname, title: document.title },
+    at: new Date(),
+  });
+}
+
+/** Sends the held page views with the time each was viewed: anonymously before an answer, identified after a Yes. */
+function sendHeld(leaving: boolean) {
+  if (!posthog || held.length === 0) return;
+  const batch = held;
+  held = [];
+  for (const { props, at } of batch) {
+    posthog.capture("$pageview", props, { timestamp: at, ...(leaving ? { transport: "sendBeacon" as const } : {}) });
+  }
+}
+
+/** A visitor who leaves or switches away without answering is counted anonymously. */
+function sendHeldOnLeave() {
+  if (storedConsent() === null) sendHeld(true);
 }
 
 /** Called once at startup: counts the visit (unless the answer was No) and asks if there is no answer. */
@@ -149,18 +186,29 @@ export function startAnalytics() {
   if (started) return;
   started = true;
   const choice = storedConsent();
-  if (choice === null) setBanner(true);
   if (choice === "no") return;
+  if (choice === null) {
+    setBanner(true);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") sendHeldOnLeave();
+    });
+    window.addEventListener("pagehide", sendHeldOnLeave);
+  }
   void load().then((ph) => {
-    if (choice === "yes") ph.opt_in_capturing({ captureEventName: false });
-    sendPage();
+    if (choice === "yes") {
+      ph.opt_in_capturing({ captureEventName: false });
+      sendPage();
+    } else if (document.visibilityState === "hidden") {
+      sendHeldOnLeave();
+    }
   });
 }
 
 /**
- * Stores an answer from the banner. The page in view was already counted
- * before the answer, so it is sent again only when a Yes follows a No
- * (nothing was sent for it then).
+ * Stores an answer from the banner. After a Yes the held page views go out
+ * once, identified; if there are none (the visitor already left and came
+ * back, so they went out anonymously), the page in view is sent only when the
+ * Yes follows a No (nothing was sent for it then). After a No they are dropped.
  */
 export function choose(choice: Consent) {
   const before = storedConsent();
@@ -173,11 +221,13 @@ export function choose(choice: Consent) {
   if (choice === "yes") {
     void load().then((ph) => {
       ph.opt_in_capturing();
-      if (before === "no") sendPage();
+      if (held.length > 0) sendHeld(false);
+      else if (before === "no") sendPage();
     });
-  } else if (posthog) {
+  } else {
+    held = [];
     // Removes PostHog's browser identifier; before_send drops everything from now on.
-    posthog.opt_out_capturing();
+    posthog?.opt_out_capturing();
   }
 }
 

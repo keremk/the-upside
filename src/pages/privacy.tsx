@@ -63,7 +63,9 @@ export function PrivacyPage() {
         tell visits apart within one day, PostHog calculates a code on its servers from your network address, browser
         details and the website’s name, combined with a random value it replaces every day. PostHog does not keep your
         network address, a location, or your browser and device details with these page views, and the daily change
-        means a returning visitor is counted again on another day. Nothing else you do on the website is sent. Our legal
+        means a returning visitor is counted again on another day. These page views are held in the page until you
+        answer or leave: when you leave without answering they are sent as described here, and when you answer they are
+        handled as your answer says below. Nothing else you do on the website is sent. Our legal
         basis for this counting is our legitimate interest in knowing how many people visit and which stories they read.
       </p>
       <p>
@@ -72,10 +74,12 @@ export function PrivacyPage() {
         source, post or person’s profile (we record the kind of link and the website it goes to), playing a story’s
         film, opening the RSS feed, and switching between the light and dark theme. This can include the page address,
         the story you are on, the event time, the browser identifier, browser and device information, and approximate
-        location derived from your network address.
+        location derived from your network address. The pages you viewed on this visit before choosing Yes are sent
+        then, in the same way.
       </p>
       <p>
-        <b>If you choose No,</b> the website sends nothing to PostHog, not even the anonymous count, and stores nothing
+        <b>If you choose No,</b> the website sends nothing to PostHog, not even the anonymous count for the pages you
+        viewed before answering, and stores nothing
         for analytics in your browser except your choice.
       </p>
       <p>
