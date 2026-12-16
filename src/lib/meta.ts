@@ -86,6 +86,18 @@ export function metaForPath(pathname: string): PageMeta {
     };
   }
 
+  if (path === "/fields") {
+    return {
+      title: `Fields · ${siteConfig.name}`,
+      description: `Every field on ${siteConfig.name}, from biology to law, with its newest story.`,
+      path: "/fields",
+      image: leadImage ? abs(leadImage) : undefined,
+      imageAlt: leadAlt,
+      type: "website",
+      jsonLd: [websiteLd()],
+    };
+  }
+
   if (path === "/people") {
     return {
       title: `People to follow · ${siteConfig.name}`,

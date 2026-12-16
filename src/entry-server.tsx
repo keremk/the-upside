@@ -24,6 +24,7 @@ export function routes(): string[] {
     "/people",
     "/week",
     "/privacy",
+    "/fields",
     ...categorySlugs.map((category) => `/field/${category}`),
     ...stories.map((story) => `/stories/${story.slug}`),
   ];

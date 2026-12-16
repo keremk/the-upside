@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Link } from "react-router";
 import { bentoClass, bentoRole } from "../lib/bento.ts";
 import { formatShortDate, formatSpan } from "../lib/dates.ts";
@@ -10,6 +11,7 @@ import { fieldGroups, getCategory, type CategorySlug } from "../../site.config.t
 import { EditorsNote } from "./editors-note.tsx";
 import { CategoryPeople } from "./category-people.tsx";
 import { CoverPlate } from "./cover-plate.tsx";
+import { FieldShelves } from "./field-shelves.tsx";
 import { StoryCard } from "./story-card.tsx";
 import { StoryRail } from "./story-rail.tsx";
 
@@ -35,7 +37,10 @@ export function Edition({
     return (
       <div className="wrap field-page">
         <header className="field-intro">
-          <p className="kicker">Field</p>
+          <p className="kicker desk-only">Field</p>
+          <Link to="/fields" className="back-chip phone-only">
+            <span aria-hidden="true">‹</span> All fields
+          </Link>
           <h1>{category?.label}</h1>
           <p>{category?.description}</p>
           {filtered.length > 0 ? (
@@ -103,19 +108,23 @@ export function Edition({
           );
           if (items.length === 0) return null;
           return (
-            <StoryRail
-              key={group.id}
-              id={group.id}
-              label={group.label}
-              stories={items}
-              newestDate={newest}
-              aside={
-                <>
-                  <p>{group.description}</p>
-                  <GroupLinks slugs={group.slugs} />
-                </>
-              }
-            />
+            <Fragment key={group.id}>
+              <div className="desk-only">
+                <StoryRail
+                  id={group.id}
+                  label={group.label}
+                  stories={items}
+                  newestDate={newest}
+                  aside={
+                    <>
+                      <p>{group.description}</p>
+                      <GroupLinks slugs={group.slugs} />
+                    </>
+                  }
+                />
+              </div>
+              <FieldShelves group={group} stories={stories} leadSlug={split.lead?.slug} newestDate={newest} />
+            </Fragment>
           );
         })}
       </div>

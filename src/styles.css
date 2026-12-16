@@ -717,16 +717,28 @@ main,
   .field-panel.is-open { grid-template-columns: 1fr; }
 }
 
+/* Phones: This week is one sideways row, like the other rails, instead of a
+   stacked grid that ran about seven screens before the first group. */
 @media (max-width: 720px) {
   .bento,
-  .bento.odd { grid-template-columns: 1fr; }
+  .bento.odd {
+    position: relative;
+    overscroll-behavior-x: contain;
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0.2rem 0 0.6rem;
+    scrollbar-color: var(--paper-2) transparent;
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 56px), transparent);
+  }
   .bento-item,
   .bento-item.feature,
   .bento-item.span-6,
   .bento-item.span-12,
   .bento.odd .bento-item:last-child {
-    grid-column: 1 / -1;
-    grid-row: auto;
+    flex: 0 0 min(320px, 78vw);
+    scroll-snap-align: start;
   }
   .bento .frame,
   .bento .feature .frame {
@@ -735,6 +747,123 @@ main,
     min-height: 0;
   }
 }
+
+/* Phone and desktop copies of the same part of a page. Each keeps its own display. */
+@media (min-width: 721px) {
+  .phone-only { display: none !important; }
+}
+@media (max-width: 720px) {
+  .desk-only { display: none !important; }
+}
+.nav-menu[aria-current="page"] { background: var(--ink); color: var(--paper); }
+
+/* Phones: one shelf per field under each group heading (field-shelves.tsx). */
+.shelf-group-head h2 { margin: 0; font-size: clamp(1.8rem, 3vw, 2.5rem); }
+.shelf-group-head p { margin: 0.25rem 0 0; color: var(--muted); }
+.shelf { margin-top: 1.1rem; }
+.shelf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.2rem;
+}
+.shelf-head h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.shelf-count {
+  color: var(--muted);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.rail.compact .story-card { flex: 0 0 min(260px, 64vw); }
+.rail.compact .card-copy { padding: 0.7rem 0.85rem 0.85rem; }
+.rail.compact .card-title { font-size: 1.12rem; }
+.rail.compact .card-hook { display: none; }
+
+/* Phones: field pages lead back to the Fields page. */
+.back-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0 0.95rem 0 0.75rem;
+  margin-bottom: 0.6rem;
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* The Fields page (pages/fields.tsx). */
+.fields-page { padding: 2rem 0 3rem; }
+.fields-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 0.4rem 1.2rem;
+  align-items: start;
+}
+.fields-group h2 {
+  margin: 1.4rem 0 0.5rem;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.fields-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.fields-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px 12px;
+  gap: 12px;
+  align-items: center;
+  min-height: 76px;
+  padding: 10px 12px 10px 16px;
+  color: var(--ink);
+  text-decoration: none;
+  border-top: 1px solid var(--line);
+}
+.fields-list li:first-child .fields-row { border-top: 0; }
+.fields-row:hover { background: var(--paper-2); }
+.fields-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fields-name { display: flex; align-items: center; gap: 0.5rem; font-weight: 650; font-size: 1.12rem; }
+.fields-count { color: var(--muted); font-weight: 400; font-size: 0.95rem; }
+.fields-latest {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.fields-thumb {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--paper-2);
+}
+.fields-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fields-plate { position: absolute; inset: 0; }
+.fields-chev { color: var(--muted); font-size: 1.3rem; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

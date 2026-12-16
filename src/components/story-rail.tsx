@@ -58,7 +58,7 @@ export function StoryRail({
       </div>
       <div className="rail" ref={scroller} tabIndex={0} aria-label={`${label}, chosen by importance and how recent they are`}>
         {stories.map((story) => (
-          <StoryCard key={story.slug} story={story} newestDate={newestDate} />
+          <StoryCard key={story.slug} story={story} newestDate={newestDate} lazy />
         ))}
       </div>
     </section>

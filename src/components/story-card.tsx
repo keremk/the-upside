@@ -4,7 +4,16 @@ import { formatShortDate } from "../lib/dates.ts";
 import { getCategory } from "../../site.config.ts";
 import { CoverPlate } from "./cover-plate.tsx";
 
-export function StoryCard({ story, newestDate }: { story: Story; newestDate?: string }) {
+export function StoryCard({
+  story,
+  newestDate,
+  lazy = false,
+}: {
+  story: Story;
+  newestDate?: string;
+  /** Load the image only when it nears the screen. Also keeps a hidden (display: none) card from fetching it. */
+  lazy?: boolean;
+}) {
   const category = getCategory(story.category);
   const focus = story.hero?.focus ?? "center";
   const position = focus === "left" ? "left center" : focus === "top" ? "center top" : "center";
@@ -14,7 +23,12 @@ export function StoryCard({ story, newestDate }: { story: Story; newestDate?: st
     <Link to={`/stories/${story.slug}`} className="story-card">
       <span className="frame">
         {story.hero?.image ? (
-          <img src={story.hero.image} alt="" style={{ objectPosition: position }} />
+          <img
+            src={story.hero.image}
+            alt=""
+            style={{ objectPosition: position }}
+            loading={lazy ? "lazy" : undefined}
+          />
         ) : (
           <CoverPlate title={story.title} color={category?.color ?? "#1a1410"} />
         )}

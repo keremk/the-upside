@@ -22,6 +22,7 @@ export function SectionNav({
 }) {
   const { pathname } = useLocation();
   const onField = pathname.startsWith("/field/");
+  const onFields = pathname === "/fields";
 
   return (
     <nav className="nav-links" aria-label="Sections">
@@ -39,9 +40,18 @@ export function SectionNav({
           </Link>
         );
       })}
+      {/* Phones get a page, not the dropdown, so Back from a field returns to the list. */}
+      <Link
+        to="/fields"
+        className={onField ? "nav-menu phone-only is-here" : "nav-menu phone-only"}
+        aria-current={onFields ? "page" : undefined}
+        onClick={onNavigate}
+      >
+        Fields
+      </Link>
       <button
         type="button"
-        className={onField && !fieldsOpen ? "nav-menu is-here" : "nav-menu"}
+        className={onField && !fieldsOpen ? "nav-menu desk-only is-here" : "nav-menu desk-only"}
         aria-expanded={fieldsOpen}
         aria-controls="field-menu"
         onClick={onToggleFields}
