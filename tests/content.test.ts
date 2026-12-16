@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { statSync } from "node:fs";
+import path from "node:path";
 import { describe, it } from "node:test";
 import editionFile from "../content/edition.json" with { type: "json" };
 import { bentoColumns, bentoRole } from "../src/lib/bento.ts";
@@ -14,6 +16,7 @@ import { latestEditionDate } from "../src/lib/edition-date.ts";
 import { isListed } from "../src/lib/story-logic.ts";
 import { toEmbedUrl } from "../src/lib/video.ts";
 import { categorySlugs, fieldGroups, getSiteUrl, siteConfig } from "../site.config.ts";
+import { contentWatchFiles } from "../vite.content.ts";
 
 describe("site config", () => {
   it("keeps the publication name and domain in one place", () => {
@@ -333,6 +336,17 @@ describe("people", () => {
     assert.ok(lab.stories.length >= 2);
     assert.ok(people.some((person) => person.handle === "thesteveway"));
     assert.ok(people.some((person) => person.handle === "astro_nolan"));
+  });
+});
+
+describe("dev content watch", () => {
+  it("watches story files and not the stories directory", () => {
+    const files = contentWatchFiles();
+    assert.ok(files.length > 14);
+    assert.ok(files.every((file) => statSync(file).isFile()));
+    assert.equal(files.some((file) => file.endsWith(`${path.sep}content${path.sep}stories`)), false);
+    assert.ok(files.some((file) => file.endsWith(`${path.sep}edition.json`)));
+    assert.ok(files.some((file) => file.endsWith(`${path.sep}alphafold-kinome.md`)));
   });
 });
 
