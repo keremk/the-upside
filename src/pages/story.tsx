@@ -7,6 +7,7 @@ import { StoryCard } from "../components/story-card.tsx";
 import { StoryFigure } from "../components/story-figure.tsx";
 import { VideoEmbed } from "../components/video-embed.tsx";
 import { formatDate } from "../lib/dates.ts";
+import { newestFilingDate } from "../lib/rank.ts";
 import { profileFor } from "../lib/profiles.ts";
 import type { Source } from "../lib/schema.ts";
 import { relatedStories } from "../lib/story-logic.ts";
@@ -21,6 +22,7 @@ export function StoryPage() {
   if (!story) return <NotFoundPage />;
 
   const related = relatedStories(stories, story);
+  const newest = newestFilingDate(stories) ?? undefined;
   const category = getCategory(story.category);
   const quotes = story.sources.filter(
     (source): source is Extract<Source, { type: "x" }> => source.type === "x" && Boolean(source.text),
@@ -113,7 +115,7 @@ export function StoryPage() {
             <h2 id="more-stories">More stories</h2>
             <div className="more-grid">
               {related.map((item) => (
-                <StoryCard key={item.slug} story={item} />
+                <StoryCard key={item.slug} story={item} newestDate={newest} />
               ))}
             </div>
           </section>

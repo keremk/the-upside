@@ -40,7 +40,7 @@ The homepage headline is not the newest file. Set it in `content/edition.json`:
 { "lead": "alphafold-kinome" }
 ```
 
-`lead` is a story slug. It must already exist and be published (`draft` and hidden samples fail `pnpm check`). Change this when the day's headline changes. Pick the story that best shows what AI can do. Do not lead with a company's internal headcount.
+`lead` is a story slug. It must already exist and be on the site (a hidden sample fails `pnpm check`). Change this when the day's headline changes. Pick the story that best shows what AI can do. Do not lead with a company's internal headcount. The current lead is `alphafold-kinome` until the editor changes it.
 
 Do not invent a source, a handle, a quotation, a status id, or a number. If you have a post but not its exact words, link the status URL and omit `text`. Quote posts accurately. Link the critique when there is one.
 
@@ -51,7 +51,7 @@ Create `content/stories/{slug}.md`.
 - The filename is the URL: `/stories/{slug}`.
 - Slug shape: lowercase words and hyphens, `a-clear-title.md`. No underscores, no capitals, no dates-only names.
 - One story per file.
-- `status: published` when it is ready. `draft` stays off the site and out of the browser bundle. `sample` is a design fixture and stays hidden while `includeSamples` is false in `site.config.ts`.
+- `status: published`. That is the normal story. It is on the site, in the feed, and in the browser bundle as soon as it is in this folder. There is no draft status and no way to hide a story from readers by marking it draft. `sample` is a design fixture and stays hidden while `includeSamples` is false in `site.config.ts`.
 
 `date` is the day it is filed here (`YYYY-MM-DD`). `originalDate` is when the work was reported, if that day is different.
 
@@ -122,3 +122,7 @@ pnpm check
 That typechecks, validates every story and avatar, and rebuilds the prerendered pages, the sitemap, and the RSS feed. Open the new URL with `pnpm dev` or `pnpm preview` and read the card, the italic sentence, and the sources as a tired reader would.
 
 Do not change `site.config.ts` to make a story fit. Do not add a claim the source does not make.
+
+## Review
+
+A daily pull request can carry a preview of the new stories for the editor to read on GitHub. See [review-artifact.md](review-artifact.md). That preview does not publish the site. Publishing stays on the maintainer's laptop.

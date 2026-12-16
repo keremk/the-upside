@@ -6,6 +6,7 @@ import { HomePage } from "./pages/home.tsx";
 import { NotFoundPage } from "./pages/not-found.tsx";
 import { PeoplePage } from "./pages/people.tsx";
 import { StoryPage } from "./pages/story.tsx";
+import { WeekPage } from "./pages/week.tsx";
 
 export function App() {
   return (
@@ -13,6 +14,7 @@ export function App() {
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route path="about" element={<AboutPage />} />
+        <Route path="week" element={<WeekPage />} />
         <Route path="people" element={<PeoplePage />} />
         <Route path="field/:category" element={<FieldPage />} />
         <Route path="stories/:slug" element={<StoryPage />} />

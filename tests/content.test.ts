@@ -1,18 +1,22 @@
 import assert from "node:assert/strict";
+import { statSync } from "node:fs";
+import path from "node:path";
 import { describe, it } from "node:test";
 import editionFile from "../content/edition.json" with { type: "json" };
 import { bentoColumns, bentoRole } from "../src/lib/bento.ts";
-import { weekWindow, splitEdition } from "../src/lib/digest.ts";
+import { storiesThisWeek, WEEK_HOME_CAP, weekWindow, splitEdition } from "../src/lib/digest.ts";
+import { featureGroup, importanceScore, storyRank } from "../src/lib/rank.ts";
 import { aggregatePeople } from "../src/lib/people.ts";
 import { fieldPreview, labResearchers, profilesInCategory } from "../src/lib/profiles.ts";
 import { buildRss } from "../src/lib/rss.ts";
-import { editionSchema, profileSchema, storySchema } from "../src/lib/schema.ts";
+import { editionSchema, profileSchema, storySchema, type Story } from "../src/lib/schema.ts";
 import { addedOnForVisible, storyAddedOn } from "../scripts/added-on.ts";
 import { getVisibleStories, loadAllStories } from "../scripts/load-stories.ts";
 import { latestEditionDate } from "../src/lib/edition-date.ts";
 import { isListed } from "../src/lib/story-logic.ts";
 import { toEmbedUrl } from "../src/lib/video.ts";
-import { getSiteUrl, siteConfig } from "../site.config.ts";
+import { categorySlugs, fieldGroups, getSiteUrl, siteConfig } from "../site.config.ts";
+import { contentWatchFiles } from "../vite.content.ts";
 
 describe("site config", () => {
   it("keeps the publication name and domain in one place", () => {
@@ -28,7 +32,7 @@ describe("stories", () => {
 
   it("loads the researched edition", () => {
     const published = stories.filter((story) => story.status === "published");
-    assert.equal(published.length, 47);
+    assert.equal(published.length, 62);
     assert.equal(stories.some((story) => story.slug === "a-gemini-agent-rolls-out"), false);
     assert.ok(stories.every((story) => story.sources.length >= 1));
     assert.ok(stories.every((story) => story.status !== "published" || Boolean(story.hero?.image)));
@@ -43,15 +47,34 @@ describe("stories", () => {
     assert.ok(visible.some((story) => story.slug === parsed.lead && story.status === "published"));
   });
 
-  it("hides drafts and can hide samples", () => {
+  it("lists published stories and can hide samples", () => {
     assert.equal(isListed("published", false), true);
     assert.equal(isListed("sample", true), true);
     assert.equal(isListed("sample", false), false);
-    assert.equal(isListed("draft", true), false);
+    const visible = getVisibleStories();
     assert.deepEqual(
-      getVisibleStories().map((story) => story.slug),
+      visible.map((story) => story.slug),
       stories.filter((story) => isListed(story.status, siteConfig.includeSamples)).map((story) => story.slug),
     );
+    for (const slug of [
+      "hash-tables-need-randomness",
+      "beal-conjecture-ai-proof",
+      "gemini-speeds-up-science-software",
+      "gemini-designs-rubisco-enzymes",
+      "shredded-documents-reassembled",
+      "passive-quantum-memory-3d",
+      "network-capacity-uncomputable",
+      "probable-black-hole-gaia",
+      "nucleo-rna-structures",
+      "one-person-ai-short-grand-prix",
+      "ai-features-festival-and-cinema",
+      "talos-engine-for-agents",
+      "agents-drive-unreal-and-blender",
+      "shader-skills-and-fframes",
+    ]) {
+      assert.equal(visible.some((story) => story.slug === slug && story.status === "published"), true, slug);
+    }
+    assert.ok(visible.filter((story) => story.category === "gamedev").length >= 3);
   });
 
   it("rejects a published story with an empty hero", () => {
@@ -68,8 +91,19 @@ describe("stories", () => {
     assert.equal(result.success, false);
   });
 
-  it("lets a draft ship without a hero image", () => {
-    const result = storySchema.safeParse({
+  it("lets a sample omit a hero image and rejects a removed draft status", () => {
+    const sample = storySchema.safeParse({
+      title: "A title that is long enough",
+      date: "2026-12-15",
+      status: "sample",
+      category: "math",
+      summary: "A summary that is definitely long enough to pass the minimum length check.",
+      whatHappened: "What happened, written out in enough detail that a reader could follow it without a glossary.",
+      whyItMatters: "Why it matters, written for someone who does not work in the field and still wants the point.",
+      sources: [{ type: "other", title: "A source", url: "https://example.com/story" }],
+    });
+    assert.equal(sample.success, true);
+    const draft = storySchema.safeParse({
       title: "A title that is long enough",
       date: "2026-12-15",
       status: "draft",
@@ -79,7 +113,7 @@ describe("stories", () => {
       whyItMatters: "Why it matters, written for someone who does not work in the field and still wants the point.",
       sources: [{ type: "other", title: "A source", url: "https://example.com/story" }],
     });
-    assert.equal(result.success, true);
+    assert.equal(draft.success, false);
   });
 
   it("rejects a story with no sources", () => {
@@ -173,6 +207,80 @@ describe("digest", () => {
   });
 });
 
+function fixture(overrides: Partial<Story> & Pick<Story, "slug">): Story {
+  return {
+    title: "A title that is long enough",
+    date: "2026-12-16",
+    status: "published",
+    category: "math",
+    summary: "A summary that is definitely long enough to pass the minimum.",
+    whatHappened: "What happened, written out in enough detail that a reader could follow it.",
+    whyItMatters: "Why it matters, written for someone who does not work in the field at all.",
+    sources: [{ type: "other", title: "A source", url: "https://example.com/story" }],
+    people: [],
+    body: "",
+    ...overrides,
+  };
+}
+
+describe("homepage", () => {
+  it("puts every category in exactly one group", () => {
+    const seen = fieldGroups.flatMap((group) => [...group.slugs]);
+    assert.deepEqual([...seen].sort(), [...categorySlugs].sort());
+    assert.equal(new Set(seen).size, seen.length);
+  });
+
+  it("caps This week at 15 and keeps a full newest-first list", () => {
+    const visible = getVisibleStories();
+    const home = storiesThisWeek(visible, "alphafold-kinome", false);
+    const all = storiesThisWeek(visible, "alphafold-kinome", true);
+    assert.ok(home.length > WEEK_HOME_CAP);
+    assert.equal(home.slice(0, WEEK_HOME_CAP).length, WEEK_HOME_CAP);
+    assert.equal(home.some((story) => story.slug === "alphafold-kinome"), false);
+    assert.equal(all.some((story) => story.slug === "alphafold-kinome"), true);
+    for (let index = 1; index < all.length; index += 1) {
+      assert.ok(all[index - 1].date >= all[index].date);
+    }
+    assert.equal(home[0]?.date, "2026-12-16");
+  });
+
+  it("features every field in a group and lets a new story outrank an old paper", () => {
+    const visible = getVisibleStories();
+    const newest = visible[0]?.date ?? "2026-12-16";
+    for (const group of fieldGroups) {
+      const featured = featureGroup(visible, group.slugs, newest, 8, "alphafold-kinome");
+      const present = new Set(
+        visible
+          .filter((story) => group.slugs.includes(story.category) && story.slug !== "alphafold-kinome")
+          .map((story) => story.category),
+      );
+      for (const slug of present) {
+        assert.equal(featured.some((story) => story.category === slug), true, `${group.id}:${slug}`);
+      }
+      assert.ok(featured.length <= 8);
+    }
+
+    const paper = fixture({
+      slug: "recent-paper",
+      date: "2026-12-13",
+      sources: [
+        { type: "paper", title: "A paper", url: "https://example.com/p", author: "A. Person", publication: "arXiv" },
+      ],
+    });
+    const oldPaper = fixture({
+      slug: "old-paper",
+      date: "2026-11-01",
+      sources: [
+        { type: "paper", title: "A paper", url: "https://example.com/p", author: "A. Person", publication: "arXiv" },
+      ],
+    });
+    const thin = fixture({ slug: "thin-today", date: "2026-12-16" });
+    assert.ok(storyRank(paper, "2026-12-16") > storyRank(thin, "2026-12-16"));
+    assert.ok(storyRank(thin, "2026-12-16") > storyRank(oldPaper, "2026-12-16"));
+    assert.ok(importanceScore(paper) > importanceScore(thin));
+  });
+});
+
 describe("profiles", () => {
   it("requires a why when a profile is placed in the directory", () => {
     const listed = profileSchema.safeParse({
@@ -209,7 +317,7 @@ describe("profiles", () => {
     const preview = fieldPreview("math");
     assert.ok(preview.length >= 3 && preview.length <= 6);
     assert.equal(preview[0]?.categories?.[0], "math");
-    assert.equal(labResearchers().length, 19);
+    assert.equal(labResearchers().length, 20);
     for (const person of [...math, ...labResearchers()]) {
       assert.equal("source" in person, false);
       assert.ok(person.why && person.why.length >= 40);
@@ -228,6 +336,17 @@ describe("people", () => {
     assert.ok(lab.stories.length >= 2);
     assert.ok(people.some((person) => person.handle === "thesteveway"));
     assert.ok(people.some((person) => person.handle === "astro_nolan"));
+  });
+});
+
+describe("dev content watch", () => {
+  it("watches story files and not the stories directory", () => {
+    const files = contentWatchFiles();
+    assert.ok(files.length > 14);
+    assert.ok(files.every((file) => statSync(file).isFile()));
+    assert.equal(files.some((file) => file.endsWith(`${path.sep}content${path.sep}stories`)), false);
+    assert.ok(files.some((file) => file.endsWith(`${path.sep}edition.json`)));
+    assert.ok(files.some((file) => file.endsWith(`${path.sep}alphafold-kinome.md`)));
   });
 });
 

@@ -1,6 +1,11 @@
 import { siteConfig } from "../../site.config.ts";
 import type { Story, StoryStatus } from "./schema.ts";
 
+/**
+ * A story file is on the site when it is published.
+ * Samples are design fixtures and stay off while `includeSamples` is false.
+ * There is no draft status: a file in content/stories is not a private copy.
+ */
 export function isListed(status: StoryStatus, includeSamples: boolean = siteConfig.includeSamples): boolean {
   if (status === "published") return true;
   if (status === "sample") return includeSamples;

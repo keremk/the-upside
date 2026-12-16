@@ -27,6 +27,22 @@ export function formatDate(iso: string): string {
   return longDate.format(utcDate(iso));
 }
 
+const shortDate = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  timeZone: "UTC",
+});
+
+/** Card date, for example "16 Dec". */
+export function formatShortDate(iso: string): string {
+  return shortDate.format(utcDate(iso));
+}
+
+export function daysBetween(laterIso: string, earlierIso: string): number {
+  const ms = utcDate(laterIso).getTime() - utcDate(earlierIso).getTime();
+  return Math.round(ms / 86_400_000);
+}
+
 export function formatWeekday(iso: string): string {
   return weekday.format(utcDate(iso));
 }

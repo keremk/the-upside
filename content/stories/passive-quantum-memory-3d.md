@@ -2,7 +2,7 @@
 title: "A physicist and Gemini show quantum memory could hold itself together in 3D"
 date: "2026-12-16"
 originalDate: "2026-11-16"
-status: draft
+status: published
 category: physics
 summary: "Quantum bits fall apart without constant correction. Stanford's Patrick Hayden, working with Gemini, proved a 3D design that protects them on its own, and Google says a computer checked the proof."
 whatHappened: |

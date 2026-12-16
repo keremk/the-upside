@@ -21,6 +21,7 @@ export function buildSitemap(stories: readonly Story[]): string {
     { loc: `${siteUrl}/`, lastmod: homeLastMod, changefreq: "daily", priority: "1.0" },
     { loc: `${siteUrl}/about`, changefreq: "monthly", priority: "0.6" },
     { loc: `${siteUrl}/people`, changefreq: "weekly", priority: "0.7" },
+    { loc: `${siteUrl}/week`, lastmod: homeLastMod, changefreq: "daily", priority: "0.8" },
     ...categorySlugs.map((category) => ({
       loc: `${siteUrl}/field/${category}`,
       changefreq: "weekly",

@@ -385,6 +385,16 @@
     ],
     "why": "An engineer focused on evaluating AI systems, who shares practical advice on testing whether AI products actually work."
   },
+  "dimillian": {
+    "name": "Thomas Ricouard",
+    "handle": "Dimillian",
+    "avatar": "/media/avatars/dimillian.jpg",
+    "categories": [
+      "software",
+      "creative"
+    ],
+    "why": "A Swift and iOS developer who works on developer experience for Codex at OpenAI. He posts the 3D places he builds with GPT-6.3 Astra, including a pool you can walk through in a browser."
+  },
   "emollick": {
     "name": "Ethan Mollick",
     "handle": "emollick",
@@ -954,6 +964,16 @@
     ],
     "group": "lab-researchers",
     "why": "Founding mathematician at Axiom and a professor at the University of Virginia. He explains new machine-checked proofs in public."
+  },
+  "__alpoge__": {
+    "name": "Levent Alpöge",
+    "handle": "__alpoge__",
+    "avatar": "/media/avatars/__alpoge__.jpg",
+    "categories": [
+      "math"
+    ],
+    "group": "lab-researchers",
+    "why": "A number theorist and member of the technical staff at Anthropic. He was a junior fellow at Harvard and posts about mathematics and safe AI."
   },
   "jonfroehlich": {
     "name": "Jon Froehlich",

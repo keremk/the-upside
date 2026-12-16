@@ -2,7 +2,7 @@
 title: "An AI rebuilt shredded pages from one photo, a puzzle computers have chased since 1964"
 date: "2026-12-16"
 originalDate: "2026-12-15"
-status: draft
+status: published
 category: computer-science
 summary: "A student cut four documents in what he called a cross-cut shredder, took one overhead photo of the pile, and GPT-6.3 Astra put every page back together in about 20 minutes."
 whatHappened: |

@@ -22,6 +22,7 @@ export function routes(): string[] {
     "/",
     "/about",
     "/people",
+    "/week",
     ...categorySlugs.map((category) => `/field/${category}`),
     ...stories.map((story) => `/stories/${story.slug}`),
   ];

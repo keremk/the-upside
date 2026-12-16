@@ -2,7 +2,7 @@
 title: "An independent researcher and AI agents make the case for a hidden black hole"
 date: "2026-12-16"
 originalDate: "2026-12-11"
-status: draft
+status: published
 category: astronomy
 summary: "Working from home with Claude and his own agent software, Varun Mathur argues that a star Gaia flagged as a maybe circles an invisible object 8.5 times the Sun's mass, very probably a black hole."
 whatHappened: |

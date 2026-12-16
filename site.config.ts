@@ -19,7 +19,7 @@ export const siteConfig = {
   /**
    * Sample stories are design fixtures. They stay visible while this is true,
    * and disappear from the site, the feed, and the people directory when an
-   * editor sets it to false. Drafts are always hidden.
+   * editor sets it to false.
    */
   includeSamples: false,
 } as const;
@@ -56,9 +56,11 @@ export type Category = {
   color: string;
 };
 
-export type FieldRail = {
+export type FieldGroup = {
   id: string;
   label: string;
+  /** One line under the carousel title. Written for a reader, not a specialist. */
+  description: string;
   slugs: readonly CategorySlug[];
 };
 
@@ -165,14 +167,43 @@ export const categories: readonly Category[] = [
   },
 ];
 
-/** Browse rows on the homepage. A story appears in the first rail that lists its field. */
-export const fieldRails: readonly FieldRail[] = [
-  { id: "science", label: "Science", slugs: ["math", "physics", "astronomy", "biology", "computer-science"] },
-  { id: "health", label: "Health", slugs: ["medicine"] },
-  { id: "access", label: "Accessibility", slugs: ["accessibility"] },
-  { id: "making", label: "Creativity", slugs: ["filmmaking", "gamedev", "creative"] },
-  { id: "building", label: "Work and software", slugs: ["work", "software", "logistics"] },
-  { id: "models", label: "New models", slugs: ["models"] },
+/**
+ * Homepage carousels and the Fields menu. Every category is in exactly one group.
+ * Science is the cluster Kerem asked for (math, biology, physics), plus astronomy
+ * and computer science, which read as discoveries rather than product news.
+ * Law sits with Work so it is on the homepage; it had no rail before.
+ */
+export const fieldGroups: readonly FieldGroup[] = [
+  {
+    id: "science",
+    label: "Science",
+    description: "Proofs, living systems, matter, the sky, and what a computer can settle.",
+    slugs: ["math", "biology", "physics", "astronomy", "computer-science"],
+  },
+  {
+    id: "health",
+    label: "Health",
+    description: "Care, trials, and tools that give someone a way through the day.",
+    slugs: ["medicine", "accessibility"],
+  },
+  {
+    id: "making",
+    label: "Making",
+    description: "Films, games, and tools for images, music, and design.",
+    slugs: ["filmmaking", "gamedev", "creative"],
+  },
+  {
+    id: "work",
+    label: "Work",
+    description: "Jobs, software, moving goods, and the law.",
+    slugs: ["work", "software", "logistics", "law"],
+  },
+  {
+    id: "models",
+    label: "New models",
+    description: "What a person can do with a model that just shipped.",
+    slugs: ["models"],
+  },
 ];
 
 export function getCategory(slug: string): Category | undefined {

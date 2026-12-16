@@ -23,7 +23,7 @@ if (!editionParsed.success) {
 const lead = visibleStories(stories).find((story) => story.slug === editionParsed.data.lead);
 if (!lead) {
   console.error(
-    `content/edition.json lead "${editionParsed.data.lead}" must be the slug of a published story.`,
+    `content/edition.json lead "${editionParsed.data.lead}" must be the slug of a story on the site.`,
   );
   process.exit(1);
 }

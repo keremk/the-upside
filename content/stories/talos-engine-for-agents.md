@@ -2,7 +2,7 @@
 title: "A game engine built from scratch for AI agents to build, play and fix games"
 date: "2026-12-16"
 originalDate: "2026-12-15"
-status: draft
+status: published
 category: gamedev
 summary: "Sean Pinnock launched Talos Engine, a game engine designed around how AI agents work rather than how people click. In his tests, agents finished the same tasks two to three times faster than in a standard engine."
 whatHappened: |

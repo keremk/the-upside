@@ -39,6 +39,29 @@ export function groupByDay<T extends DatedItem>(items: T[]): DayGroup<T>[] {
     .map(([date, grouped]) => ({ date, items: grouped }));
 }
 
+/** Homepage "This week" shows this many stories. The rest live on /week. */
+export const WEEK_HOME_CAP = 15;
+
+/**
+ * Stories filed in the seven-day window, newest first.
+ * The homepage omits the lead so it is not repeated under the headline.
+ * /week includes the lead when its filing date falls in the window.
+ */
+export function storiesThisWeek<T extends DatedItem>(
+  stories: readonly T[],
+  leadSlug?: string,
+  includeLead = false,
+): T[] {
+  const split = splitEdition(stories, leadSlug);
+  if (!split.window) return [];
+  const { start, end } = split.window;
+  return stories.filter((story) => {
+    if (story.date < start || story.date > end) return false;
+    if (!includeLead && story.slug === split.lead?.slug) return false;
+    return true;
+  });
+}
+
 /**
  * `leadSlug` is the editor's homepage headline. Stories are newest-first.
  * The week is the seven days ending on the newest story, excluding the lead.

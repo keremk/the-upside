@@ -2,7 +2,7 @@
 
 A public, visual-first site for the optimistic side of AI news. The upside rarely gets covered. This site fills that void, says which side it picks, explains developments a non-specialist can use, and points each story at the original X post, research, or person.
 
-The stories in the repo today are the researched set (17 published pieces). Where a claim is still under review, rests on a company's own post, or is a creator's demo, the story says so. `includeSamples` is false, so design samples stay hidden. Drafts are never shown.
+The stories in `content/stories` are the site. A story with `status: published` is visible. Where a claim is still under review, rests on a company's own post, or is a creator's demo, the story says so. `includeSamples` is false, so design samples stay hidden. There is no draft status: filing a story is how it goes on the site.
 
 ## Run
 
@@ -57,8 +57,8 @@ Security headers match the approach in Previously: a `_headers` file on the stat
 
 | Path | What |
 | --- | --- |
-| `site.config.ts` | Name, tagline, domain, field colors, homepage rails |
-| `content/edition.json` | Homepage lead slug. Must be a published story |
+| `site.config.ts` | Name, tagline, domain, field colors, homepage groups |
+| `content/edition.json` | Homepage lead slug. Must be a story on the site |
 | `content/stories` | One Markdown file per story |
 | `content/profiles.json` | Avatar lookup, keyed by lowercase X handle. Optional `categories`, `group`, and `why` place someone in the directory |
 | `public/media` | Story images and avatars |
@@ -78,7 +78,7 @@ Stories are `content/stories/{slug}.md`. The filename is the URL slug: lowercase
 title: "8–140 characters"
 date: "YYYY-MM-DD"             # when it is filed here
 originalDate: "YYYY-MM-DD"    # optional; when the work was reported
-status: published              # draft | sample | published
+status: published              # published | sample
 category: medicine             # one of the slugs below
 summary: "40–360 characters. Card hook and the big italic sentence."
 whatHappened: |
@@ -125,9 +125,8 @@ people:                        # default []
 
 | Status | On the site |
 | --- | --- |
-| `draft` | Hidden. The text is not shipped to the browser. |
+| `published` | Shown. This is how a daily story is filed. |
 | `sample` | Shown only while `includeSamples` is true. Labeled Sample, and `[Sample]` in the feed. |
-| `published` | Shown. |
 
 | Slug | Label |
 | --- | --- |
@@ -147,9 +146,11 @@ people:                        # default []
 | `work` | Work |
 | `models` | Model releases |
 
-Field colors live on those categories in `site.config.ts`. Homepage rails group them (Science, Health, Accessibility, Creativity, Work and software, New models). Science includes astronomy and computer science. Creativity includes filmmaking and game development. Law has a field page and no homepage rail.
+Field colors live on those categories in `site.config.ts`. Homepage carousels and the Fields menu use the same groups: Science (math, biology, physics, astronomy, computer science), Health (medicine, accessibility), Making (filmmaking, game development, creative tools), Work (work, software, logistics, law), and New models. Every category is in one group.
 
-Sort order is date descending, then `originalDate` descending, then title. The homepage lead is the `lead` slug in `content/edition.json`, not automatically the newest file. "This week" is the seven days ending on the newest story, excluding that lead. Older stories are listed on each field page, newest first. They are not repeated in an Earlier row on the homepage.
+Sort order is date descending, then `originalDate` descending, then title. The homepage lead is the `lead` slug in `content/edition.json`, not automatically the newest file. "This week" is the seven days ending on the newest story, excluding that lead, newest first, capped at 15 on the homepage. `/week` lists the whole window, including the lead when it was filed in those seven days. Each field page lists all of its stories, newest first.
+
+A group carousel features up to eight stories. The score is importance plus recency, computed in `src/lib/rank.ts`, not typed in by hand. Importance: 36 for a paper, or 16 for a lab write-up when there is no paper, plus 8 for each extra source up to three, 12 when a person is named, and 8 when the hero is a photograph of the work. Recency is 45 on the newest filing day on the site, minus 3 for each day older, and 0 after 15 days. A paper from a few days ago outranks a thin story filed today. A story filed today outranks a paper from three weeks ago. Each category in the group keeps a slot, then the remaining slots go to the next highest scores, and the row is ordered by that score. The homepage lead is left out of the carousels. A new story changes the row because the filing day and the pool both change.
 
 The people page groups directory entries from `content/profiles.json`. A profile stays an avatar lookup until it has `categories` (field slugs) and/or `group: lab-researchers`, plus a `why` of 40–320 characters. Empty groups are omitted. A field page shows three to six of those people, preferring the ones whose first field is that page and whose note is the most specific. Story pages still list the `people` on that story. Avatars are files under `public/media/avatars`, not remote URLs.
 
@@ -159,9 +160,10 @@ For the day-to-day rules an agent should follow when adding a story, see [docs/a
 
 ## Pages
 
-- `/` — one-line note, lead story, this week, field rails
+- `/` — one-line note, lead story, this week (15, newest first), grouped carousels
+- `/week` — every story filed in the current week, newest first
 - `/stories/{slug}` — the story, sources, people, related stories
-- `/field/{category}` — one field, its stories newest first, and people in that field when any are listed
+- `/field/{category}` — one field, all of its stories newest first, and people in that field when any are listed
 - `/people` — people to follow, grouped by field, plus lab researchers
 - `/about` — why the site picks the optimistic side
 - `/feed.xml` — RSS

@@ -2,7 +2,7 @@
 title: "An AI-found proof shows hash tables can't drop their dice"
 date: "2026-12-16"
 originalDate: "2026-12-15"
-status: draft
+status: published
 hero:
   image: /media/stories/hash-tables-need-randomness.png
   alt: "Figure 1 from the paper: a line chart of headroom against key length. It is shaded green where constant-time lookups are possible and pink in the middle, where the proof shows no deterministic structure can be constant-time."
