@@ -5,7 +5,13 @@ import { FieldNav, SectionNav } from "./site-nav.tsx";
 import { SunMark } from "./sun-mark.tsx";
 import { ThemeToggle } from "./theme-toggle.tsx";
 
-export function SiteHeader({ editionLabel }: { editionLabel: string }) {
+export function SiteHeader({
+  editionDate,
+  editionLabel,
+}: {
+  editionDate: string | null;
+  editionLabel: string;
+}) {
   const [fieldsOpen, setFieldsOpen] = useState(false);
 
   return (
@@ -21,7 +27,13 @@ export function SiteHeader({ editionLabel }: { editionLabel: string }) {
           onNavigate={() => setFieldsOpen(false)}
         />
         <div className="bar-tools">
-          <p className="dateline">{editionLabel}</p>
+          {editionDate ? (
+            <time className="dateline" dateTime={editionDate}>
+              {editionLabel}
+            </time>
+          ) : (
+            <p className="dateline">{editionLabel}</p>
+          )}
           <ThemeToggle />
         </div>
       </div>

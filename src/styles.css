@@ -151,7 +151,7 @@ main,
 .field-link { color: var(--muted); font-size: 0.92rem; min-height: 34px; padding: 0.15rem 0.6rem; }
 .field-link[aria-current="page"] { color: #fff; }
 .bar-tools { margin-left: auto; display: flex; align-items: center; gap: 0.7rem; }
-.dateline { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.dateline { margin: 0; color: var(--muted); font-size: 0.92rem; white-space: nowrap; }
 .theme-toggle {
   border: 0;
   background: transparent;
@@ -589,8 +589,9 @@ main,
   .lead-media { aspect-ratio: 16 / 10; max-height: 260px; min-height: 0; }
   .split section:first-child { padding-right: 0; border-right: 0; }
   .avatar-grid { grid-template-columns: 1fr; }
-  .dateline { display: none; }
   .bar { flex-wrap: wrap; padding: 0.4rem 0; }
+  .bar-tools { gap: 0.35rem; }
+  .dateline { font-size: 0.82rem; }
   .nav-links { order: 3; width: 100%; margin-left: 0; }
   .nav-menu { display: inline-flex; }
   .field-nav { display: none; padding-bottom: 0.75rem; }

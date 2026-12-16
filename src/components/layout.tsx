@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router";
 import { formatDate } from "../lib/dates.ts";
-import { getVisibleStories } from "../lib/catalog.ts";
+import { getEditionDate } from "../lib/catalog.ts";
 import { applyMeta, metaForPath } from "../lib/meta.ts";
 import { SiteFooter } from "./site-footer.tsx";
 import { SiteHeader } from "./site-header.tsx";
@@ -23,8 +23,8 @@ function ScrollToTop() {
 }
 
 export function Layout() {
-  const stories = getVisibleStories();
-  const editionLabel = stories[0] ? formatDate(stories[0].date) : "Awaiting a first story";
+  const editionDate = getEditionDate();
+  const editionLabel = editionDate ? formatDate(editionDate) : "Awaiting a first story";
 
   return (
     <>
@@ -33,7 +33,7 @@ export function Layout() {
       <a className="skip-link" href="#content">
         Skip to content
       </a>
-      <SiteHeader editionLabel={editionLabel} />
+      <SiteHeader editionDate={editionDate} editionLabel={editionLabel} />
       <main id="content" tabIndex={-1}>
         <Outlet />
       </main>
