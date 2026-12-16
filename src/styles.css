@@ -423,7 +423,10 @@ main,
   overflow: hidden;
 }
 
+/* Sideways scrollers are positioned so they clip absolutely placed children
+   (such as .sr-only link labels); otherwise those widen the page on phones. */
 .rail {
+  position: relative;
   display: flex;
   gap: 16px;
   overflow-x: auto;
@@ -604,6 +607,7 @@ main,
 .people-group .avatar-grid { margin-top: 0.8rem; }
 .field-people-block { margin-top: 1.4rem; }
 .field-people {
+  position: relative;
   list-style: none;
   padding: 0.2rem 0 0.6rem;
   margin: 0;
