@@ -955,6 +955,16 @@
     "group": "lab-researchers",
     "why": "Founding mathematician at Axiom and a professor at the University of Virginia. He explains new machine-checked proofs in public."
   },
+  "__alpoge__": {
+    "name": "Levent Alpöge",
+    "handle": "__alpoge__",
+    "avatar": "/media/avatars/__alpoge__.jpg",
+    "categories": [
+      "math"
+    ],
+    "group": "lab-researchers",
+    "why": "A number theorist and member of the technical staff at Anthropic. He was a junior fellow at Harvard and posts about mathematics and safe AI."
+  },
   "jonfroehlich": {
     "name": "Jon Froehlich",
     "handle": "jonfroehlich",

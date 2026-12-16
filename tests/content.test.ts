@@ -317,7 +317,7 @@ describe("profiles", () => {
     const preview = fieldPreview("math");
     assert.ok(preview.length >= 3 && preview.length <= 6);
     assert.equal(preview[0]?.categories?.[0], "math");
-    assert.equal(labResearchers().length, 19);
+    assert.equal(labResearchers().length, 20);
     for (const person of [...math, ...labResearchers()]) {
       assert.equal("source" in person, false);
       assert.ok(person.why && person.why.length >= 40);
