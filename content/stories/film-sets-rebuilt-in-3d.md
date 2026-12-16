@@ -8,7 +8,7 @@ hero:
   credit: "Monique Pryce on X"
   creditUrl: "https://x.com/second_bassoon/status/2132548414831317378"
   kind: photo
-category: creative
+category: filmmaking
 summary: "Filmmakers rebuilt lost sets in 3D, including Beethoven's residence."
 whatHappened: |
   AI filmmaker Monique Pryce posted a 3D reconstruction of the Schwarzspanierhaus, Beethoven's last residence. She wrote that it was rebuilt from every historical image she could find, that it took about five hours, and that the passes included blind review rounds by Codex. She called it her best result from GPT-6.3 Astra so far.

@@ -6,7 +6,29 @@ Read the stories already in `content/stories` before writing. They are the patte
 
 ## What this site is
 
-The Upside picks the optimistic side on purpose, and says so. It reports AI put to a concrete good a non-specialist can see: a map of a cell, a lesson, a tool someone can use, a proof a mathematician can check. It exists because that upside rarely gets covered. It does not cover doom, even to rebut it. The about page is the full note. Do not add a story whose point is a risk, a loss, or a warning, and do not add an incremental product rollout that reads as a company promotion.
+The Upside picks the optimistic side on purpose, and says so. It reports AI put to a concrete good a non-specialist can see: a map of a cell, a lesson, a tool someone can use, a proof a mathematician can check. It exists because that upside rarely gets covered. It does not cover doom, even to rebut it. The about page is the full note.
+
+A story qualifies when a reader who does not work in AI would find it new, and there is something real behind it: a working demo with footage, a paper, a proof, released code or weights, a trial, or a deployment. It also needs at least one of real-world use, solid evidence, broad benefit, or a genuine capability jump.
+
+Count these as qualifying. They are not reasons to leave a story out:
+
+- A widely shared demo, when it shows a real capability with something to show for it: footage of the result, a method, numbers, or a repo. Popularity is not slop. Tell it as the capability, with the history that makes it new. Keep the demo's limits in the body: one person's test, not independently reproduced, and so on.
+- A capability that some people read a privacy, security, or job angle into. That reading does not make it a doom story. Tell it from the capability side and do not lead with fear. Drop it only when the story's own point is the risk, for example a story about what attackers can now do.
+- A story up to about six months old that the site has never covered. Freshness is measured against the site, not against today. Set `originalDate` to when the work came out. Do not add anything older than about six months.
+- A proven negative or impossibility result. Settling a question is an advance, including "no algorithm can" and "this cannot be computed".
+- A specialized computer science or information theory result, filed under Computer science, when it is verified (Lean or another formal check, code, or a paper) and can be told in plain words.
+- A discovery in a field the site already covers. A second find shows a trend. Link the earlier story. Do not treat it as a duplicate.
+- A first release in an area the site has never covered, or a release with a large measured improvement: a blind contest win, a large benchmark jump, a longer or better result people can see. That is not an incremental product rollout.
+
+Do not add a story whose point is a risk, a loss, or a warning, and do not add an incremental product rollout that reads as a company promotion. Do not lead with a company's internal headcount or a minor version bump. Filmmaking and game development are their own fields: new models for film, tools, engines, agent workflows, and people pushing the craft. Do not add a one-shot post whose only content is that someone made a game with a new model.
+
+What stays out:
+
+- Slop: recycled hype threads, "this changes everything" takes with nothing to show, engagement-bait listicles, reposts of something the site already covered, and demos whose only content is the claim.
+- Minor feature updates, maintenance releases, new countries or regions, price cuts, small version bumps with no measured gain, funding rounds, company headcounts, or internal usage stats.
+- Doom coverage: stories whose point is job losses, cyberattacks, P(doom), data-centre backlash, or safety scares, even to rebut them.
+
+Before you reject a candidate, check it against the qualifying list. If you still reject it, the reason has to be one of the items that stay out. "Viral", "older than today", "negative result", "similar topic", and "incremental" are not reasons on their own.
 
 Optimistic does not mean impressed. If the system was slow, wrong some of the time, company-reported, a simulation, a creator's demo, or a proof other people are still reading, that sentence stays in the story body. A good thing with the boundary sanded off is an advertisement. The card summary is the exciting line. The caveat lives in what happened and why it matters.
 
@@ -33,7 +55,7 @@ Create `content/stories/{slug}.md`.
 
 `date` is the day it is filed here (`YYYY-MM-DD`). `originalDate` is when the work was reported, if that day is different.
 
-`category` is one of: `math`, `biology`, `physics`, `medicine`, `accessibility`, `creative`, `law`, `logistics`, `software`, `work`, `models`.
+`category` is one of: `math`, `biology`, `physics`, `astronomy`, `computer-science`, `medicine`, `accessibility`, `creative`, `filmmaking`, `gamedev`, `law`, `logistics`, `software`, `work`, `models`. The labels are Math, Biology, Physics, Astronomy, Computer science, Medicine, Accessibility, Creative tools, Filmmaking, Game development, Law, Logistics, Software, Work, and Model releases.
 
 ## The story itself
 

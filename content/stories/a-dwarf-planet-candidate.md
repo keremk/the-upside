@@ -8,7 +8,7 @@ hero:
   credit: "Anthropic"
   creditUrl: "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data"
   kind: photo
-category: physics
+category: astronomy
 summary: "A student used Claude and found a dwarf planet candidate. MIT did too."
 whatHappened: |
   Anthropic reported on 8 December 2026 that Nolan Koblischke, a PhD student at the University of Toronto who studies galaxies, used Claude to search public telescope archives. He found a new dwarf planet candidate beyond Neptune. An MIT team found the same candidate independently. Anthropic's write-up says that until recently he had never searched for a dwarf planet.

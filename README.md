@@ -134,16 +134,20 @@ people:                        # default []
 | `math` | Math |
 | `biology` | Biology |
 | `physics` | Physics |
+| `astronomy` | Astronomy |
+| `computer-science` | Computer science |
 | `medicine` | Medicine |
 | `accessibility` | Accessibility |
 | `creative` | Creative tools |
+| `filmmaking` | Filmmaking |
+| `gamedev` | Game development |
 | `law` | Law |
 | `logistics` | Logistics |
 | `software` | Software |
 | `work` | Work |
 | `models` | Model releases |
 
-Field colors live on those categories in `site.config.ts`. Homepage rails group them (Science, Health, Accessibility, Creativity, Work and software, New models). Law has a field page and no homepage rail until a story uses it.
+Field colors live on those categories in `site.config.ts`. Homepage rails group them (Science, Health, Accessibility, Creativity, Work and software, New models). Science includes astronomy and computer science. Creativity includes filmmaking and game development. Law has a field page and no homepage rail.
 
 Sort order is date descending, then `originalDate` descending, then title. The homepage lead is the `lead` slug in `content/edition.json`, not automatically the newest file. "This week" is the seven days ending on the newest story, excluding that lead. Older stories are listed on each field page, newest first. They are not repeated in an Earlier row on the homepage.
 

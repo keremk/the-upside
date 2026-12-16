@@ -10,7 +10,7 @@ hero:
   creditUrl: "https://arxiv.org/abs/2612.15100"
   kind: photo
   focus: center
-category: software
+category: computer-science
 summary: "Almost every program leans on hash tables, which rely on randomness to stay fast. An automated proof system, steered lightly by two researchers, proved that the randomness can't be removed. That settles a question theorists have chased for 35 years, and a computer has checked the proof."
 whatHappened: |
   Hash tables are the filing system inside nearly every program, from databases to web browsers. They stay fast because they scatter data with a random hash function.

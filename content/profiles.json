@@ -98,6 +98,7 @@
     "handle": "astro_nolan",
     "avatar": "/media/avatars/astro_nolan.jpg",
     "categories": [
+      "astronomy",
       "physics"
     ],
     "why": "An astrophysics PhD student who uses AI on astronomy problems and now runs office hours for people who find things in sky data with AI."
@@ -117,6 +118,7 @@
     "handle": "cecigarraffo",
     "avatar": "/media/avatars/cecigarraffo.jpg",
     "categories": [
+      "astronomy",
       "physics"
     ],
     "why": "An astrophysicist who leads AstroAI and shares AI work on black holes, exoplanet life searches and physics equations."
@@ -219,6 +221,7 @@
     "handle": "second_bassoon",
     "avatar": "/media/avatars/second_bassoon.jpg",
     "categories": [
+      "filmmaking",
       "creative"
     ],
     "why": "An AI video creator who shares honest, detailed breakdowns of rebuilding historical places in 3D with AI."
@@ -228,6 +231,7 @@
     "handle": "PJaccetturo",
     "avatar": "/media/avatars/pjaccetturo.jpg",
     "categories": [
+      "filmmaking",
       "creative"
     ],
     "why": "An AI filmmaker who posts finished AI films and step-by-step notes on how he made them."
@@ -237,6 +241,7 @@
     "handle": "eliott__mogenet",
     "avatar": "/media/avatars/eliott__mogenet.jpg",
     "categories": [
+      "filmmaking",
       "creative"
     ],
     "why": "A live-action director who builds entire film sets and towns in 3D with AI and explains his filmmaking workflow."
@@ -246,6 +251,7 @@
     "handle": "henrydaubrez",
     "avatar": "/media/avatars/henrydaubrez.jpg",
     "categories": [
+      "filmmaking",
       "creative"
     ],
     "why": "A filmmaker and former Google Labs filmmaker who tests new AI video models on his own original stories."
@@ -264,6 +270,7 @@
     "handle": "paultrillo",
     "avatar": "/media/avatars/paultrillo.jpg",
     "categories": [
+      "filmmaking",
       "creative"
     ],
     "why": "A writer-director making films that pair traditional animators with AI tools, and sharing the process."
@@ -800,6 +807,7 @@
     "handle": "Diesol",
     "avatar": "/media/avatars/diesol.jpg",
     "categories": [
+      "filmmaking",
       "creative"
     ],
     "why": "Dave Clark is a filmmaker building AI film and worldbuilding tools at Promise, and shares cinematic AI shots and thoughts on the artist's role."
@@ -809,6 +817,7 @@
     "handle": "jasonzada",
     "avatar": "/media/avatars/jasonzada.jpg",
     "categories": [
+      "filmmaking",
       "creative"
     ],
     "why": "Jason Zada is an Emmy-winning director working with AI, building storytelling tools and defending filmmakers who use AI."
@@ -818,6 +827,7 @@
     "handle": "Kavanthekid",
     "avatar": "/media/avatars/kavanthekid.jpg",
     "categories": [
+      "filmmaking",
       "creative"
     ],
     "why": "Kavan makes an AI-created original series, The Chronicles of Bone, and shares episodes and behind-the-scenes looks."
@@ -840,7 +850,11 @@
   "0xfflock": {
     "name": "Dmitriy Kovalenko",
     "handle": "0xfflock",
-    "avatar": "/media/avatars/0xfflock.jpg"
+    "avatar": "/media/avatars/0xfflock.jpg",
+    "categories": [
+      "gamedev"
+    ],
+    "why": "The developer behind fframes, an open-source Rust framework for rendering videos from code that AI agents can iterate on quickly."
   },
   "sound4movement": {
     "name": "Michael Wall",
@@ -855,7 +869,11 @@
   "gokayfem": {
     "name": "gokaygokay",
     "handle": "gokayfem",
-    "avatar": "/media/avatars/gokayfem.jpg"
+    "avatar": "/media/avatars/gokayfem.jpg",
+    "categories": [
+      "gamedev"
+    ],
+    "why": "A creative engineer at fal who builds open-source shader skills for coding agents, and posts tiny-code graphics made with them."
   },
   "earthtojake": {
     "name": "Jake Fitzgerald",
@@ -1099,8 +1117,8 @@
     "handle": "DimitrisPapail",
     "avatar": "/media/avatars/dimitrispapail.jpg",
     "categories": [
-      "math",
-      "software"
+      "computer-science",
+      "math"
     ],
     "why": "Microsoft researcher and UW-Madison professor who runs swarms of AI agents on open problems in information theory and posts Lean-verified results, including uncomputable network capacities."
   },
@@ -1132,5 +1150,107 @@
       "work"
     ],
     "why": "Director of AGI Economics at Google DeepMind, on leave from Chicago Booth; co-led the study of how 1,600 scientists actually use AI and how much time it saves them."
+  },
+  "thijs": {
+    "name": "thijs",
+    "handle": "thijs",
+    "avatar": "/media/avatars/thijs.jpg",
+    "categories": [
+      "computer-science"
+    ],
+    "why": "A Stanford student and builder who made the shredded-document demo, and posts follow-ups on how the reconstruction scales and what else it could recover."
+  },
+  "rgaudetteai": {
+    "name": "Robert Gaudette",
+    "handle": "rgaudetteai",
+    "avatar": "/media/avatars/rgaudetteai.jpg",
+    "categories": [
+      "filmmaking",
+      "creative"
+    ],
+    "why": "A storyboard and previs artist who made an award-winning AI short alone, and posts short AI vignettes and festival news."
+  },
+  "vikkibardot": {
+    "name": "Vikki Bardot",
+    "handle": "VikkiBardot",
+    "avatar": "/media/avatars/vikkibardot.jpg",
+    "categories": [
+      "filmmaking",
+      "creative"
+    ],
+    "why": "An artist and filmmaker whose AI-generated feature A Woman Asleep played in the main competition at FilmFestival Cottbus. She posts about her process and festival reactions."
+  },
+  "seanpinnock": {
+    "name": "Sean Pinnock",
+    "handle": "SeanPinnock",
+    "avatar": "/media/avatars/seanpinnock.jpg",
+    "categories": [
+      "gamedev"
+    ],
+    "why": "A game developer who built Talos Engine for AI agents, and is livestreaming a two-week attempt to ship an ambitious game with it."
+  },
+  "mattworkman": {
+    "name": "Matt Workman",
+    "handle": "mattworkman",
+    "avatar": "/media/avatars/mattworkman.jpg",
+    "categories": [
+      "gamedev"
+    ],
+    "why": "A veteran Unreal Engine developer at fal who tests AI agents inside Unreal and Blender on real projects, and posts what works and what is not AAA yet."
+  },
+  "sidahuj": {
+    "name": "Siddharth Ahuja",
+    "handle": "sidahuj",
+    "avatar": "/media/avatars/sidahuj.jpg",
+    "categories": [
+      "gamedev"
+    ],
+    "why": "The creator of MCP for Blender, the open-source bridge that lets AI models control Blender, which many of the agent-built 3D scenes rely on."
+  },
+  "varun_mathur": {
+    "name": "Varun Mathur",
+    "handle": "varun_mathur",
+    "avatar": "/media/avatars/varun_mathur.jpg",
+    "categories": [
+      "astronomy"
+    ],
+    "why": "An independent researcher who runs agent swarms on public telescope data, and posts both new black-hole candidates and careful checks of other people's claims."
+  },
+  "kjb_astro": {
+    "name": "Kareem El-Badry",
+    "handle": "kjb_astro",
+    "avatar": "/media/avatars/kjb_astro.jpg",
+    "categories": [
+      "astronomy",
+      "physics"
+    ],
+    "why": "A Caltech astronomer who finds dormant black holes in Gaia data, including Gaia BH27, the nearest one known, which Mathur's agents independently checked."
+  },
+  "chaitjo": {
+    "name": "Chaitanya K. Joshi",
+    "handle": "chaitjo",
+    "avatar": "/media/avatars/chaitjo.jpg",
+    "categories": [
+      "biology"
+    ],
+    "why": "A Stanford postdoc in the Das Lab and first author of Nucleo, who explains AI models for biomolecular structure and RNA design."
+  },
+  "rishabh16_": {
+    "name": "Rishabh Anand",
+    "handle": "rishabh16_",
+    "avatar": "/media/avatars/rishabh16_.jpg",
+    "categories": [
+      "biology"
+    ],
+    "why": "An MIT PhD student visiting the Das Lab and a core contributor to Nucleo, who posts plain summaries of what the model gets right."
+  },
+  "rdaslab": {
+    "name": "Das Lab",
+    "handle": "RDasLab",
+    "avatar": "/media/avatars/rdaslab.jpg",
+    "categories": [
+      "biology"
+    ],
+    "why": "The Das Lab at Stanford, which studies how RNA folds and released Nucleo, an open model that ranked first in the blind CASP17 assessment for RNA."
   }
 }

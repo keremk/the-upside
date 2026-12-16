@@ -32,9 +32,13 @@ export const categorySlugs = [
   "math",
   "biology",
   "physics",
+  "astronomy",
+  "computer-science",
   "medicine",
   "accessibility",
   "creative",
+  "filmmaking",
+  "gamedev",
   "law",
   "logistics",
   "software",
@@ -81,6 +85,19 @@ export const categories: readonly Category[] = [
     color: "#0e6d86",
   },
   {
+    slug: "astronomy",
+    label: "Astronomy",
+    description: "Planets, stars and black holes found or checked with AI, often in public data.",
+    color: "#1e3a8a",
+  },
+  {
+    slug: "computer-science",
+    label: "Computer science",
+    description:
+      "Proofs and discoveries about computation itself: algorithms, codes and the limits of what can be computed.",
+    color: "#4338ca",
+  },
+  {
     slug: "medicine",
     label: "Medicine",
     description:
@@ -99,6 +116,18 @@ export const categories: readonly Category[] = [
     description:
       "Instruments for images, music, writing, and design, when they genuinely widen the work.",
     color: "#b4235a",
+  },
+  {
+    slug: "filmmaking",
+    label: "Filmmaking",
+    description: "New video models, tools and the people pushing the craft of making films with AI.",
+    color: "#7a2e8e",
+  },
+  {
+    slug: "gamedev",
+    label: "Game development",
+    description: "Engines, tools and agent workflows for making games, not one-prompt toys.",
+    color: "#3f6212",
   },
   {
     slug: "law",
@@ -138,10 +167,10 @@ export const categories: readonly Category[] = [
 
 /** Browse rows on the homepage. A story appears in the first rail that lists its field. */
 export const fieldRails: readonly FieldRail[] = [
-  { id: "science", label: "Science", slugs: ["math", "biology", "physics"] },
+  { id: "science", label: "Science", slugs: ["math", "physics", "astronomy", "biology", "computer-science"] },
   { id: "health", label: "Health", slugs: ["medicine"] },
   { id: "access", label: "Accessibility", slugs: ["accessibility"] },
-  { id: "making", label: "Creativity", slugs: ["creative"] },
+  { id: "making", label: "Creativity", slugs: ["filmmaking", "gamedev", "creative"] },
   { id: "building", label: "Work and software", slugs: ["work", "software", "logistics"] },
   { id: "models", label: "New models", slugs: ["models"] },
 ];
