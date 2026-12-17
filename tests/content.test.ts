@@ -32,7 +32,7 @@ describe("stories", () => {
 
   it("loads the researched edition", () => {
     const published = stories.filter((story) => story.status === "published");
-    assert.equal(published.length, 62);
+    assert.equal(published.length, 68);
     assert.equal(stories.some((story) => story.slug === "a-gemini-agent-rolls-out"), false);
     assert.ok(stories.every((story) => story.sources.length >= 1));
     assert.ok(stories.every((story) => story.status !== "published" || Boolean(story.hero?.image)));
@@ -237,11 +237,21 @@ describe("homepage", () => {
     assert.ok(home.length > WEEK_HOME_CAP);
     assert.equal(home.slice(0, WEEK_HOME_CAP).length, WEEK_HOME_CAP);
     assert.equal(home.some((story) => story.slug === "alphafold-kinome"), false);
-    assert.equal(all.some((story) => story.slug === "alphafold-kinome"), true);
+    // Filed 2026-12-10, outside the seven days ending on the newest story (2026-12-17).
+    assert.equal(all.some((story) => story.slug === "alphafold-kinome"), false);
     for (let index = 1; index < all.length; index += 1) {
       assert.ok(all[index - 1].date >= all[index].date);
     }
-    assert.equal(home[0]?.date, "2026-12-16");
+    assert.equal(home[0]?.date, "2026-12-17");
+
+    // A lead filed inside the week: left out of the homepage list, still on /week.
+    const { start } = weekWindow(visible[0].date);
+    const inWeekLead = visible.find((story) => story.date >= start && story.date < visible[0].date);
+    assert.ok(inWeekLead, "expected a story filed earlier in the week");
+    const homeWithLead = storiesThisWeek(visible, inWeekLead.slug, false);
+    const weekWithLead = storiesThisWeek(visible, inWeekLead.slug, true);
+    assert.equal(homeWithLead.some((story) => story.slug === inWeekLead.slug), false);
+    assert.equal(weekWithLead.some((story) => story.slug === inWeekLead.slug), true);
   });
 
   it("features every field in a group and lets a new story outrank an old paper", () => {

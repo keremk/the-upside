@@ -124,6 +124,8 @@ async function capture(page, viewport) {
   const count = await groups.count();
   for (let index = 0; index < count; index += 1) {
     const heading = groups.nth(index);
+    // Desktop rails and phone shelves are both in the page. Shot only the one on screen.
+    if (!(await heading.isVisible())) continue;
     const text = (await heading.innerText()).trim();
     if (text === "This week") continue;
     await heading.evaluate((node) => node.scrollIntoView({ block: "start" }));
@@ -134,21 +136,31 @@ async function capture(page, viewport) {
 
   await page.evaluate(() => window.scrollTo(0, 0));
   const fieldsButton = page.getByRole("button", { name: "Fields" });
-  await fieldsButton.click();
-  await page.locator("#field-menu.is-open").waitFor();
-  const menu = (await page.locator("#field-menu").innerText()).toLowerCase();
-  if (!menu.includes("law") || !menu.includes("game development") || !menu.includes("science")) {
-    throw new Error(`Fields menu is missing a group:\n${menu}`);
+  // Phones link to /fields. The dropdown button is desktop-only (desk-only).
+  if (await fieldsButton.isVisible()) {
+    await fieldsButton.click();
+    await page.locator("#field-menu.is-open").waitFor();
+    const menu = (await page.locator("#field-menu").innerText()).toLowerCase();
+    if (!menu.includes("law") || !menu.includes("game development") || !menu.includes("science")) {
+      throw new Error(`Fields menu is missing a group:\n${menu}`);
+    }
+    await page.locator(".site-header").screenshot({
+      path: path.join(outDir, `${prefix}-nav-open.jpg`),
+      type: "jpeg",
+      quality: 42,
+      animations: "disabled",
+    });
+    record(`${prefix}-nav-open`, `${viewport.id} navigation, Fields open`);
+    await page.keyboard.press("Escape");
+    await page.locator("#field-menu.is-open").waitFor({ state: "hidden" });
+  } else {
+    await goto(page, "/fields");
+    const menu = (await page.locator("main").innerText()).toLowerCase();
+    if (!menu.includes("law") || !menu.includes("game development") || !menu.includes("science")) {
+      throw new Error(`Fields page is missing a group:\n${menu}`);
+    }
+    await shot(page, `${prefix}-nav-open`, `${viewport.id} Fields page`);
   }
-  await page.locator(".site-header").screenshot({
-    path: path.join(outDir, `${prefix}-nav-open.jpg`),
-    type: "jpeg",
-    quality: 42,
-    animations: "disabled",
-  });
-  record(`${prefix}-nav-open`, `${viewport.id} navigation, Fields open`);
-  await page.keyboard.press("Escape");
-  await page.locator("#field-menu.is-open").waitFor({ state: "hidden" });
 
   await goto(page, "/week");
   const listed = await page.locator(".field-grid .story-card").count();
