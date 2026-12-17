@@ -21,7 +21,7 @@ hero:
   credit: "Thomas Eckl, arXiv:2612.02169"
   creditUrl: "https://arxiv.org/abs/2612.02169"
   kind: photo
-  focus: top
+  focus: center
 sources:
   - type: paper
     title: "Nagata's Conjecture: Proof and Lean Formalization by Open AI"
