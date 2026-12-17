@@ -243,6 +243,15 @@ describe("homepage", () => {
       assert.ok(all[index - 1].date >= all[index].date);
     }
     assert.equal(home[0]?.date, "2026-12-17");
+
+    // A lead filed inside the week: left out of the homepage list, still on /week.
+    const { start } = weekWindow(visible[0].date);
+    const inWeekLead = visible.find((story) => story.date >= start && story.date < visible[0].date);
+    assert.ok(inWeekLead, "expected a story filed earlier in the week");
+    const homeWithLead = storiesThisWeek(visible, inWeekLead.slug, false);
+    const weekWithLead = storiesThisWeek(visible, inWeekLead.slug, true);
+    assert.equal(homeWithLead.some((story) => story.slug === inWeekLead.slug), false);
+    assert.equal(weekWithLead.some((story) => story.slug === inWeekLead.slug), true);
   });
 
   it("features every field in a group and lets a new story outrank an old paper", () => {
