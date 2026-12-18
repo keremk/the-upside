@@ -59,7 +59,7 @@ Create `content/stories/{slug}.md`.
 
 ## The story itself
 
-`summary` is the card hook and the big italic sentence on the story page. 40–360 characters. Say what is exciting, in plain words. Put the caveat in the story body. A teaser that leads with "not a paper" or "not available everywhere" reads as a disclaimer, not a story.
+`summary` is the card hook and the big sentence under the headline on the story page and the lead. 40–360 characters. Say what is exciting, in plain words. Put the caveat in the story body. A teaser that leads with "not a paper" or "not available everywhere" reads as a disclaimer, not a story.
 
 `whatHappened` and `whyItMatters` are the story. At least 80 characters each. Markdown is rendered (paragraphs and lists). Write for someone who does not work in the field. Name the people and the place. Say what was measured. Do not invent a number.
 
@@ -75,6 +75,7 @@ Use a picture of the work: a figure from the research, a photo, or the product i
 - Save it at `public/media/stories/{slug}.jpg` (or `.png` / `.svg`) and set `hero.image` to `/media/stories/{slug}.jpg`.
 - `alt`, `credit`, and `creditUrl` are required with an image. The reader should be able to see where the picture came from.
 - `kind: photo` for a picture from the source. `kind: generated` only when the sources have no usable picture. Say that in the alt text. The one drawn cover in the set is `a-second-set-of-ears`.
+- When the story is the lead, the homepage shows the whole picture at 16:9 across the full width. Save the lead's hero at 16:9, with no border or frame built into the file: a light rim shows against the card.
 - `focus` is `center`, `left`, or `top`. It only changes the crop.
 - `creditAt` is `bottom` (the default) or `top`. Use `top` when the picture already has a caption along the bottom, so the credit pill does not cover it.
 - A local path has to exist or the check fails. An `https://` URL is allowed when you cannot store the file.
@@ -120,7 +121,7 @@ A story can still cite someone who has no profile image. The story page shows a 
 pnpm check
 ```
 
-That typechecks, validates every story and avatar, and rebuilds the prerendered pages, the sitemap, and the RSS feed. Open the new URL with `pnpm dev` or `pnpm preview` and read the card, the italic sentence, and the sources as a tired reader would.
+That typechecks, validates every story and avatar, and rebuilds the prerendered pages, the sitemap, and the RSS feed. Open the new URL with `pnpm dev` or `pnpm preview` and read the card, the summary, and the sources as a tired reader would.
 
 Do not change `site.config.ts` to make a story fit. Do not add a claim the source does not make.
 

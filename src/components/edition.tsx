@@ -1,11 +1,11 @@
-import { Fragment } from "react";
+import { Fragment, type CSSProperties } from "react";
 import { Link } from "react-router";
 import { bentoClass, bentoRole } from "../lib/bento.ts";
 import { formatShortDate, formatSpan } from "../lib/dates.ts";
 import { splitEdition, storiesThisWeek, WEEK_HOME_CAP } from "../lib/digest.ts";
 import { edition } from "../lib/edition.ts";
 import { featureGroup, GROUP_FEATURE_CAP, newestFilingDate } from "../lib/rank.ts";
-import { compareStories } from "../lib/story-logic.ts";
+import { compareStories, keepHyphenatedWords } from "../lib/story-logic.ts";
 import type { Story } from "../lib/schema.ts";
 import { fieldGroups, getCategory, type CategorySlug } from "../../site.config.ts";
 import { EditorsNote } from "./editors-note.tsx";
@@ -169,14 +169,18 @@ function Lead({ story, newestDate }: { story: Story; newestDate?: string }) {
         ) : null}
       </Link>
       <div className="lead-copy">
-        <p className="card-meta">
+        <p className="lead-kicker">
           {category ? (
-            <Link to={`/field/${category.slug}`} className="pill" style={{ background: category.color }}>
+            <Link
+              to={`/field/${category.slug}`}
+              className="lead-field"
+              style={{ "--cat": category.color } as CSSProperties}
+            >
               {category.label}
             </Link>
           ) : null}
           {isNew ? (
-            <span className="fresh">New</span>
+            <span className="lead-new">New</span>
           ) : (
             <time dateTime={story.date}>{formatShortDate(story.date)}</time>
           )}
@@ -184,10 +188,12 @@ function Lead({ story, newestDate }: { story: Story; newestDate?: string }) {
         <h1>
           <Link to={`/stories/${story.slug}`}>{story.title}</Link>
         </h1>
-        <p className="sentence">{story.summary}</p>
-        <Link to={`/stories/${story.slug}`} className="go">
-          Read the story
-        </Link>
+        <div className="lead-body">
+          <p className="sentence">{keepHyphenatedWords(story.summary)}</p>
+          <Link to={`/stories/${story.slug}`} className="lead-go">
+            Read the story
+          </Link>
+        </div>
       </div>
     </article>
   );

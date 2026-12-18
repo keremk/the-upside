@@ -30,3 +30,11 @@ export function relatedStories(stories: readonly Story[], current: Story, count 
   const sameField = others.filter((story) => story.category === current.category);
   return [...differentField, ...sameField].slice(0, count);
 }
+
+/**
+ * Joins a number to the word after its hyphen ("20-watt") with a word joiner,
+ * so a summary never breaks the line between the two.
+ */
+export function keepHyphenatedWords(text: string): string {
+  return text.replace(/(\d)-(?=\p{L})/gu, "$1-\u2060");
+}

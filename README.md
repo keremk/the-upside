@@ -81,7 +81,7 @@ date: "YYYY-MM-DD"             # when it is filed here
 originalDate: "YYYY-MM-DD"    # optional; when the work was reported
 status: published              # published | sample
 category: medicine             # one of the slugs below
-summary: "40–360 characters. Card hook and the big italic sentence."
+summary: "40–360 characters. Card hook and the big sentence under the headline."
 whatHappened: |
   At least 80 characters. Markdown, including lists, is rendered.
 whyItMatters: |

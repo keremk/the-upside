@@ -62,12 +62,22 @@ h1, h2, h3, .brand, .card-title, .honesty-lead {
   letter-spacing: -0.038em;
   line-height: 1.02;
 }
-.sentence, .pull p {
+/* A pull quote is a line or two, so it can take the display italic. */
+.pull p {
   font-family: var(--font-serif), Fraunces, serif;
   font-style: italic;
   font-weight: 460;
   font-variation-settings: "SOFT" 40, "WONK" 1;
   letter-spacing: -0.02em;
+}
+/* A summary runs to several lines: upright Fraunces with its display quirks
+   off, so it reads as text rather than a flourish. */
+.sentence {
+  font-family: var(--font-serif), Fraunces, serif;
+  font-weight: 400;
+  font-variation-settings: "SOFT" 0, "WONK" 0;
+  letter-spacing: 0;
+  text-wrap: pretty;
 }
 
 .skip-link {
@@ -225,11 +235,14 @@ main,
 
 .home { padding: 1.4rem 0 3rem; display: flex; flex-direction: column; gap: 2.6rem; }
 
+/* The lead runs the whole picture across the top, then the copy. On a wide
+   screen the copy splits: headline on the left, summary and link on the
+   right, so neither is squeezed into a narrow column beside the picture. */
 .lead {
   display: grid;
-  grid-template-columns: 1.35fr 0.9fr;
+  grid-template-columns: minmax(0, 1fr);
   background: var(--card);
-  border-radius: 28px;
+  border-radius: var(--radius);
   overflow: hidden;
   box-shadow: var(--shadow);
 }
@@ -237,7 +250,7 @@ main,
   position: relative;
   display: block;
   min-height: 0;
-  max-height: 420px;
+  max-height: 260px;
   aspect-ratio: 16 / 10;
   background: var(--paper-2);
   overflow: hidden;
@@ -248,44 +261,70 @@ main,
   padding: clamp(1.4rem, 3vw, 2.6rem);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
   gap: 0.9rem;
   container-type: inline-size;
 }
-/* The page stops widening at 1180px, so a viewport-sized headline keeps growing
-   in a column that does not, and the extra lines open a gap under the image. */
+.lead-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.9rem;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.lead-field { color: var(--cat, var(--ink)); text-decoration: none; }
+.lead-field:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+:root[data-theme="dark"] .lead-field { color: color-mix(in srgb, var(--cat, var(--ink)) 45%, #fff); }
+.lead-new { display: inline-flex; align-items: center; gap: 0.4rem; color: #0d7a45; }
+.lead-new::before { content: ""; width: 0.42rem; height: 0.42rem; border-radius: 50%; background: currentColor; }
+:root[data-theme="dark"] .lead-new { color: #8ee0b0; }
+.lead-kicker time { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
 .lead h1 {
   margin: 0;
   font-size: clamp(2rem, 3.5vw, 3.05rem);
+  letter-spacing: -0.03em;
+  line-height: 1.03;
   text-wrap: balance;
 }
 @supports (width: 1cqi) {
   .lead h1 { font-size: clamp(2rem, 12.2cqi, 3.05rem); }
 }
 .lead h1 a { text-decoration: none; }
+.lead-body { display: flex; flex-direction: column; align-items: flex-start; gap: 0.8rem; }
 .lead .sentence {
   margin: 0;
-  font-size: clamp(1.15rem, 1.7vw, 1.45rem);
-  line-height: 1.35;
-  text-wrap: pretty;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--muted);
 }
-@supports (width: 1cqi) {
-  .lead .sentence { font-size: clamp(1.15rem, 5.8cqi, 1.45rem); }
-}
-.go {
-  align-self: flex-start;
-  margin-top: 0.4rem;
-  text-decoration: none;
-  background: var(--ink);
-  color: var(--paper);
-  border-radius: 999px;
-  padding: 0.7rem 1.15rem;
-  min-height: 44px;
+.lead-go {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
+  font-size: 1.05rem;
   font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
 }
-.go::after { content: "\00a0→"; }
+.lead-go::after { content: "\00a0→"; }
+/* The page stops widening at 1180px, so the headline is capped in rem
+   rather than left to grow with the viewport. */
+@media (min-width: 901px) {
+  .lead-media { aspect-ratio: 16 / 9; max-height: none; }
+  .lead-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: clamp(2rem, 4vw, 3.5rem);
+    row-gap: 0.7rem;
+    align-items: start;
+    padding: clamp(1.6rem, 2.6vw, 2.2rem) clamp(1.8rem, 3.4vw, 3rem) clamp(1.8rem, 3vw, 2.6rem);
+  }
+  .lead-kicker { grid-column: 1 / -1; }
+  .lead h1 { font-size: clamp(2.4rem, 3.6vw, 3.3rem); }
+  .lead-body { padding-top: 0.35rem; }
+}
 
 .pill {
   display: inline-flex;
@@ -708,9 +747,7 @@ main,
 }
 
 @media (max-width: 900px) {
-  .lead, .split, .field-grid, .more-grid { grid-template-columns: 1fr; }
-  .lead { min-height: 0; }
-  .lead-media { aspect-ratio: 16 / 10; max-height: 260px; min-height: 0; }
+  .split, .field-grid, .more-grid { grid-template-columns: 1fr; }
   .split section:first-child { padding-right: 0; border-right: 0; }
   .avatar-grid { grid-template-columns: 1fr; }
   .bar { flex-wrap: wrap; padding: 0.4rem 0; }

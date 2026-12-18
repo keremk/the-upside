@@ -10,7 +10,7 @@ import { formatDate } from "../lib/dates.ts";
 import { newestFilingDate } from "../lib/rank.ts";
 import { profileFor } from "../lib/profiles.ts";
 import type { Source } from "../lib/schema.ts";
-import { relatedStories } from "../lib/story-logic.ts";
+import { keepHyphenatedWords, relatedStories } from "../lib/story-logic.ts";
 import { getVisibleStories } from "../lib/catalog.ts";
 import { getCategory, siteConfig } from "../../site.config.ts";
 import { NotFoundPage } from "./not-found.tsx";
@@ -50,7 +50,7 @@ export function StoryPage() {
           <time dateTime={story.date}>{formatDate(story.date)}</time>
         </p>
         <h1>{story.title}</h1>
-        <p className="sentence">{story.summary}</p>
+        <p className="sentence">{keepHyphenatedWords(story.summary)}</p>
         {story.hero?.videoUrl && story.hero.videoTitle ? (
           <VideoEmbed url={story.hero.videoUrl} title={story.hero.videoTitle} />
         ) : null}
