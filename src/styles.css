@@ -250,10 +250,28 @@ main,
   flex-direction: column;
   justify-content: flex-end;
   gap: 0.9rem;
+  container-type: inline-size;
 }
-.lead h1 { margin: 0; font-size: clamp(2.6rem, 4.6vw, 4.5rem); }
+/* The page stops widening at 1180px, so a viewport-sized headline keeps growing
+   in a column that does not, and the extra lines open a gap under the image. */
+.lead h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3.5vw, 3.05rem);
+  text-wrap: balance;
+}
+@supports (width: 1cqi) {
+  .lead h1 { font-size: clamp(2rem, 12.2cqi, 3.05rem); }
+}
 .lead h1 a { text-decoration: none; }
-.lead .sentence { margin: 0; font-size: clamp(1.25rem, 2vw, 1.55rem); line-height: 1.35; }
+.lead .sentence {
+  margin: 0;
+  font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+@supports (width: 1cqi) {
+  .lead .sentence { font-size: clamp(1.15rem, 5.8cqi, 1.45rem); }
+}
 .go {
   align-self: flex-start;
   margin-top: 0.4rem;
@@ -296,6 +314,7 @@ main,
   border-radius: 999px;
   max-width: calc(100% - 1.6rem);
 }
+.shot-credit.credit-top { top: 0.8rem; bottom: auto; }
 
 .block-head {
   display: flex;
@@ -493,6 +512,7 @@ main,
   padding: 0.35rem 0.75rem;
   font-size: 0.9rem;
 }
+.story-hero figcaption.credit-top { top: 1rem; bottom: auto; }
 .story-hero a { color: #fff; }
 .story-sheet { padding: 1.6rem 0 4rem; max-width: 980px; }
 .story-sheet h1 {
