@@ -32,7 +32,11 @@ export function StoryCard({
         ) : (
           <CoverPlate title={story.title} color={category?.color ?? "#1a1410"} />
         )}
-        {story.hero?.credit ? <span className="shot-credit">{story.hero.credit}</span> : null}
+        {story.hero?.credit ? (
+          <span className={story.hero.creditAt === "top" ? "shot-credit credit-top" : "shot-credit"}>
+            {story.hero.credit}
+          </span>
+        ) : null}
       </span>
       <span className="card-copy">
         <span className="card-meta">

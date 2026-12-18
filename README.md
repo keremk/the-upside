@@ -91,6 +91,7 @@ hero:                          # optional, but every current story has one
   alt: "Required when image is set."
   credit: "Required when image is set."
   creditUrl: "https://..."     # required when image is set
+  creditAt: top                # optional; top | bottom. Use top when the picture has its own caption along the bottom.
   kind: photo                  # photo | generated
   focus: center                # center | left | top
   caption: "Optional."

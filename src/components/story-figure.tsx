@@ -22,7 +22,7 @@ export function StoryFigure({ story, priority = false }: { story: Story; priorit
         <CoverPlate title={story.title} color={category?.color ?? "#1a1410"} />
       )}
       {hero?.credit && hero.creditUrl ? (
-        <figcaption>
+        <figcaption className={hero.creditAt === "top" ? "credit-top" : undefined}>
           <ExternalLink href={hero.creditUrl} what="credit">{hero.credit}</ExternalLink>
           {hero.kind === "generated" ? <span> · Drawn for this story</span> : null}
         </figcaption>

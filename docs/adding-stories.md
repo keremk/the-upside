@@ -76,6 +76,7 @@ Use a picture of the work: a figure from the research, a photo, or the product i
 - `alt`, `credit`, and `creditUrl` are required with an image. The reader should be able to see where the picture came from.
 - `kind: photo` for a picture from the source. `kind: generated` only when the sources have no usable picture. Say that in the alt text. The one drawn cover in the set is `a-second-set-of-ears`.
 - `focus` is `center`, `left`, or `top`. It only changes the crop.
+- `creditAt` is `bottom` (the default) or `top`. Use `top` when the picture already has a caption along the bottom, so the credit pill does not cover it.
 - A local path has to exist or the check fails. An `https://` URL is allowed when you cannot store the file.
 - `videoUrl` is optional and must be YouTube or Vimeo. `videoTitle` is required with it. Other hosts are rejected.
 

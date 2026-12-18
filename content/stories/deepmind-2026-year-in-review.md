@@ -1,10 +1,10 @@
 ---
-title: "Hannah Fry looks back at the questions Google DeepMind explored in 2026"
+title: "Hannah Fry looks back at DeepMind’s year"
 date: "2026-12-18"
 originalDate: "2026-12-17"
 status: published
 category: computer-science
-summary: "Hannah Fry’s 30-minute look back revisits nine Google DeepMind conversations from 2026: models that help build the next model, specialist agents, a readable chain of thought, a 20-watt brain that keeps learning, whether the brain is computable, what stays human, watermarks, weather forecasts, and a step toward a virtual cell."
+summary: "Nine conversations: building the next model, specialist agents, a readable chain of thought, a 20-watt brain that keeps learning, whether the brain is computable, what stays human, watermarks, weather, and a step toward a virtual cell."
 whatHappened: "On December 17, 2026, Google DeepMind released *A look back at AI in 2026 with Hannah Fry*, a 30-minute year-in-review. Fry revisits nine conversations with the lab’s researchers. The lab’s post frames the episode with three questions: is the human brain computable, can we simulate a living cell, and how close are we to recursive self-improvement."
 whyItMatters: "The public story of AI in 2026 was mostly clips and hype. Fry’s half hour is the lab’s own map of the year: nine conversations on what moved and what is still hard, from a computable brain and a simulated cell to models that already help build the next model, and the human work that stays scarce."
 hero:
@@ -13,6 +13,8 @@ hero:
   caption: "The image shows a few of the episode’s highlights: AlphaGenome 2, WeatherNext 3, SynthID Bio, and SynthID."
   credit: "Google DeepMind (collage)"
   creditUrl: "https://www.youtube.com/watch?v=l3FJZzTTXl0"
+  creditAt: top
+  focus: left
   kind: photo
 sources:
   - type: x

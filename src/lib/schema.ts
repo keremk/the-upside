@@ -119,6 +119,7 @@ export const heroSchema = z
     caption: z.string().min(1).optional(),
     credit: z.string().min(1).optional(),
     creditUrl: z.string().url().optional(),
+    creditAt: z.enum(["top", "bottom"]).optional(),
     kind: z.enum(["photo", "generated"]).optional(),
     focus: z.enum(["center", "left", "top"]).optional(),
     videoUrl: z.string().url().optional(),
