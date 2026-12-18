@@ -178,3 +178,14 @@ For the day-to-day rules an agent should follow when adding a story, see [docs/a
 ## Voice
 
 Write for a reader who does not work in the field. Say what happened, who did it, and what was measured. Leave the limit in the story. Do not cover doom, even to rebut it. Do not invent sources, handles, quotes, or statistics.
+
+## License
+
+The source code is under the [MIT License](LICENSE).
+
+The MIT License does not cover the content or the media:
+
+- `content/` (the stories, the edition note and the people directory) is © Kerem Karatal. All rights reserved.
+- `public/media/` holds images that belong to their owners. Each story names its image's owner in `hero.credit` and links to it in `hero.creditUrl`. The avatars in `public/media/avatars` belong to the people and organizations they show. They are here so the site can show them, and this repository grants no rights to them.
+
+To reuse a story or an image, ask its owner.

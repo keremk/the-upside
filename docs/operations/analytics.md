@@ -18,11 +18,10 @@ previously.fyi (that repository's ADR 0003 and `docs/operations/analytics.md`).
 | CSP entry | `vite.config.ts` (`connect-src https://eu.i.posthog.com`) |
 | Dashboard definition | `scripts/analytics/publish-dashboard.mjs` |
 
-PostHog project: the EU project named **Renku Website** (id 143426), shared
-with previously.fyi, gorenku.com and Latent Matinee because the free plan
-allows one project. This site's events carry `surface: 'upside'`, and the
-dashboard also filters on `$host = readtheupside.com`, so local traffic and
-the other sites stay out. Moving to its own project later means a new token
+PostHog project: an EU project shared with other sites, because the free plan
+allows one project. The dashboard script names it in `PROJECT_NAME`. This
+site's events carry `surface: 'upside'`, and the dashboard also filters on
+`$host = readtheupside.com`, so local traffic and the other sites stay out. Moving to its own project later means a new token
 in `src/lib/analytics.ts` and the project name in the dashboard script.
 
 ## Consent states
@@ -77,15 +76,15 @@ Runs every chart query and changes nothing.
 node scripts/analytics/publish-dashboard.mjs
 ```
 
-Runs the queries, then creates or updates **The Upside** dashboard
-(https://eu.posthog.com/project/143426/dashboard/1219242). Charts are matched
-by name; edits made in PostHog are overwritten on the next run.
+Runs the queries, then creates or updates **The Upside** dashboard and
+prints its URL. Charts are matched by name; edits made in PostHog are
+overwritten on the next run.
 
 It reads `POSTHOG_PERSONAL_API_KEY` from `.publish.vars` (gitignored; copy
 `.publish.vars.example`) or the environment: a personal API key
-(**Settings → User → Personal API keys**) limited to the Renku Website
-project, with Dashboard: Write, Insight: Write, Query: Read and Project: Read.
-The key previously.fyi uses works.
+(**Settings → User → Personal API keys**) limited to the project named in
+`PROJECT_NAME`, with Dashboard: Write, Insight: Write, Query: Read and
+Project: Read. Any key with those scopes on that project works.
 
 ## Checking it
 
