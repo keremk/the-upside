@@ -1,16 +1,16 @@
 ---
-title: "Inside Google DeepMind’s 2026: DNA dark matter, end-to-end weather forecasts, and watermarking proteins"
+title: "Hannah Fry looks back at the questions Google DeepMind explored in 2026"
 date: "2026-12-18"
 originalDate: "2026-12-17"
 status: published
 category: computer-science
-summary: "In Google DeepMind’s 2026 year-in-review podcast, Hannah Fry revisits nine conversations spanning AlphaGenome 2 and virtual cells, WeatherNext 3’s end-to-end forecasts, SynthID watermarks for AI-designed proteins, chain-of-thought safety checks, and what stays uniquely human."
-whatHappened: "On December 17, 2026, Google DeepMind released a 30-minute year-in-review podcast hosted by mathematician Hannah Fry, revisiting nine conversations with its researchers on the lab’s biggest scientific and technical milestones of 2026—including AlphaGenome 2, WeatherNext 3, SynthID Bio, chain-of-thought monitoring, and agent-assisted Gemini research."
-whyItMatters: "Most public debate about AI in 2026 focused on viral clips and hype. This roundup puts the lab’s real scientific progress in one place: models forecasting extreme weather directly from raw satellite data, decoding non-coding DNA toward virtual cells, watermarking AI-designed molecules, and catching models when they try to cut corners."
+summary: "Hannah Fry’s 30-minute look back revisits nine Google DeepMind conversations from 2026: models that help build the next model, specialist agents, a readable chain of thought, a 20-watt brain that keeps learning, whether the brain is computable, what stays human, watermarks, weather forecasts, and a step toward a virtual cell."
+whatHappened: "On December 17, 2026, Google DeepMind released *A look back at AI in 2026 with Hannah Fry*, a 30-minute year-in-review. Fry revisits nine conversations with the lab’s researchers. The lab’s post frames the episode with three questions: is the human brain computable, can we simulate a living cell, and how close are we to recursive self-improvement."
+whyItMatters: "The public story of AI in 2026 was mostly clips and hype. Fry’s half hour is the lab’s own map of the year: nine conversations on what moved and what is still hard, from a computable brain and a simulated cell to models that already help build the next model, and the human work that stays scarce."
 hero:
   image: "/media/stories/deepmind-2026-year-in-review.jpg"
   alt: "Four-slice diagonal editorial collage of an AlphaGenome 2 DNA double helix, WeatherNext 3 storm clouds, a SynthID Bio protein watermarking scanner, and SynthID media verification."
-  caption: "Highlights from Google DeepMind’s 2026 year-in-review podcast: WeatherNext 3, AlphaGenome 2, SynthID Bio, and SynthID."
+  caption: "The image shows a few of the episode’s highlights: AlphaGenome 2, WeatherNext 3, SynthID Bio, and SynthID."
   credit: "Google DeepMind (collage)"
   creditUrl: "https://www.youtube.com/watch?v=l3FJZzTTXl0"
   kind: photo
@@ -60,7 +60,7 @@ people:
 
 “You might think that AI is mostly about generating increasingly bizarre internet videos and cheating on essays,” mathematician Hannah Fry says at the start of *Google DeepMind: The Podcast*’s year-end special. “But there is another side to this story. There is some genuinely astonishing science happening right now.”
 
-Over thirty minutes, Fry revisits nine conversations recorded across 2026 with the researchers behind Google DeepMind’s biggest bets—from decoding human DNA and rebuilding global weather forecasting from scratch to watermarking AI-designed proteins and peering inside a model’s reasoning before it can cheat. Taken together, the episode is a clear-eyed map of what actually moved forward in 2026, and what remains genuinely hard.
+Over thirty minutes, Fry revisits nine conversations recorded across 2026 with researchers across the lab, on the questions in the lab’s own post: is the human brain computable, can we simulate a living cell, and how close are we to recursive self-improvement. Taken together, the episode is a clear-eyed map of what actually moved forward in 2026, and what remains genuinely hard.
 
 ### 1. AlphaGenome 2 and the road to a virtual cell
 
