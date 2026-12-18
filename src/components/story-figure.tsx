@@ -10,19 +10,22 @@ export function StoryFigure({ story, priority = false }: { story: Story; priorit
   const position = focus === "left" ? "left center" : focus === "top" ? "center top" : "center";
 
   return (
-    <figure className="story-hero">
-      {hero?.image ? (
-        <img
-          src={hero.image}
-          alt={hero.alt ?? ""}
-          style={{ objectPosition: position }}
-          fetchPriority={priority ? "high" : "auto"}
-        />
-      ) : (
-        <CoverPlate title={story.title} color={category?.color ?? "#1a1410"} />
-      )}
+    <figure className={hero?.image && hero.fit === "contain" ? "story-hero is-contain" : "story-hero"}>
+      <div className="story-hero-frame">
+        {hero?.image ? (
+          <img
+            src={hero.image}
+            alt={hero.alt ?? ""}
+            className={hero.fit === "contain" ? "fit-contain" : undefined}
+            style={{ objectPosition: position }}
+            fetchPriority={priority ? "high" : "auto"}
+          />
+        ) : (
+          <CoverPlate title={story.title} color={category?.color ?? "#1a1410"} />
+        )}
+      </div>
       {hero?.credit && hero.creditUrl ? (
-        <figcaption className={hero.creditAt === "top" ? "credit-top" : undefined}>
+        <figcaption>
           <ExternalLink href={hero.creditUrl} what="credit">{hero.credit}</ExternalLink>
           {hero.kind === "generated" ? <span> · Drawn for this story</span> : null}
         </figcaption>

@@ -41,76 +41,81 @@ export function StoryPage() {
       ) : null}
       <StoryFigure story={story} priority />
       <div className="wrap story-sheet">
-        <p className="meta-row">
-          {category ? (
-            <Link to={`/field/${category.slug}`} className="pill" style={{ background: category.color }}>
-              {category.label}
-            </Link>
-          ) : null}
-          <time dateTime={story.date}>{formatDate(story.date)}</time>
-        </p>
-        <h1>{story.title}</h1>
-        <p className="sentence">{keepHyphenatedWords(story.summary)}</p>
-        {story.hero?.videoUrl && story.hero.videoTitle ? (
-          <VideoEmbed url={story.hero.videoUrl} title={story.hero.videoTitle} />
-        ) : null}
+        <header className="story-head">
+          <p className="meta-row">
+            {category ? (
+              <Link to={`/field/${category.slug}`} className="pill" style={{ background: category.color }}>
+                {category.label}
+              </Link>
+            ) : null}
+            <time dateTime={story.date}>{formatDate(story.date)}</time>
+          </p>
+          <h1>{story.title}</h1>
+        </header>
 
-        <div className="split">
-          <section aria-labelledby="what-happened">
-            <h2 id="what-happened">What happened</h2>
-            <Prose markdown={story.whatHappened} />
-          </section>
-          <section className="why" aria-labelledby="why-it-matters">
-            <h2 id="why-it-matters">Why it matters</h2>
-            <Prose markdown={story.whyItMatters} />
-          </section>
+        <div className="story-body">
+          <div className="story-main">
+            <p className="sentence">{keepHyphenatedWords(story.summary)}</p>
+            {story.hero?.videoUrl && story.hero.videoTitle ? (
+              <VideoEmbed url={story.hero.videoUrl} title={story.hero.videoTitle} />
+            ) : null}
+
+            <section className="story-part" aria-labelledby="what-happened">
+              <h2 id="what-happened">What happened</h2>
+              <Prose markdown={story.whatHappened} />
+            </section>
+            <section className="story-part why" aria-labelledby="why-it-matters">
+              <h2 id="why-it-matters">Why it matters</h2>
+              <Prose markdown={story.whyItMatters} />
+            </section>
+
+            {pull?.text ? (
+              <blockquote className="pull">
+                <p>{pull.text}</p>
+                <footer>
+                  <ExternalLink href={pull.url} what="quote">
+                    {pull.name}, @{pull.handle}
+                  </ExternalLink>
+                </footer>
+              </blockquote>
+            ) : null}
+
+            {story.body ? (
+              <section className="story-part notes" aria-labelledby="notes">
+                <h2 id="notes">Notes</h2>
+                <Prose markdown={story.body} />
+              </section>
+            ) : null}
+          </div>
+
+          <aside className="story-aside" aria-label="People and sources">
+            {story.people.length > 0 ? (
+              <section className="story-people" aria-labelledby="story-people">
+                <h2 id="story-people">People behind it</h2>
+                <ul>
+                  {story.people.map((person) => {
+                    const avatar = profileFor(person.handle)?.avatar;
+                    return (
+                      <li key={person.handle}>
+                        {avatar ? <img src={avatar} alt="" className="avatar" /> : null}
+                        <ExternalLink href={`https://x.com/${person.handle}`} what="person">
+                          {person.name}
+                        </ExternalLink>
+                        <span className="handle-text">@{person.handle}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            ) : null}
+
+            <section className="sources" aria-labelledby="sources">
+              <h2 id="sources">Sources</h2>
+              <p className="source-intro">Read these and judge the story yourself.</p>
+              <SourceList sources={story.sources} pulledUrl={pull?.text ? pull.url : undefined} />
+            </section>
+          </aside>
         </div>
-
-        {pull?.text ? (
-          <blockquote className="pull">
-            <p>{pull.text}</p>
-            <footer>
-              <ExternalLink href={pull.url} what="quote">
-                {pull.name}, @{pull.handle}
-              </ExternalLink>
-            </footer>
-          </blockquote>
-        ) : null}
-
-        {story.body ? (
-          <section className="notes" aria-labelledby="notes">
-            <h2 id="notes">Notes</h2>
-            <Prose markdown={story.body} />
-          </section>
-        ) : null}
-
-        {story.people.length > 0 ? (
-          <section className="story-people" aria-labelledby="story-people">
-            <h2 id="story-people">People behind it</h2>
-            <ul>
-              {story.people.map((person) => {
-                const avatar = profileFor(person.handle)?.avatar;
-                return (
-                  <li key={person.handle}>
-                    {avatar ? <img src={avatar} alt="" className="avatar" /> : null}
-                    <div>
-                      <ExternalLink href={`https://x.com/${person.handle}`} what="person">
-                        {person.name}
-                      </ExternalLink>
-                      <p>@{person.handle}</p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        ) : null}
-
-        <section className="sources" aria-labelledby="sources">
-          <h2 id="sources">Sources</h2>
-          <p className="source-intro">Read these and judge the story yourself.</p>
-          <SourceList sources={story.sources} />
-        </section>
 
         {related.length > 0 ? (
           <section className="more" aria-labelledby="more-stories">

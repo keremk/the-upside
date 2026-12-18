@@ -14,6 +14,7 @@ whyItMatters: |
   These are lab results on specific RNA molecules. They are not a treatment.
 hero:
   image: /media/stories/rhoagent-rna-design.jpg
+  fit: contain
   alt: "Figure 1 from the RhoAgent paper: a virtual scientist loop for designing RNA, with a sixfold ribozyme gain and a sensor 230 percent brighter."
   credit: "Nature Biotechnology / RhoAgent authors"
   creditUrl: "https://www.nature.com/articles/s41587-026-03362-3"

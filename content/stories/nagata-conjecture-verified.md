@@ -17,6 +17,7 @@ whyItMatters: |
   Eckl also criticized the Lean code, calling it hard to follow, with unstructured files and long lists of assumptions. His checks confirm the formalized statement matches the conjecture; they are not a journal's peer review.
 hero:
   image: /media/stories/nagata-conjecture-verified.jpg
+  fit: contain
   alt: "The Lean statement of Nagata's conjecture, as reproduced in Thomas Eckl's paper checking OpenAI's formalization."
   credit: "Thomas Eckl, arXiv:2612.02169"
   creditUrl: "https://arxiv.org/abs/2612.02169"

@@ -352,6 +352,10 @@ main,
   padding: 0.28rem 0.55rem;
   border-radius: 999px;
   max-width: calc(100% - 1.6rem);
+  /* One line, so a long credit never covers the picture. The story page shows it in full. */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .shot-credit.credit-top { top: 0.8rem; bottom: auto; }
 
@@ -473,13 +477,8 @@ main,
   gap: 0.4rem;
   padding: 0.9rem 1rem 1.05rem;
 }
-.card-title {
-  font-size: 1.35rem;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
+/* A headline is never cut; only the summary under it is clamped. */
+.card-title { font-size: 1.35rem; }
 .card-hook {
   color: var(--muted);
   font-size: 1.05rem;
@@ -512,8 +511,9 @@ main,
 
 .field-page { padding: 2rem 0 3rem; }
 .field-intro h1 { margin: 0 0 0.4rem; font-size: clamp(2.8rem, 6vw, 5rem); }
-.field-intro > p:not(.kicker):not(.field-count) { max-width: 38rem; color: var(--muted); font-size: 1.2rem; }
-.field-count { margin: 0.35rem 0 0; color: var(--muted); font-size: 1rem; }
+.field-intro > p:not(.kicker) { max-width: 38rem; color: var(--muted); font-size: 1.2rem; }
+.field-count { margin: 0; color: var(--muted); font-size: 1rem; }
+.field-stories { margin-top: 2.4rem; }
 .field-grid, .more-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -531,58 +531,85 @@ main,
 .footer-links a { min-height: 44px; display: inline-flex; align-items: center; }
 
 .story-hero {
-  position: relative;
   width: min(1180px, calc(100% - 2rem));
   margin: 1.2rem auto 0;
+}
+.story-hero-frame {
+  position: relative;
   aspect-ratio: 16 / 9;
-  max-height: none;
   background: var(--paper-2);
   border-radius: var(--radius);
   overflow: hidden;
 }
 .story-hero img { width: 100%; height: 100%; object-fit: cover; }
-.story-hero figcaption {
-  position: absolute;
-  left: 1rem;
-  bottom: 1rem;
-  background: color-mix(in srgb, #14110e 74%, transparent);
-  color: #fff;
-  border-radius: 999px;
-  padding: 0.35rem 0.75rem;
-  font-size: 0.9rem;
+/* The credit sits under the picture, so it never covers the work. */
+.story-hero figcaption { margin-top: 0.55rem; color: var(--muted); font-size: 0.92rem; }
+.story-hero figcaption a { color: inherit; }
+/* hero.fit: contain shows a whole page of a paper, a chart or code, scaled down. */
+.frame img.fit-contain,
+.lead-media img.fit-contain,
+.story-hero img.fit-contain { object-fit: contain; }
+/* On the story page a whole picture keeps its own shape, so no bands show unless it is very tall. */
+.story-hero.is-contain .story-hero-frame { aspect-ratio: auto; display: flex; justify-content: center; }
+.story-hero.is-contain img {
+  position: static;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(664px, 75vh);
 }
-.story-hero figcaption.credit-top { top: 1rem; bottom: auto; }
-.story-hero a { color: #fff; }
-.story-sheet { padding: 1.6rem 0 4rem; max-width: 980px; }
+
+.story-sheet { padding: 1.8rem 0 4rem; }
 .story-sheet h1 {
-  margin: 0.6rem 0 0.7rem;
-  font-size: clamp(2.5rem, 5.5vw, 4.6rem);
-  max-width: 16ch;
-}
-.story-sheet .sentence {
-  margin: 0 0 1.6rem;
-  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
-  line-height: 1.35;
-  max-width: 34rem;
+  margin: 0.6rem 0 1.2rem;
+  font-size: clamp(2.5rem, 4.6vw, 3.9rem);
+  max-width: 22ch;
 }
 .meta-row { display: flex; gap: 0.8rem; align-items: center; color: var(--muted); }
-.split {
+/* One reading column for the story; people and sources beside it on wide screens, after it on phones. */
+/* The story column takes the width the sidebar leaves, and its type grows with it,
+   so lines stay near 75 characters instead of the column being held narrow. */
+.story-body {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin: 0.4rem 0 1.6rem;
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 32%, 380px);
+  column-gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: start;
 }
-.split section {
-  background: transparent;
-  padding: 0.15rem 0 0.2rem;
+.story-main { container-type: inline-size; }
+.story-main .prose p,
+.story-main .prose li { max-width: none; font-size: clamp(1.15rem, 2.85cqi, 1.3rem); line-height: 1.6; }
+/* People and sources stay beside the text while you read. A long source list scrolls inside its own column. */
+@media (min-width: 901px) {
+  .story-aside {
+    position: sticky;
+    top: calc(var(--header) + 1.5rem);
+    max-height: calc(100dvh - var(--header) - 3rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding-bottom: 0.25rem;
+  }
 }
-.split section:first-child {
-  padding-right: 1.6rem;
-  border-right: 1px solid var(--line);
+.story-sheet .sentence {
+  margin: 0 0 2.2rem;
+  font-size: clamp(1.3rem, 2vw, 1.5rem);
+  line-height: 1.45;
+  color: var(--muted);
 }
-.split h2 { margin: 0 0 0.85rem; font-size: 1.7rem; }
+.story-part { margin: 0 0 2.4rem; }
+.story-part h2, .more h2 { margin: 0 0 0.9rem; font-size: 1.75rem; }
 .prose p { margin: 0 0 1rem; font-size: 1.2rem; line-height: 1.6; max-width: 62ch; }
 .prose p:last-child { margin-bottom: 0; }
+/* Sub-headings inside a story: open spacing when they wrap, and closer to the text they introduce. */
+/* Sub-headings: open line spacing when they wrap, closer to the text they introduce than to the text above.
+   They wrap like the paragraphs, so a wrapped heading runs to the same edge. */
+.prose h3, .prose h4 {
+  margin: 2.4rem 0 0.7rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.prose > :first-child { margin-top: 0; }
 .prose ul {
   list-style: none;
   padding: 0;
@@ -604,18 +631,32 @@ main,
 .pull p { margin: 0; font-size: clamp(1.5rem, 3vw, 2.15rem); line-height: 1.25; }
 .pull footer { margin-top: 0.7rem; font-style: normal; font-family: var(--font-sans), sans-serif; color: var(--muted); }
 
-.source-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; }
-.clipping, .citation {
+.source-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.1rem 1rem;
   background: var(--card);
-  border-radius: 18px;
-  padding: 1rem 1.05rem;
   border: 1px solid var(--line);
+  border-radius: 18px;
 }
-.clip-top { display: flex; gap: 0.75rem; align-items: center; }
-.clipping h3, .citation h3 { margin: 0; font-size: 1.05rem; letter-spacing: 0; }
-.clipping blockquote { margin: 0.8rem 0; font-size: 1.12rem; line-height: 1.45; }
-.source-kicker { margin: 0; color: var(--muted); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.source-list li + li { border-top: 1px solid var(--line); }
+.clipping, .citation { padding: 0.9rem 0; }
+.clip-top { display: flex; gap: 0.6rem; align-items: center; }
+.clip-top .avatar { width: 34px; height: 34px; }
+.source-kicker { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.clipping h3, .citation h3 {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.citation h3 a { text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+.clipping blockquote { margin: 0.6rem 0; font-size: 1rem; line-height: 1.45; }
+.source-byline { margin: 0.2rem 0 0; font-size: 0.95rem; }
 .source-byline, .source-intro { color: var(--muted); }
+.source-intro { margin: 0 0 0.9rem; font-size: 0.95rem; }
 .avatar {
   width: 44px;
   height: 44px;
@@ -633,19 +674,35 @@ main,
   background: var(--ink);
   color: var(--paper);
 }
-.story-people ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.story-aside h2 { margin: 0 0 0.7rem; font-size: 1.25rem; }
+/* A post quoted in a story can run several lines, so it is set upright at reading size, not as display italic. */
+.story-main .pull { margin: 0 0 2.4rem; padding: 0.1rem 0 0.1rem 1.3rem; }
+.story-main .pull p {
+  font-size: clamp(1.3rem, 3.4cqi, 1.55rem);
+  font-style: normal;
+  font-weight: 420;
+  font-variation-settings: "SOFT" 0, "WONK" 0;
+  letter-spacing: -0.005em;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+.story-aside .sources { margin-top: 2rem; }
+.story-people ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .story-people li {
   display: flex;
-  gap: 0.6rem;
+  gap: 0.5rem;
   align-items: center;
   background: var(--card);
   border-radius: 999px;
-  padding: 0.35rem 0.9rem 0.35rem 0.35rem;
+  padding: 0.3rem 0.95rem 0.3rem 0.3rem;
   border: 1px solid var(--line);
 }
-.story-people p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-.more { margin-top: 2rem; }
-.more h2, .sources h2, .story-people h2 { font-size: 1.8rem; }
+.story-people li .avatar { width: 32px; height: 32px; }
+.story-people li { max-width: 100%; min-width: 0; }
+.story-people li a { font-weight: 650; text-decoration: none; white-space: nowrap; }
+.story-people li a:hover { text-decoration: underline; }
+.handle-text { min-width: 0; color: var(--muted); font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.more { margin-top: 3rem; }
 
 .people-page { padding: 2rem 0 3.5rem; }
 .page-intro h1 { margin: 0; font-size: clamp(3rem, 7vw, 5.5rem); }
@@ -693,14 +750,17 @@ main,
   padding: 0.8rem;
 }
 .person-card-compact .avatar-lg { width: 52px; height: 52px; grid-row: span 3; }
-.block-head a { color: var(--muted); }
-.handle { color: var(--muted); font-size: 1rem; text-decoration: none; }
-.handle:hover { text-decoration: underline; }
-.person-why {
+/* The sideways strip keeps its cards even, so bios there stop after two lines. */
+.person-card-compact .person-why {
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+.block-head a { color: var(--muted); }
+.handle { color: var(--muted); font-size: 1rem; text-decoration: none; }
+.handle:hover { text-decoration: underline; }
+.person-why {
   margin: 0.35rem 0 0;
   font-size: 1.05rem;
   line-height: 1.4;
@@ -747,8 +807,9 @@ main,
 }
 
 @media (max-width: 900px) {
-  .split, .field-grid, .more-grid { grid-template-columns: 1fr; }
-  .split section:first-child { padding-right: 0; border-right: 0; }
+  .field-grid, .more-grid { grid-template-columns: 1fr; }
+  .story-body { grid-template-columns: minmax(0, 1fr); }
+  .story-aside { margin-top: 0.6rem; }
   .avatar-grid { grid-template-columns: 1fr; }
   .bar { flex-wrap: wrap; padding: 0.4rem 0; }
   .bar-tools { gap: 0.35rem; }
@@ -766,7 +827,8 @@ main,
   .bento-item.span-12,
   .bento.odd .bento-item:last-child { grid-column: span 12; }
   .bento .feature .frame { aspect-ratio: 16 / 10; flex: none; min-height: 0; }
-  .story-hero { aspect-ratio: 16 / 10; max-height: none; }
+  .story-hero-frame { aspect-ratio: 16 / 10; }
+  .story-hero.is-contain .story-hero-frame { aspect-ratio: auto; }
   :root { --header-offset: 7.5rem; }
 }
 

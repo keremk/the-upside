@@ -19,6 +19,7 @@ whyItMatters: |
   The confirmed cancers number 13, a small sample. Dr Zeyu Gao said more validation is needed before the tool could be used routinely, and it is not in clinical use. The cost and radiation figures come from simulations, not from a running programme.
 hero:
   image: /media/stories/kidney-cancer-screening-radar.jpg
+  fit: contain
   alt: "Figure 1 of the Nature Health paper: the data sets, RADAR's two-stage training, the internal comparison with radiologists, and the external test on the Yorkshire Kidney Screening Trial."
   credit: "McGough et al., Nature Health"
   creditUrl: "https://www.nature.com/articles/s44360-026-00223-w"

@@ -43,21 +43,24 @@ export function Edition({
           </Link>
           <h1>{category?.label}</h1>
           <p>{category?.description}</p>
-          {filtered.length > 0 ? (
-            <p className="field-count">
-              {filtered.length} {filtered.length === 1 ? "story" : "stories"}, newest first.
-            </p>
-          ) : null}
         </header>
         <CategoryPeople category={active} />
         {filtered.length === 0 ? (
           <p className="empty-field">Nothing in this field yet.</p>
         ) : (
-          <div className="field-grid">
-            {filtered.map((story) => (
-              <StoryCard key={story.slug} story={story} newestDate={newest} />
-            ))}
-          </div>
+          <section className="field-stories" aria-labelledby="field-stories">
+            <div className="block-head">
+              <h2 id="field-stories">Stories</h2>
+              <p className="field-count">
+                {filtered.length} {filtered.length === 1 ? "story" : "stories"}, newest first
+              </p>
+            </div>
+            <div className="field-grid">
+              {filtered.map((story) => (
+                <StoryCard key={story.slug} story={story} newestDate={newest} showField={false} />
+              ))}
+            </div>
+          </section>
         )}
       </div>
     );
@@ -158,7 +161,13 @@ function Lead({ story, newestDate }: { story: Story; newestDate?: string }) {
     <article className="lead">
       <Link to={`/stories/${story.slug}`} className="lead-media">
         {story.hero?.image ? (
-          <img src={story.hero.image} alt={story.hero.alt ?? ""} style={{ objectPosition: position }} fetchPriority="high" />
+          <img
+            src={story.hero.image}
+            alt={story.hero.alt ?? ""}
+            className={story.hero.fit === "contain" ? "fit-contain" : undefined}
+            style={{ objectPosition: position }}
+            fetchPriority="high"
+          />
         ) : (
           <CoverPlate title={story.title} color={category?.color ?? "#1a1410"} />
         )}

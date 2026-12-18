@@ -19,6 +19,7 @@ whyItMatters: |
   All of the animal results are in mice, and designed peptides have a long way to go before any become medicines. The work is a peer-reviewed paper, not a clinical result.
 hero:
   image: /media/stories/oridtp-dual-target-peptides.jpg
+  fit: contain
   alt: "Figure 1 of the Nature paper: how ORIDTP moves from single-target peptides to dual-target designs, with reinforcement, ranking and lab feedback."
   credit: "Lv et al., Nature"
   creditUrl: "https://www.nature.com/articles/s41586-026-11338-1"

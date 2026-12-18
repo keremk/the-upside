@@ -76,8 +76,10 @@ Use a picture of the work: a figure from the research, a photo, or the product i
 - `alt`, `credit`, and `creditUrl` are required with an image. The reader should be able to see where the picture came from.
 - `kind: photo` for a picture from the source. `kind: generated` only when the sources have no usable picture. Say that in the alt text. The one drawn cover in the set is `a-second-set-of-ears`.
 - When the story is the lead, the homepage shows the whole picture at 16:9 across the full width. Save the lead's hero at 16:9, with no border or frame built into the file: a light rim shows against the card.
+- Pictures fill their frame and the edges that do not fit are cut off. That suits photos and drawn covers.
+- `fit: contain` shows the whole picture instead, scaled down, with plain bands where it does not fill the frame. Use it when the picture is a page of a paper, a chart, a diagram, or code, so no text or panel is cut off. Leave it out for photos.
 - `focus` is `center`, `left`, or `top`. It only changes the crop.
-- `creditAt` is `bottom` (the default) or `top`. Use `top` when the picture already has a caption along the bottom, so the credit pill does not cover it.
+- On the story page the credit sits under the picture. On cards it sits on the picture, on one line, cut short if it is long. `creditAt` is `bottom` (the default) or `top`. Use `top` when the picture already has a caption along the bottom, so the card's credit does not cover it.
 - A local path has to exist or the check fails. An `https://` URL is allowed when you cannot store the file.
 - `videoUrl` is optional and must be YouTube or Vimeo. `videoTitle` is required with it. Other hosts are rejected.
 

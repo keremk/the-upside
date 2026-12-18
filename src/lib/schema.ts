@@ -122,6 +122,8 @@ export const heroSchema = z
     creditAt: z.enum(["top", "bottom"]).optional(),
     kind: z.enum(["photo", "generated"]).optional(),
     focus: z.enum(["center", "left", "top"]).optional(),
+    /** "contain" shows the whole picture, scaled down, for a page of a paper, a chart or code. */
+    fit: z.enum(["cover", "contain"]).optional(),
     videoUrl: z.string().url().optional(),
     videoTitle: z.string().min(1).optional(),
   })

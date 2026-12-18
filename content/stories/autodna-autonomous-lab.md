@@ -14,6 +14,7 @@ whyItMatters: |
   The result is a Nature paper about one laboratory's nucleic-acid work. It is not a claim about every experiment a biologist runs.
 hero:
   image: /media/stories/autodna-autonomous-lab.jpg
+  fit: contain
   alt: "Figure 1 from the AutoDNA paper: the architecture of an AI-native lab, from planning agents to pipettes, heaters, and sequencers."
   credit: "Nature / AutoDNA authors"
   creditUrl: "https://www.nature.com/articles/s41586-026-11228-6"

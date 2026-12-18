@@ -19,6 +19,7 @@ whyItMatters: |
   This is Axiom's announcement, made with the OpenSSL Foundation. The proof covers one configuration of the client, not all of OpenSSL, and the Lean code is public for others to inspect.
 hero:
   image: /media/stories/openssl-tls-client-formal-proof.jpg
+  fit: contain
   alt: "Diagram from Axiom's technical report: OpenSSL C source compiled to WebAssembly, checked against the lean-openssl specification built from the TLS 1.3 standard, with the security proofs alongside."
   credit: "Axiom"
   creditUrl: "https://axiommath.ai/research/technical-report-openssl/"

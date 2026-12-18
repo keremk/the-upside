@@ -14,6 +14,7 @@ whyItMatters: |
   The trial measures accuracy against search. It does not say RaDaR beats every other model.
 hero:
   image: /media/stories/radar-rare-disease-trial.jpg
+  fit: contain
   alt: "Figure 1 from the RaDaR paper: how the model was built, and the randomized trial in which doctors used it or internet search."
   credit: "Nature Medicine / RaDaR authors"
   creditUrl: "https://www.nature.com/articles/s41591-026-04765-0"

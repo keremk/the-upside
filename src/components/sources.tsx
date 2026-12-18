@@ -3,19 +3,24 @@ import { profileFor } from "../lib/profiles.ts";
 import type { Source } from "../lib/schema.ts";
 import { ExternalLink } from "./external-link.tsx";
 
-export function SourceList({ sources }: { sources: readonly Source[] }) {
+/** `pulledUrl` is the post already quoted in the story: its entry keeps the link but not the repeated text. */
+export function SourceList({ sources, pulledUrl }: { sources: readonly Source[]; pulledUrl?: string }) {
   return (
     <ol className="source-list">
       {sources.map((source) => (
         <li key={`${source.type}-${source.url}`}>
-          {source.type === "x" ? <XCard source={source} /> : <Citation source={source} />}
+          {source.type === "x" ? (
+            <XCard source={source} showText={source.url !== pulledUrl} />
+          ) : (
+            <Citation source={source} />
+          )}
         </li>
       ))}
     </ol>
   );
 }
 
-function XCard({ source }: { source: Extract<Source, { type: "x" }> }) {
+function XCard({ source, showText }: { source: Extract<Source, { type: "x" }>; showText: boolean }) {
   const post = /\/status\/\d+/.test(source.url);
   const avatar = profileFor(source.handle)?.avatar;
   return (
@@ -37,7 +42,7 @@ function XCard({ source }: { source: Extract<Source, { type: "x" }> }) {
           </h3>
         </div>
       </div>
-      {source.text ? <blockquote>{source.text}</blockquote> : null}
+      {source.text && showText ? <blockquote>{source.text}</blockquote> : null}
       <p className="source-byline">
         {source.posted ? <span>{formatDate(source.posted)}. </span> : null}
         <ExternalLink href={source.url} what="source" sourceType="x">

@@ -91,9 +91,10 @@ hero:                          # optional, but every current story has one
   alt: "Required when image is set."
   credit: "Required when image is set."
   creditUrl: "https://..."     # required when image is set
-  creditAt: top                # optional; top | bottom. Use top when the picture has its own caption along the bottom.
+  creditAt: top                # optional; top | bottom. Where the credit sits on cards. Use top when the picture has its own caption along the bottom.
   kind: photo                  # photo | generated
   focus: center                # center | left | top
+  fit: contain                 # optional; cover (default) | contain. Contain shows the whole picture: use it for a page of a paper, a chart or code.
   caption: "Optional."
   videoUrl: "https://www.youtube.com/watch?v=..."   # YouTube or Vimeo only
   videoTitle: "Required with videoUrl."

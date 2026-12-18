@@ -8,9 +8,12 @@ export function StoryCard({
   story,
   newestDate,
   lazy = false,
+  showField = true,
 }: {
   story: Story;
   newestDate?: string;
+  /** Off on a field's own page, where every card would show the same field. */
+  showField?: boolean;
   /** Load the image only when it nears the screen. Also keeps a hidden (display: none) card from fetching it. */
   lazy?: boolean;
 }) {
@@ -26,6 +29,7 @@ export function StoryCard({
           <img
             src={story.hero.image}
             alt=""
+            className={story.hero.fit === "contain" ? "fit-contain" : undefined}
             style={{ objectPosition: position }}
             loading={lazy ? "lazy" : undefined}
           />
@@ -40,7 +44,7 @@ export function StoryCard({
       </span>
       <span className="card-copy">
         <span className="card-meta">
-          {category ? (
+          {category && showField ? (
             <span className="pill" style={{ background: category.color }}>
               {category.label}
             </span>

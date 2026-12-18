@@ -5,6 +5,7 @@ originalDate: "2026-12-15"
 status: published
 hero:
   image: /media/stories/beal-conjecture-ai-proof.png
+  fit: contain
   alt: "First page of OpenAI's preprint Beal's conjecture and primes of order three, dated 14 December 2026, showing the abstract and the statement x^i + y^j = z^k."
   credit: "OpenAI, openai/math on GitHub"
   creditUrl: "https://github.com/openai/math/blob/main/history.md#december-14-2026"
