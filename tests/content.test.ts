@@ -32,7 +32,7 @@ describe("stories", () => {
 
   it("loads the researched edition", () => {
     const published = stories.filter((story) => story.status === "published");
-    assert.equal(published.length, 73);
+    assert.equal(published.length, 74);
     assert.equal(stories.some((story) => story.slug === "a-gemini-agent-rolls-out"), false);
     assert.ok(stories.every((story) => story.sources.length >= 1));
     assert.ok(stories.every((story) => story.status !== "published" || Boolean(story.hero?.image)));
