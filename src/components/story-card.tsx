@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Link } from "react-router";
 import type { Story } from "../lib/schema.ts";
 import { formatShortDate } from "../lib/dates.ts";
@@ -45,7 +46,7 @@ export function StoryCard({
       <span className="card-copy">
         <span className="card-meta">
           {category && showField ? (
-            <span className="pill" style={{ background: category.color }}>
+            <span className="card-field" style={{ "--cat": category.color } as CSSProperties}>
               {category.label}
             </span>
           ) : null}

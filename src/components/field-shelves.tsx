@@ -11,6 +11,7 @@ export const SHELF_CAP = 8;
  * Phones only (`phone-only`): one group's heading, then one sideways shelf
  * per field in it, newest first. Desktop keeps the group carousel
  * (StoryRail). Cards load lazily, so the copy hidden on desktop fetches nothing.
+ * They leave out the field: the shelf's heading already names it.
  */
 export function FieldShelves({
   group,
@@ -55,7 +56,7 @@ export function FieldShelves({
           </div>
           <div className="rail compact" tabIndex={0} aria-labelledby={`shelf-${category.slug}`}>
             {shown.map((story) => (
-              <StoryCard key={story.slug} story={story} newestDate={newestDate} lazy />
+              <StoryCard key={story.slug} story={story} newestDate={newestDate} showField={false} lazy />
             ))}
           </div>
         </div>
