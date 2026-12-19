@@ -288,6 +288,10 @@ describe("homepage", () => {
     assert.ok(storyRank(paper, "2026-12-16") > storyRank(thin, "2026-12-16"));
     assert.ok(storyRank(thin, "2026-12-16") > storyRank(oldPaper, "2026-12-16"));
     assert.ok(importanceScore(paper) > importanceScore(thin));
+
+    // New stories lead the carousel even when an older one ranks higher.
+    const row = featureGroup([paper, thin], [thin.category], "2026-12-16");
+    assert.deepEqual(row.map((story) => story.slug), ["thin-today", "recent-paper"]);
   });
 });
 

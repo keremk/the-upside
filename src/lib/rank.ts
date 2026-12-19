@@ -48,8 +48,15 @@ export function newestFilingDate(stories: readonly { date: string }[]): string |
   return newest;
 }
 
+/**
+ * Stories filed on the newest day (the ones a card marks "New") come first,
+ * then by rank. A thin new story still leads an older one with more behind it.
+ */
 function byRank(newestDate: string) {
   return (a: Story, b: Story) => {
+    const aNew = a.date === newestDate;
+    const bNew = b.date === newestDate;
+    if (aNew !== bNew) return aNew ? -1 : 1;
     const byScore = storyRank(b, newestDate) - storyRank(a, newestDate);
     if (byScore !== 0) return byScore;
     return compareStories(a, b);
@@ -61,7 +68,7 @@ function byRank(newestDate: string) {
  * The lead is left out; it already leads the page.
  * Every category in the group that still has a story gets a slot first,
  * so a quiet field is not crowded out. Remaining slots go to the next
- * highest ranks. The row is then ordered by rank.
+ * highest ranks. The row is then ordered: new stories first, then by rank.
  */
 export function featureGroup(
   stories: readonly Story[],
