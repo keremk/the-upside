@@ -1272,5 +1272,23 @@
       "biology"
     ],
     "why": "The Das Lab at Stanford, which studies how RNA folds and released Nucleo, an open model that ranked first in the blind CASP17 assessment for RNA."
+  },
+  "isaac__kim": {
+    "name": "Isaac Kim",
+    "handle": "isaac__kim",
+    "avatar": "/media/avatars/isaac__kim.jpg",
+    "categories": [
+      "physics"
+    ],
+    "why": "Quantum information and many-body physicist who tests frontier AI models on open theoretical physics problems and verified the GPT-6.3 Astra proof of the global Markov property of quantum Gibbs states."
+  },
+  "resobscura": {
+    "name": "Benjamin Breen",
+    "handle": "resobscura",
+    "avatar": "/media/avatars/resobscura.jpg",
+    "categories": [
+      "work"
+    ],
+    "why": "UC Santa Cruz historian and Res Obscura author who uses AI models on digitized early modern archives, uncovering a previously unknown 1593 lawsuit naming William Shakespeare and Richard Burbage."
   }
 }
