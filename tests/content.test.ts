@@ -32,7 +32,7 @@ describe("stories", () => {
 
   it("loads the researched edition", () => {
     const published = stories.filter((story) => story.status === "published");
-    assert.equal(published.length, 74);
+    assert.equal(published.length, 79);
     assert.equal(stories.some((story) => story.slug === "a-gemini-agent-rolls-out"), false);
     assert.ok(stories.every((story) => story.sources.length >= 1));
     assert.ok(stories.every((story) => story.status !== "published" || Boolean(story.hero?.image)));
@@ -237,12 +237,12 @@ describe("homepage", () => {
     assert.ok(home.length > WEEK_HOME_CAP);
     assert.equal(home.slice(0, WEEK_HOME_CAP).length, WEEK_HOME_CAP);
     assert.equal(home.some((story) => story.slug === "alphafold-kinome"), false);
-    // Filed 2026-12-10, outside the seven days ending on the newest story (2026-12-18).
+    // Filed 2026-12-10, outside the seven days ending on the newest story (2026-12-19).
     assert.equal(all.some((story) => story.slug === "alphafold-kinome"), false);
     for (let index = 1; index < all.length; index += 1) {
       assert.ok(all[index - 1].date >= all[index].date);
     }
-    assert.equal(home[0]?.date, "2026-12-18");
+    assert.equal(home[0]?.date, "2026-12-19");
 
     // A lead filed inside the week: left out of the homepage list, still on /week.
     const { start } = weekWindow(visible[0].date);
