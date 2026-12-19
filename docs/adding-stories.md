@@ -73,6 +73,7 @@ Use a picture of the work: a figure from the research, a photo, or the product i
 - Prefer a still from the cited post or a figure from the research, not a branded title card.
 - If the sources have no usable picture, draw a cover: a pattern or illustration with the headline, saved under `public/media/stories`, with `kind: generated`. A flat field color is not a hero.
 - Save it at `public/media/stories/{slug}.jpg` (or `.png` / `.svg`) and set `hero.image` to `/media/stories/{slug}.jpg`.
+- Save the largest copy the source offers, at least 1200 px wide where one exists: Google Discover shows large previews only from pictures that wide, and `pnpm validate` warns about a smaller hero on the newest day. Do not shrink it yourself: the build writes the smaller WebP copies pages use.
 - `alt`, `credit`, and `creditUrl` are required with an image. The reader should be able to see where the picture came from.
 - `kind: photo` for a picture from the source. `kind: generated` only when the sources have no usable picture. Say that in the alt text. The one drawn cover in the set is `a-second-set-of-ears`.
 - When the story is the lead, the homepage shows the whole picture at 16:9 across the full width. Save the lead's hero at 16:9, with no border or frame built into the file: a light rim shows against the card.

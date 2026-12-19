@@ -14,6 +14,7 @@ import { CoverPlate } from "./cover-plate.tsx";
 import { FieldShelves } from "./field-shelves.tsx";
 import { StoryCard } from "./story-card.tsx";
 import { StoryRail } from "./story-rail.tsx";
+import { imgAttrs, SIZES } from "../lib/images.ts";
 
 export function Edition({
   stories,
@@ -162,7 +163,7 @@ function Lead({ story, newestDate }: { story: Story; newestDate?: string }) {
       <Link to={`/stories/${story.slug}`} className="lead-media">
         {story.hero?.image ? (
           <img
-            src={story.hero.image}
+            {...imgAttrs(story.hero.image, SIZES.hero)}
             alt={story.hero.alt ?? ""}
             className={story.hero.fit === "contain" ? "fit-contain" : undefined}
             style={{ objectPosition: position }}

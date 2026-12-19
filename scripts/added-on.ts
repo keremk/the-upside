@@ -49,6 +49,54 @@ export function storyAddedOn(root = process.cwd()): Map<string, string> | null {
   return added;
 }
 
+export type StoryTimes = {
+  /** Commit time (ISO 8601 with offset) of the commit that added the story file. */
+  added?: string;
+  /** Commit time of the last commit that changed the story file. */
+  changed?: string;
+};
+
+/**
+ * When each story file was added and last changed, from git. A file with
+ * uncommitted changes counts as changed at its modification time, so a local
+ * preview shows the edit. Without git the map is empty.
+ */
+export function storyTimes(root = process.cwd()): Map<string, StoryTimes> {
+  const times = new Map<string, StoryTimes>();
+  const out = git(root, ["log", "--format=@%cI", "--name-only", "--", "content/stories"]);
+  if (out === null) return times;
+
+  let when = "";
+  for (const line of out.split("\n")) {
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+    if (trimmed.startsWith("@")) {
+      when = trimmed.slice(1);
+      continue;
+    }
+    if (!when || !trimmed.startsWith("content/stories/") || !trimmed.endsWith(".md")) continue;
+    const slug = path.basename(trimmed, ".md");
+    const entry = times.get(slug) ?? {};
+    // git log runs newest first: the first sighting is the last change, the last is the add.
+    entry.changed ??= when;
+    entry.added = when;
+    times.set(slug, entry);
+  }
+
+  const dirty = git(root, ["status", "--porcelain", "--", "content/stories"]);
+  for (const line of dirty?.split("\n") ?? []) {
+    const file = line.slice(3).trim();
+    if (!file.endsWith(".md")) continue;
+    const filePath = path.join(root, file);
+    if (!existsSync(filePath)) continue;
+    const slug = path.basename(file, ".md");
+    const entry = times.get(slug) ?? {};
+    entry.changed = statSync(filePath).mtime.toISOString();
+    times.set(slug, entry);
+  }
+  return times;
+}
+
 function isTracked(relativePath: string, root: string): boolean {
   return git(root, ["ls-files", "--error-unmatch", "--", relativePath]) !== null;
 }

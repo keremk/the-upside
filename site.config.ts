@@ -7,6 +7,8 @@
 export const siteConfig = {
   name: "The Upside",
   tagline: "Optimistic on purpose.",
+  /** The homepage title in search results and tabs. */
+  homeTitle: "The Upside: good news about AI, explained with sources",
   description:
     "Plain-language reports of AI put to a good use, each one linked to its sources. The upside rarely gets covered. This site does, and it says which side it picks.",
   locale: "en-US",
@@ -51,6 +53,8 @@ export type CategorySlug = (typeof categorySlugs)[number];
 export type Category = {
   slug: CategorySlug;
   label: string;
+  /** The field page's title in search results and tabs. Says what a reader would search for. */
+  searchTitle: string;
   description: string;
   /** Field color. White text on this color meets WCAG AA. */
   color: string;
@@ -68,6 +72,7 @@ export const categories: readonly Category[] = [
   {
     slug: "math",
     label: "Math",
+    searchTitle: "AI in math: proofs, conjectures and contest problems",
     description:
       "Proofs, contests, and the kinds of problems students train for years to attempt.",
     color: "#2a3eb1",
@@ -75,6 +80,7 @@ export const categories: readonly Category[] = [
   {
     slug: "biology",
     label: "Biology",
+    searchTitle: "AI in biology: proteins, cells and lab tools",
     description:
       "Living systems, from the shape of a protein to the tools a biologist actually opens.",
     color: "#0d7a45",
@@ -82,6 +88,7 @@ export const categories: readonly Category[] = [
   {
     slug: "physics",
     label: "Physics",
+    searchTitle: "AI in physics: matter, weather and energy",
     description:
       "Matter, weather, and energy, and the models that suggest what is worth trying next.",
     color: "#0e6d86",
@@ -89,12 +96,14 @@ export const categories: readonly Category[] = [
   {
     slug: "astronomy",
     label: "Astronomy",
+    searchTitle: "AI in astronomy: planets, stars and black holes",
     description: "Planets, stars and black holes found or checked with AI, often in public data.",
     color: "#1e3a8a",
   },
   {
     slug: "computer-science",
     label: "Computer science",
+    searchTitle: "AI in computer science: algorithms, codes and proofs",
     description:
       "Proofs and discoveries about computation itself: algorithms, codes and the limits of what can be computed.",
     color: "#4338ca",
@@ -102,6 +111,7 @@ export const categories: readonly Category[] = [
   {
     slug: "medicine",
     label: "Medicine",
+    searchTitle: "AI in medicine: trials, screening and care",
     description:
       "Care, screening, and the trials that say whether a tool belongs near a patient.",
     color: "#b42318",
@@ -109,12 +119,14 @@ export const categories: readonly Category[] = [
   {
     slug: "accessibility",
     label: "Accessibility",
+    searchTitle: "AI for accessibility: tools for everyday life",
     description: "Tools that give more people a way through an ordinary day.",
     color: "#5b35c6",
   },
   {
     slug: "creative",
     label: "Creative tools",
+    searchTitle: "AI creative tools: images, music, writing and design",
     description:
       "Instruments for images, music, writing, and design, when they genuinely widen the work.",
     color: "#b4235a",
@@ -122,18 +134,21 @@ export const categories: readonly Category[] = [
   {
     slug: "filmmaking",
     label: "Filmmaking",
+    searchTitle: "AI filmmaking: video models, tools and filmmakers",
     description: "New video models, tools and the people pushing the craft of making films with AI.",
     color: "#7a2e8e",
   },
   {
     slug: "gamedev",
     label: "Game development",
+    searchTitle: "AI in game development: engines, tools and agents",
     description: "Engines, tools and agent workflows for making games, not one-prompt toys.",
     color: "#3f6212",
   },
   {
     slug: "law",
     label: "Law",
+    searchTitle: "AI in law: courts, contracts and access to justice",
     description:
       "Courts, contracts, and access to justice, when a tool helps a person rather than burying them.",
     color: "#2c4a72",
@@ -141,12 +156,14 @@ export const categories: readonly Category[] = [
   {
     slug: "logistics",
     label: "Logistics",
+    searchTitle: "AI in logistics: moving goods, food and medicine",
     description: "Moving goods, food, and medicine with less waste and less waiting.",
     color: "#8a3e0a",
   },
   {
     slug: "software",
     label: "Software",
+    searchTitle: "AI in software: faster programs and checked code",
     description:
       "The programs under everything else, including the unglamorous ones that simply get faster.",
     color: "#1d4ed8",
@@ -154,6 +171,7 @@ export const categories: readonly Category[] = [
   {
     slug: "work",
     label: "Work",
+    searchTitle: "AI at work: classrooms, offices and everyday jobs",
     description:
       "Ordinary jobs, from a classroom to a design office, when a tool is already in someone's hands.",
     color: "#b4481d",
@@ -161,6 +179,7 @@ export const categories: readonly Category[] = [
   {
     slug: "models",
     label: "Model releases",
+    searchTitle: "New AI models: what you can do with them",
     description:
       "New models, told as what a person can now do, not as a leaderboard.",
     color: "#0f766e",

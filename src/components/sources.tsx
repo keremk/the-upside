@@ -2,6 +2,7 @@ import { formatDate } from "../lib/dates.ts";
 import { profileFor } from "../lib/profiles.ts";
 import type { Source } from "../lib/schema.ts";
 import { ExternalLink } from "./external-link.tsx";
+import { imgAttrs, SIZES } from "../lib/images.ts";
 
 /** `pulledUrl` is the post already quoted in the story: its entry keeps the link but not the repeated text. */
 export function SourceList({ sources, pulledUrl }: { sources: readonly Source[]; pulledUrl?: string }) {
@@ -27,7 +28,7 @@ function XCard({ source, showText }: { source: Extract<Source, { type: "x" }>; s
     <article className="clipping">
       <div className="clip-top">
         {avatar ? (
-          <img className="avatar" src={avatar} alt="" />
+          <img className="avatar" {...imgAttrs(avatar, SIZES.avatar)} alt="" loading="lazy" />
         ) : (
           <span className="avatar avatar-fallback" aria-hidden="true">
             {source.name.slice(0, 1)}

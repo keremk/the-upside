@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { categories, fieldGroups, getCategory } from "../../site.config.ts";
 import { getVisibleStories } from "../lib/catalog.ts";
 import { compareStories } from "../lib/story-logic.ts";
+import { imgAttrs, SIZES } from "../lib/images.ts";
 
 /**
  * Every field, grouped as on the homepage, with its story count and newest story.
@@ -57,7 +58,7 @@ export function FieldsPage() {
                       </span>
                       <span className="fields-thumb" aria-hidden="true">
                         {latest?.hero?.image ? (
-                          <img src={latest.hero.image} alt="" loading="lazy" style={{ objectPosition: position }} />
+                          <img {...imgAttrs(latest.hero.image, SIZES.thumb)} alt="" loading="lazy" style={{ objectPosition: position }} />
                         ) : (
                           <span className="fields-plate" style={{ background: category.color }} />
                         )}

@@ -4,6 +4,7 @@ import type { Story } from "../lib/schema.ts";
 import { formatShortDate } from "../lib/dates.ts";
 import { getCategory } from "../../site.config.ts";
 import { CoverPlate } from "./cover-plate.tsx";
+import { imgAttrs, SIZES } from "../lib/images.ts";
 
 export function StoryCard({
   story,
@@ -28,7 +29,7 @@ export function StoryCard({
       <span className="frame">
         {story.hero?.image ? (
           <img
-            src={story.hero.image}
+            {...imgAttrs(story.hero.image, SIZES.card)}
             alt=""
             className={story.hero.fit === "contain" ? "fit-contain" : undefined}
             style={{ objectPosition: position }}

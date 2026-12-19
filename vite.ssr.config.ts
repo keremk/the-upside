@@ -4,6 +4,6 @@ import { contentPlugin } from "./vite.content.ts";
 
 /** Used only by scripts/prerender.mjs to render each route. Not the Worker build. */
 export default defineConfig({
-  plugins: [contentPlugin(), react()],
+  plugins: [contentPlugin({ variants: true }), react()],
   appType: "custom",
 });

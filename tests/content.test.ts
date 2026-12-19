@@ -10,7 +10,11 @@ import { aggregatePeople } from "../src/lib/people.ts";
 import { fieldPreview, labResearchers, profilesInCategory } from "../src/lib/profiles.ts";
 import { buildRss } from "../src/lib/rss.ts";
 import { editionSchema, profileSchema, storySchema, type Story } from "../src/lib/schema.ts";
-import { addedOnForVisible, storyAddedOn } from "../scripts/added-on.ts";
+import { addedOnForVisible, storyAddedOn, storyTimes } from "../scripts/added-on.ts";
+import { changedUrls, indexNowKey, submit } from "../scripts/indexnow.mjs";
+import { variantPath, variantWidths } from "../src/lib/image-widths.ts";
+import { buildNewsSitemap, buildRobots, buildSitemap } from "../src/lib/seo.ts";
+import { newest, storyStamp } from "../src/lib/story-dates.ts";
 import { getVisibleStories, loadAllStories } from "../scripts/load-stories.ts";
 import { latestEditionDate } from "../src/lib/edition-date.ts";
 import { isListed } from "../src/lib/story-logic.ts";
@@ -448,5 +452,99 @@ describe("rss", () => {
     assert.match(xml, /\[Sample\] Tom &amp; Jerry &lt;draft&gt;/);
     assert.match(xml, /A &quot;quote&quot;/);
     assert.match(xml, /https:\/\/example.com\/stories\//);
+  });
+});
+
+describe("search dates", () => {
+  it("dates a story by its filing, not by when the work was reported", () => {
+    assert.deepEqual(storyStamp("2026-12-18"), { published: "2026-12-18", modified: "2026-12-18" });
+    assert.deepEqual(
+      storyStamp("2026-12-18", { added: "2026-12-18T09:12:00+00:00", changed: "2026-12-19T10:00:00+00:00" }),
+      { published: "2026-12-18T09:12:00+00:00", modified: "2026-12-19T10:00:00+00:00" },
+    );
+    // A file added on another day than its filing date keeps the filing day.
+    assert.equal(storyStamp("2026-12-18", { added: "2026-12-15T09:00:00Z" }).published, "2026-12-18");
+    // A change can never date before publication.
+    assert.equal(storyStamp("2026-12-18", { changed: "2026-12-10T09:00:00Z" }).modified, "2026-12-18");
+    assert.equal(newest(["2026-12-01", undefined, "2026-12-19T08:00:00Z", "2026-12-18"]), "2026-12-19T08:00:00Z");
+  });
+
+  it("knows when each story file was added and changed", () => {
+    const times = storyTimes();
+    const known = [...times.values()].filter((entry) => entry.added && entry.changed);
+    assert.ok(known.length > 0);
+    assert.ok(known.every((entry) => Date.parse(entry.changed!) >= Date.parse(entry.added!)));
+  });
+});
+
+describe("image copies", () => {
+  it("lists widths no wider than the original", () => {
+    assert.deepEqual(variantWidths("/media/stories/a.jpg", 1564), [480, 800, 1200, 1564]);
+    assert.deepEqual(variantWidths("/media/stories/a.png", 3581), [480, 800, 1200, 1600]);
+    assert.deepEqual(variantWidths("/media/stories/a.jpg", 640), [480, 640]);
+    assert.deepEqual(variantWidths("/media/avatars/a.jpg", 256), [96, 192]);
+    assert.deepEqual(variantWidths("/media/avatars/a.jpg", 64), [64]);
+    assert.deepEqual(variantWidths("/media/stories/a.svg", 1200), []);
+    assert.deepEqual(variantWidths("https://example.com/a.jpg", 1200), []);
+  });
+
+  it("names copies by width", () => {
+    assert.equal(variantPath("/media/stories/a-b.jpeg", 480), "/media/_w/480/stories/a-b.webp");
+    assert.equal(variantPath("/media/avatars/x.png", 96), "/media/_w/96/avatars/x.webp");
+  });
+});
+
+describe("sitemaps", () => {
+  const stories = loadAllStories().filter((story) => story.status === "published");
+
+  it("dates each page by its last change", () => {
+    const [first] = stories;
+    const xml = buildSitemap([first], () => ({ published: "2026-12-18", modified: "2026-12-19T10:00:00Z" }));
+    assert.match(xml, new RegExp(`/stories/${first.slug}</loc>\\s*<lastmod>2026-12-19T10:00:00Z</lastmod>`));
+    assert.match(xml, new RegExp(`/field/${first.category}</loc>\\s*<lastmod>2026-12-19T10:00:00Z</lastmod>`));
+    assert.match(xml, /\/about<\/loc>\s*<\/url>/);
+  });
+
+  it("lists only the last two days in the news sitemap", () => {
+    const [fresh, old] = stories;
+    const stamps = new Map([
+      [fresh.slug, { published: "2026-12-19T08:00:00Z", modified: "2026-12-19T08:00:00Z" }],
+      [old.slug, { published: "2026-12-10T08:00:00Z", modified: "2026-12-10T08:00:00Z" }],
+    ]);
+    const xml = buildNewsSitemap([fresh, old], (story) => stamps.get(story.slug)!, new Date("2026-12-19T12:00:00Z"));
+    assert.match(xml, new RegExp(`/stories/${fresh.slug}<`));
+    assert.doesNotMatch(xml, new RegExp(`/stories/${old.slug}<`));
+    assert.match(xml, /<news:name>The Upside<\/news:name>/);
+    assert.match(xml, /<news:publication_date>2026-12-19T08:00:00Z<\/news:publication_date>/);
+  });
+
+  it("names both sitemaps in robots.txt", () => {
+    assert.match(buildRobots(), /Sitemap: https:\/\/readtheupside.com\/sitemap.xml/);
+    assert.match(buildRobots(), /Sitemap: https:\/\/readtheupside.com\/news-sitemap.xml/);
+  });
+});
+
+describe("indexnow", () => {
+  const map = (rows: [string, string][]) =>
+    `<urlset>${rows.map(([u, d]) => `<url><loc>${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ""}</url>`).join("")}</urlset>`;
+
+  it("submits only new, changed and removed pages", () => {
+    const before = map([["https://x.test/same", "2026-12-01"], ["https://x.test/edited", "2026-12-01"], ["https://x.test/gone", "2026-12-01"]]);
+    const after = map([["https://x.test/same", "2026-12-01"], ["https://x.test/edited", "2026-12-18"], ["https://x.test/new", "2026-12-18"]]);
+    assert.deepEqual(changedUrls(before, after).sort(), ["https://x.test/edited", "https://x.test/gone", "https://x.test/new"]);
+    assert.deepEqual(changedUrls(after, after), []);
+  });
+
+  it("has a key file whose content is its name", () => {
+    assert.match(indexNowKey(path.join(process.cwd(), "public")) ?? "", /^[a-f0-9]{32}$/);
+  });
+
+  it("reports the response without throwing", async () => {
+    const ok = (async () => ({ status: 202, headers: new Headers() })) as unknown as typeof fetch;
+    assert.match((await submit(["https://readtheupside.com/a"], "k".repeat(32), ok))[0], /HTTP 202/);
+    const down = (async () => {
+      throw new Error("offline");
+    }) as unknown as typeof fetch;
+    assert.match((await submit(["https://readtheupside.com/a"], "k".repeat(32), down))[0], /not sent \(offline\)/);
   });
 });

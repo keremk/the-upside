@@ -1,5 +1,5 @@
 import { getCategory, getSiteUrl, isCategory, siteConfig } from "../../site.config.ts";
-import { getVisibleStories } from "./catalog.ts";
+import { getStoryStamp, getVisibleStories } from "./catalog.ts";
 import { edition } from "./edition.ts";
 import type { Story } from "./schema.ts";
 
@@ -11,21 +11,61 @@ export type PageMeta = {
   imageAlt?: string;
   type: "website" | "article";
   published?: string;
+  modified?: string;
+  /** Robots meta. Every page allows large image previews; the 404 page is also noindex. */
+  robots?: string;
   jsonLd: Record<string, unknown>[];
 };
+
+const ROBOTS = "max-image-preview:large";
 
 function abs(url: string): string {
   if (url.startsWith("https://")) return url;
   return `${getSiteUrl()}${url.startsWith("/") ? url : `/${url}`}`;
 }
 
-function websiteLd(): Record<string, unknown> {
+const ORG_ID = () => `${getSiteUrl()}/#organization`;
+const SITE_ID = () => `${getSiteUrl()}/#website`;
+
+/** The publication, as author and publisher. The logo is public/icon-512.png. */
+function organization(): Record<string, unknown> {
+  return {
+    "@type": "Organization",
+    "@id": ORG_ID(),
+    name: siteConfig.name,
+    url: `${getSiteUrl()}/`,
+    logo: { "@type": "ImageObject", url: `${getSiteUrl()}/icon-512.png`, width: 512, height: 512 },
+  };
+}
+
+/** Site name markup. Google reads it from the homepage. */
+function websiteLd(): Record<string, unknown>[] {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": SITE_ID(),
+      name: siteConfig.name,
+      alternateName: [siteConfig.domain],
+      url: `${getSiteUrl()}/`,
+      description: siteConfig.description,
+      inLanguage: siteConfig.locale,
+      publisher: { "@id": ORG_ID() },
+    },
+    { "@context": "https://schema.org", ...organization() },
+  ];
+}
+
+function breadcrumbs(items: { name: string; path: string }[]): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: siteConfig.name,
-    description: siteConfig.description,
-    url: getSiteUrl(),
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: abs(item.path),
+    })),
   };
 }
 
@@ -42,13 +82,13 @@ export function metaForPath(pathname: string): PageMeta {
 
   if (path === "/") {
     return {
-      title: `${siteConfig.name} — ${siteConfig.tagline}`,
+      title: siteConfig.homeTitle,
       description: siteConfig.description,
       path: "/",
       image: leadImage ? abs(leadImage) : undefined,
       imageAlt: leadAlt,
       type: "website",
-      jsonLd: [websiteLd()],
+      jsonLd: websiteLd(),
     };
   }
 
@@ -60,7 +100,7 @@ export function metaForPath(pathname: string): PageMeta {
       image: leadImage ? abs(leadImage) : undefined,
       imageAlt: leadAlt,
       type: "website",
-      jsonLd: [websiteLd()],
+      jsonLd: [],
     };
   }
 
@@ -70,7 +110,7 @@ export function metaForPath(pathname: string): PageMeta {
       description: `How ${siteConfig.domain} handles information: hosting, videos, and the analytics you can turn off.`,
       path: "/privacy",
       type: "website",
-      jsonLd: [websiteLd()],
+      jsonLd: [],
     };
   }
 
@@ -82,7 +122,7 @@ export function metaForPath(pathname: string): PageMeta {
       image: leadImage ? abs(leadImage) : undefined,
       imageAlt: leadAlt,
       type: "website",
-      jsonLd: [websiteLd()],
+      jsonLd: [],
     };
   }
 
@@ -94,7 +134,7 @@ export function metaForPath(pathname: string): PageMeta {
       image: leadImage ? abs(leadImage) : undefined,
       imageAlt: leadAlt,
       type: "website",
-      jsonLd: [websiteLd()],
+      jsonLd: [],
     };
   }
 
@@ -106,22 +146,49 @@ export function metaForPath(pathname: string): PageMeta {
       image: leadImage ? abs(leadImage) : undefined,
       imageAlt: leadAlt,
       type: "website",
-      jsonLd: [websiteLd()],
+      jsonLd: [],
     };
   }
 
   const field = /^\/field\/([a-z0-9-]+)$/.exec(path);
   if (field && isCategory(field[1])) {
     const category = getCategory(field[1]);
-    const image = stories.find((story) => story.category === field[1])?.hero;
+    const inField = stories.filter((story) => story.category === field[1]);
+    const image = inField[0]?.hero;
+    const title = category?.searchTitle ?? category?.label ?? "Field";
     return {
-      title: `${category?.label ?? "Field"} · ${siteConfig.name}`,
+      title: `${title} · ${siteConfig.name}`,
       description: `${category?.description ?? ""} From ${siteConfig.name}.`,
       path,
       image: image?.image ? abs(image.image) : leadImage ? abs(leadImage) : undefined,
       imageAlt: image?.alt ?? leadAlt,
       type: "website",
-      jsonLd: [websiteLd()],
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: title,
+          description: category?.description,
+          url: abs(path),
+          inLanguage: siteConfig.locale,
+          isPartOf: { "@id": SITE_ID() },
+          mainEntity: {
+            "@type": "ItemList",
+            numberOfItems: inField.length,
+            itemListElement: inField.map((story, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              url: abs(`/stories/${story.slug}`),
+              name: storyTitle(story),
+            })),
+          },
+        },
+        breadcrumbs([
+          { name: siteConfig.name, path: "/" },
+          { name: "Fields", path: "/fields" },
+          { name: category?.label ?? "Field", path },
+        ]),
+      ],
     };
   }
 
@@ -131,6 +198,9 @@ export function metaForPath(pathname: string): PageMeta {
     if (story) {
       const title = storyTitle(story);
       const image = story.hero?.image ? abs(story.hero.image) : undefined;
+      const category = getCategory(story.category);
+      const stamp = getStoryStamp(story);
+      const publisher = { ...organization() };
       return {
         title: `${title} · ${siteConfig.name}`,
         description: story.summary,
@@ -138,21 +208,30 @@ export function metaForPath(pathname: string): PageMeta {
         image,
         imageAlt: story.hero?.alt,
         type: "article",
-        published: story.originalDate ?? story.date,
+        published: stamp.published,
+        modified: stamp.modified,
         jsonLd: [
-          websiteLd(),
           {
             "@context": "https://schema.org",
             "@type": "NewsArticle",
             headline: title,
             description: story.summary,
-            datePublished: story.originalDate ?? story.date,
-            dateModified: story.date,
-            image: image ? [image] : undefined,
+            url: abs(path),
             mainEntityOfPage: abs(path),
-            author: { "@type": "Organization", "name": siteConfig.name },
-            publisher: { "@type": "Organization", "name": siteConfig.name },
+            datePublished: stamp.published,
+            dateModified: stamp.modified,
+            image: image ? [image] : undefined,
+            articleSection: category?.label,
+            inLanguage: siteConfig.locale,
+            isAccessibleForFree: true,
+            author: { "@type": "Organization", "@id": ORG_ID(), name: siteConfig.name, url: `${getSiteUrl()}/` },
+            publisher,
           },
+          breadcrumbs([
+            { name: siteConfig.name, path: "/" },
+            { name: category?.label ?? "Stories", path: `/field/${story.category}` },
+            { name: title, path },
+          ]),
         ],
       };
     }
@@ -163,7 +242,8 @@ export function metaForPath(pathname: string): PageMeta {
     description: `The link may be old. ${siteConfig.name} shows the stories that are filed.`,
     path,
     type: "website",
-    jsonLd: [websiteLd()],
+    robots: "noindex",
+    jsonLd: [],
   };
 }
 
@@ -180,6 +260,7 @@ export function renderHead(meta: PageMeta): string {
   const tags = [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,
+    `<meta name="robots" content="${esc(meta.robots ?? ROBOTS)}" />`,
     `<link rel="canonical" href="${esc(url)}" />`,
     `<meta property="og:site_name" content="${esc(siteConfig.name)}" />`,
     `<meta property="og:locale" content="en_US" />`,
@@ -202,6 +283,9 @@ export function renderHead(meta: PageMeta): string {
   if (meta.published) {
     tags.push(`<meta property="article:published_time" content="${esc(meta.published)}" />`);
   }
+  if (meta.modified) {
+    tags.push(`<meta property="article:modified_time" content="${esc(meta.modified)}" />`);
+  }
   for (const entry of meta.jsonLd) {
     const json = JSON.stringify(entry).replaceAll("<", "\\u003c");
     tags.push(`<script type="application/ld+json">${json}</script>`);
@@ -213,6 +297,7 @@ export function applyMeta(meta: PageMeta): void {
   document.title = meta.title;
   setName("description", meta.description);
   const url = `${getSiteUrl()}${meta.path === "/" ? "/" : meta.path}`;
+  setName("robots", meta.robots ?? ROBOTS);
   setLink("canonical", url);
   setProperty("og:site_name", siteConfig.name);
   setProperty("og:locale", "en_US");
@@ -228,6 +313,7 @@ export function applyMeta(meta: PageMeta): void {
   setProperty("og:image:alt", meta.imageAlt);
   setName("twitter:image:alt", meta.imageAlt);
   setProperty("article:published_time", meta.published);
+  setProperty("article:modified_time", meta.modified);
 }
 
 function setName(name: string, content: string | undefined) {

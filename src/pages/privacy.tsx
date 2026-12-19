@@ -10,7 +10,7 @@ export function PrivacyPage() {
       <header className="page-intro">
         <p className="kicker">Privacy</p>
         <h1>Privacy notice</h1>
-        <p className="updated">Last updated: 16 December 2026</p>
+        <p className="updated">Last updated: 19 December 2026</p>
       </header>
 
       <p>
@@ -30,12 +30,9 @@ export function PrivacyPage() {
         .
       </p>
       <p>
-        The fonts load from Google Fonts, which receives your IP address and browser details when a page loads. See{" "}
-        <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">
-          Google’s privacy policy
-        </a>
-        . Some story pictures load from the site that published them, such as a lab’s website or X, which receives the
-        same request details.
+        The fonts are served from this site, so no font service sees your visit. Some story pictures load from the
+        site that published them, such as a lab’s website or X, which receives your IP address and browser details
+        when a page loads.
       </p>
 
       <h2>Videos and outside links</h2>

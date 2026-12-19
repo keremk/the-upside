@@ -10,6 +10,7 @@ import { siteConfig } from "../site.config.ts";
 import { editionSchema, profileSchema } from "../src/lib/schema.ts";
 import { visibleStories } from "../src/lib/story-logic.ts";
 import { loadAllStories } from "./load-stories.ts";
+import { mediaSizes } from "./media.ts";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 
@@ -62,6 +63,30 @@ for (const [file, pattern] of [
   if (!source.includes(needle)) {
     console.error(`${file} must name ${pattern}, matching domain in site.config.ts.`);
     process.exit(1);
+  }
+  // A workers.dev address or a Version URL would be a public copy of the site.
+  for (const setting of ['"workers_dev": false', '"preview_urls": false']) {
+    if (!source.includes(setting)) {
+      console.error(`${file} must set ${setting}, so the site has no public copy outside ${siteConfig.domain}.`);
+      process.exit(1);
+    }
+  }
+}
+
+// Google Discover shows large previews from pictures at least 1200 px wide.
+// A warning, not a failure: the right picture of the work comes first.
+const DISCOVER_WIDTH = 1200;
+const sizes = await mediaSizes(root);
+const listed = visibleStories(stories);
+const newestDay = listed[0]?.date;
+for (const story of listed) {
+  const image = story.hero?.image;
+  const width = image ? sizes[image]?.[0] : undefined;
+  if (story.date !== newestDay || !image || image.endsWith(".svg") || width === undefined) continue;
+  if (width < DISCOVER_WIDTH) {
+    console.warn(
+      `Warning: ${story.slug} hero is ${width} px wide. Google Discover wants ${DISCOVER_WIDTH} px or more; use a larger copy if one exists.`,
+    );
   }
 }
 

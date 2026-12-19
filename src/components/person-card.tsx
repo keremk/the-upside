@@ -1,5 +1,6 @@
 import type { Profile } from "../lib/profiles.ts";
 import { ExternalLink } from "./external-link.tsx";
+import { imgAttrs, SIZES } from "../lib/images.ts";
 
 function monogram(name: string): string {
   const parts = name.split(/\s+/).filter(Boolean);
@@ -13,7 +14,7 @@ export function PersonCard({ person, compact = false }: { person: Profile; compa
   return (
     <li className={compact ? "person-card person-card-compact" : "person-card"}>
       {person.avatar ? (
-        <img className="avatar avatar-lg" src={person.avatar} alt="" />
+        <img className="avatar avatar-lg" {...imgAttrs(person.avatar, SIZES.avatar)} alt="" loading="lazy" />
       ) : (
         <span className="avatar avatar-lg avatar-fallback" aria-hidden="true">
           {monogram(person.name)}

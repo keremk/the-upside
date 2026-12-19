@@ -26,8 +26,8 @@ pnpm preview   # the built site, including prerendered HTML, on port 5190
 `pnpm check` is typecheck, then validate, then build.
 
 - **typecheck** generates Worker types (`wrangler types`) and runs `tsc -b`.
-- **validate** parses every file in `content/stories`, checks that local hero images and profile avatars exist, checks that the Wrangler routes name the same host as `domain` in `site.config.ts`, and runs `tests/content.test.ts`.
-- **build** produces the client bundle, the Worker, and one HTML file per route, plus `/feed.xml`, `/sitemap.xml`, `/robots.txt`, and `/404.html`.
+- **validate** parses every file in `content/stories`, checks that local hero images and profile avatars exist, checks that the Wrangler routes name the same host as `domain` in `site.config.ts` and keep `workers_dev` and `preview_urls` off, warns when a hero on the newest day is under 1200 px wide, and runs `tests/content.test.ts`.
+- **build** produces the client bundle, the Worker, WebP copies of every picture in `public/media` (`scripts/responsive-images.mjs`, widths in `src/lib/image-widths.ts`), and one HTML file per route, plus `/feed.xml`, `/sitemap.xml`, `/news-sitemap.xml`, `/robots.txt`, and `/404.html`. The prerender fails if a srcset file is missing, a structured-data block does not parse, or a story's `datePublished` is not its filing date.
 
 A story that fails the schema fails the check, with the filename and the field that broke.
 
@@ -51,9 +51,13 @@ Deploys stay on the maintainer's laptop. See [docs/operations/deploy.md](docs/op
 
 Vite 8, React 19, and React Router render the pages. Content stays in this repo as Markdown under `content/stories`, so a daily research process can publish by committing a file. There is no CMS, database, R2 bucket, or separate content repo.
 
-The production build prerenders every route to static HTML (home, about, people, each field, each visible story) and writes the feed, sitemap, and robots file next to it. Crawlers get the article text, a canonical URL, and per-story Open Graph and Twitter tags. The hero image is the link-preview image. The browser then hydrates that HTML, so moving between stories does not require a full reload. Unknown HTML paths return the prerendered 404 page with status 404.
+The production build prerenders every route to static HTML (home, about, people, each field, each visible story) and writes the feed, sitemaps, and robots file next to it. Crawlers get the article text, a canonical URL, and per-story Open Graph and Twitter tags. The hero image is the link-preview image.
 
-Security headers match the approach in Previously: a `_headers` file on the static assets (CSP, HSTS, nosniff, referrer policy, permissions policy), and the same headers on Worker responses that are not pages. The CSP allows this site's scripts, styles and fonts from Google Fonts, YouTube and Vimeo frames, https images, and PostHog's EU endpoint. The theme boot is `/theme.js`, not an inline script.
+Search markup is in `src/lib/meta.ts`: `NewsArticle` and breadcrumbs on stories, `CollectionPage` and breadcrumbs on field pages, `WebSite` and `Organization` on the homepage, and `max-image-preview:large` on every page (the 404 page is `noindex`). A story's `datePublished` is the time its file was committed on its filing day (`date`), and `dateModified` and the sitemap's `lastmod` are its file's last commit (`scripts/added-on.ts`, `src/lib/story-dates.ts`). `originalDate` stays on the page and is never given as the publish date. `/news-sitemap.xml` lists the stories of the last two days for Google News. Field page titles are `searchTitle` in `site.config.ts`.
+
+Pictures get `width`, `height` and, in a build, a `srcset` of WebP copies (`src/lib/images.ts`). `pnpm dev` serves the originals. sharp comes with Wrangler (through miniflare), so it is not a dependency of its own. Fonts are self-hosted in `public/fonts` (`src/fonts.css`, SIL Open Font License), trimmed to the axes and weights `styles.css` uses. The PNG icons are rendered from `public/favicon.svg` by `node scripts/icons.mjs`. The browser then hydrates that HTML, so moving between stories does not require a full reload. Unknown HTML paths return the prerendered 404 page with status 404.
+
+Security headers match the approach in Previously: a `_headers` file on the static assets (CSP, HSTS, nosniff, referrer policy, permissions policy), and the same headers on Worker responses that are not pages. The CSP allows this site's own scripts, styles and fonts, YouTube and Vimeo frames, https images, and PostHog's EU endpoint. The theme boot is `/theme.js`, not an inline script.
 
 | Path | What |
 | --- | --- |
@@ -69,6 +73,8 @@ Security headers match the approach in Previously: a `_headers` file on the stat
 | `scripts/validate.mjs` | Content check |
 | `scripts/deploy.mjs` | `deploy:production`, `rollback:production`, `deploy:www` |
 | `scripts/analytics/publish-dashboard.mjs` | Creates or updates the PostHog dashboard |
+| `scripts/indexnow.mjs` | Tells IndexNow which pages a production deploy changed |
+| `scripts/share-drafts.mjs` | Prints share drafts for a day's stories, or a weekly email (`--week`). Posts nothing |
 | `docs/adding-stories.md` | Notes for the agent that adds a story |
 
 ## Content schema
@@ -175,7 +181,7 @@ For the day-to-day rules an agent should follow when adding a story, see [docs/a
 - `/about` — why the site picks the optimistic side
 - `/privacy` — privacy notice and the analytics choice
 - `/feed.xml` — RSS
-- `/sitemap.xml`, `/robots.txt`
+- `/sitemap.xml`, `/news-sitemap.xml`, `/robots.txt`
 
 ## Voice
 

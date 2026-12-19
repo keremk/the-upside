@@ -10,7 +10,8 @@
   "main": "./worker/index.ts",
   "compatibility_date": "2026-11-10",
   "compatibility_flags": ["nodejs_compat"],
-  "workers_dev": true,
+  "workers_dev": false,
+  "preview_urls": false,
   "routes": [{ "pattern": "readtheupside.com", "custom_domain": true }],
   "assets": {
     "binding": "ASSETS",

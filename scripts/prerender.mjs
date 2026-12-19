@@ -34,6 +34,7 @@ try {
   fs.writeFileSync(path.join(outDir, "404.html"), apply(template, ...pair(mod.render("/no-such-page"))));
   fs.writeFileSync(path.join(outDir, "feed.xml"), mod.feed());
   fs.writeFileSync(path.join(outDir, "sitemap.xml"), mod.sitemap());
+  fs.writeFileSync(path.join(outDir, "news-sitemap.xml"), mod.newsSitemap());
   fs.writeFileSync(path.join(outDir, "robots.txt"), mod.robots());
 
   const home = fs.readFileSync(path.join(outDir, "index.html"), "utf8");
@@ -49,9 +50,47 @@ try {
   if (!storyHtml.includes("What happened") || !storyHtml.includes('property="og:title"')) {
     throw new Error(`Story prerender is incomplete: ${storyRoute}`);
   }
+  checkBuiltPages(pages, new Map(mod.filingDates()));
   console.log(`Prerendered ${pages.length} routes.`);
 } finally {
   await vite.close();
+}
+
+/**
+ * Every page: each srcset file exists, each JSON-LD block parses, and a story
+ * page's datePublished is its filing date, not the date the work was reported.
+ */
+function checkBuiltPages(pages, filingDates) {
+  const seen = new Set();
+  for (const route of pages) {
+    const file = route === "/" ? path.join(outDir, "index.html") : path.join(outDir, route.slice(1), "index.html");
+    const html = fs.readFileSync(file, "utf8");
+    for (const match of html.matchAll(/srcset="([^"]+)"/g)) {
+      for (const candidate of match[1].split(",")) {
+        const url = candidate.trim().split(/\s+/)[0];
+        if (seen.has(url)) continue;
+        if (!fs.existsSync(path.join(outDir, url.slice(1)))) throw new Error(`${route}: srcset file missing: ${url}`);
+        seen.add(url);
+      }
+    }
+    for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      let data;
+      try {
+        data = JSON.parse(match[1]);
+      } catch {
+        throw new Error(`${route}: structured data does not parse`);
+      }
+      if (data["@type"] === "NewsArticle") {
+        const filed = filingDates.get(route);
+        if (!data.datePublished?.startsWith(filed)) {
+          throw new Error(`${route}: datePublished ${data.datePublished} is not the filing date ${filed}`);
+        }
+        if (!(Date.parse(data.dateModified) >= Date.parse(data.datePublished))) {
+          throw new Error(`${route}: dateModified must be on or after datePublished`);
+        }
+      }
+    }
+  }
 }
 
 function pair(rendered) {

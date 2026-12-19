@@ -14,6 +14,7 @@ import { keepHyphenatedWords, relatedStories } from "../lib/story-logic.ts";
 import { getVisibleStories } from "../lib/catalog.ts";
 import { getCategory, siteConfig } from "../../site.config.ts";
 import { NotFoundPage } from "./not-found.tsx";
+import { imgAttrs, SIZES } from "../lib/images.ts";
 
 export function StoryPage() {
   const { slug } = useParams();
@@ -97,7 +98,7 @@ export function StoryPage() {
                     const avatar = profileFor(person.handle)?.avatar;
                     return (
                       <li key={person.handle}>
-                        {avatar ? <img src={avatar} alt="" className="avatar" /> : null}
+                        {avatar ? <img {...imgAttrs(avatar, SIZES.avatar)} alt="" className="avatar" /> : null}
                         <ExternalLink href={`https://x.com/${person.handle}`} what="person">
                           {person.name}
                         </ExternalLink>

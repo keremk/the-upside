@@ -6,10 +6,14 @@
 //   pnpm deploy:www          the www -> apex redirect Worker
 // Add --dry-run to a deploy to build and let Wrangler check the upload without
 // sending it (the uncommitted-changes rule is skipped, since nothing goes out).
+// After a production deploy, the pages that changed are sent to IndexNow
+// (scripts/indexnow.mjs). An IndexNow failure is logged, not fatal.
 import { execFileSync, spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { siteConfig } from "../site.config.ts";
+import { changedUrls, indexNowKey, keyIsLive, liveSitemap, submit } from "./indexnow.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const [target, ...rest] = process.argv.slice(2);
@@ -64,7 +68,21 @@ if (target === "www") {
 }
 
 run("pnpm", ["check"]);
+// Read before the deploy replaces it: the difference is what IndexNow hears about.
+const before = dryRun ? undefined : await liveSitemap();
 run("pnpm", ["exec", "wrangler", "deploy", "--tag", commit, "--message", message, ...(dryRun ? ["--dry-run"] : [])]);
+
+if (!dryRun) {
+  const built = path.join(repoRoot, "dist", "client");
+  const key = indexNowKey(built);
+  if (!key) console.warn("IndexNow: no key file in dist/client; skipped.");
+  else if (before === undefined) console.warn("IndexNow: could not read the live sitemap before deploying; skipped.");
+  else if (!(await keyIsLive(key))) console.warn("IndexNow: the key file is not live yet; skipped. Search engines still find the pages through the sitemap.");
+  else {
+    const urls = changedUrls(before, readFileSync(path.join(built, "sitemap.xml"), "utf8"));
+    for (const line of await submit(urls, key)) console.log(line);
+  }
+}
 console.log(
   dryRun
     ? `\nDry run of ${WORKERS[target]} at ${commit}.`

@@ -7,7 +7,7 @@ import { contentPlugin } from "./vite.content.ts";
 
 /**
  * Static-asset `_headers` (Workers static assets apply it). The CSP allows
- * scripts only from this site, styles and fonts from Google Fonts, YouTube
+ * scripts, styles and fonts only from this site (fonts are self-hosted in public/fonts), YouTube
  * and Vimeo embeds, https images (stories may point at an https hero), and
  * PostHog's EU endpoint (src/lib/analytics.ts, docs/operations/analytics.md).
  */
@@ -15,8 +15,8 @@ function staticHeaders(): Plugin {
   const csp = [
     "default-src 'self'",
     "script-src 'self'",
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "font-src https://fonts.gstatic.com",
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self'",
     "img-src 'self' data: https:",
     "frame-src https://www.youtube-nocookie.com https://player.vimeo.com",
     "connect-src 'self' https://eu.i.posthog.com",
@@ -37,6 +37,9 @@ function staticHeaders(): Plugin {
     ...all.map((header) => `  ${header}`),
     "/assets/*",
     "  Cache-Control: public, max-age=31536000, immutable",
+    // Font files keep their names if they are ever replaced, so they are cached for a day, not forever.
+    "/fonts/*",
+    "  Cache-Control: public, max-age=86400",
     "/feed.xml",
     "  Content-Type: application/rss+xml; charset=utf-8",
     "  Cache-Control: public, max-age=3600",
@@ -52,7 +55,7 @@ function staticHeaders(): Plugin {
   };
 }
 
-/** Writes one HTML file per route into the client build, plus feed, sitemap, and robots. */
+/** Writes the WebP picture copies, then one HTML file per route, plus feed, sitemaps, and robots. */
 function prerender(): Plugin {
   let done = false;
   return {
@@ -63,12 +66,9 @@ function prerender(): Plugin {
       done = true;
       const root = this.environment.config.root;
       const outDir = path.resolve(root, this.environment.config.build.outDir);
-      const result = spawnSync(process.execPath, ["scripts/prerender.mjs", outDir], {
-        cwd: root,
-        stdio: "inherit",
-      });
-      if (result.status !== 0) {
-        throw new Error("Prerender failed");
+      for (const script of ["scripts/responsive-images.mjs", "scripts/prerender.mjs"]) {
+        const result = spawnSync(process.execPath, [script, outDir], { cwd: root, stdio: "inherit" });
+        if (result.status !== 0) throw new Error(`${script} failed`);
       }
     },
   };
@@ -78,7 +78,7 @@ export default defineConfig(({ command, mode }) => {
   const devServer = command === "serve" && mode === "development";
   return {
     plugins: [
-      contentPlugin(),
+      contentPlugin({ variants: command === "build" }),
       staticHeaders(),
       react(),
       cloudflare({ configPath: devServer ? "./wrangler.dev.jsonc" : "./wrangler.jsonc" }),

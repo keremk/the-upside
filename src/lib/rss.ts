@@ -32,13 +32,20 @@ export function buildRss(stories: readonly Story[], siteUrl: string): string {
     })
     .join("\n");
 
+  const lastBuild = stories[0] ? `\n    <lastBuildDate>${rfc822(stories[0].date)}</lastBuildDate>` : "";
   return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${escapeXml(siteConfig.name)}</title>
     <link>${escapeXml(siteUrl)}</link>
+    <atom:link href="${escapeXml(`${siteUrl}/feed.xml`)}" rel="self" type="application/rss+xml" />
     <description>${escapeXml(siteConfig.description)}</description>
-    <language>en-us</language>
+    <language>en-us</language>${lastBuild}
+    <image>
+      <url>${escapeXml(`${siteUrl}/icon-192.png`)}</url>
+      <title>${escapeXml(siteConfig.name)}</title>
+      <link>${escapeXml(siteUrl)}</link>
+    </image>
 ${items}
   </channel>
 </rss>

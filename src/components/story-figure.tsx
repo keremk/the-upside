@@ -2,6 +2,7 @@ import type { Story } from "../lib/schema.ts";
 import { getCategory } from "../../site.config.ts";
 import { CoverPlate } from "./cover-plate.tsx";
 import { ExternalLink } from "./external-link.tsx";
+import { imgAttrs, SIZES } from "../lib/images.ts";
 
 export function StoryFigure({ story, priority = false }: { story: Story; priority?: boolean }) {
   const hero = story.hero;
@@ -14,7 +15,7 @@ export function StoryFigure({ story, priority = false }: { story: Story; priorit
       <div className="story-hero-frame">
         {hero?.image ? (
           <img
-            src={hero.image}
+            {...imgAttrs(hero.image, SIZES.hero)}
             alt={hero.alt ?? ""}
             className={hero.fit === "contain" ? "fit-contain" : undefined}
             style={{ objectPosition: position }}

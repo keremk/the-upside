@@ -1,18 +1,29 @@
 import { existsSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import type { Plugin, ViteDevServer } from "vite";
-import { addedOnForVisible } from "./scripts/added-on.ts";
+import { addedOnForVisible, storyTimes } from "./scripts/added-on.ts";
 import { loadAllStories } from "./scripts/load-stories.ts";
+import { mediaSizes } from "./scripts/media.ts";
 import { latestEditionDate } from "./src/lib/edition-date.ts";
+import { storyStamp } from "./src/lib/story-dates.ts";
 import { visibleStories } from "./src/lib/story-logic.ts";
 
 const virtualId = "virtual:stories";
 const resolved = "\0virtual:stories";
 
-function renderStories(): string {
+async function renderStories(variants: boolean): Promise<string> {
   const stories = visibleStories(loadAllStories());
   const editionDate = latestEditionDate(stories, addedOnForVisible(stories));
-  return `export const visibleStories = ${JSON.stringify(stories)};\nexport const editionDate = ${JSON.stringify(editionDate)};`;
+  const times = storyTimes();
+  const stamps = Object.fromEntries(stories.map((story) => [story.slug, storyStamp(story.date, times.get(story.slug))]));
+  const sizes = await mediaSizes();
+  return [
+    `export const visibleStories = ${JSON.stringify(stories)};`,
+    `export const editionDate = ${JSON.stringify(editionDate)};`,
+    `export const storyStamps = ${JSON.stringify(stamps)};`,
+    `export const mediaSizes = ${JSON.stringify(sizes)};`,
+    `export const imageVariants = ${JSON.stringify(variants)};`,
+  ].join("\n");
 }
 
 /**
@@ -33,17 +44,21 @@ export function contentWatchFiles(root = process.cwd()): string[] {
   return files.filter((file) => statSync(file).isFile());
 }
 
-/** Stories are parsed in Node and handed to the client as data. Hidden samples stay out of the bundle. */
-export function contentPlugin(): Plugin {
+/**
+ * Stories are parsed in Node and handed to the client as data. Hidden samples stay out of the bundle.
+ * `variants` says whether the build writes the WebP copies that srcset lists. It is on for the
+ * production build and its prerender, and off for `pnpm dev`, which serves public/ as it is.
+ */
+export function contentPlugin({ variants = false }: { variants?: boolean } = {}): Plugin {
   return {
     name: "upside:content",
     resolveId(id) {
       if (id === virtualId) return resolved;
     },
-    load(id) {
+    async load(id) {
       if (id !== resolved) return;
       for (const file of contentWatchFiles()) this.addWatchFile(file);
-      return renderStories();
+      return renderStories(variants);
     },
     configureServer(server) {
       const dir = path.join(process.cwd(), "content");
