@@ -1290,5 +1290,33 @@
       "work"
     ],
     "why": "UC Santa Cruz historian and Res Obscura author who uses AI models on digitized early modern archives, uncovering a previously unknown 1593 lawsuit naming William Shakespeare and Richard Burbage."
+  },
+  "erwincoumans": {
+    "name": "Erwin Coumans",
+    "handle": "erwincoumans",
+    "avatar": "/media/avatars/erwincoumans.jpg",
+    "categories": [
+      "software",
+      "physics"
+    ],
+    "why": "Creator of Bullet Physics and lead author of Metamorphysics at NVIDIA; shares hands-on GPU physics simulation and real-to-sim robotics breakthroughs."
+  },
+  "skominers": {
+    "name": "Scott Kominers",
+    "handle": "skominers",
+    "avatar": "/media/avatars/skominers.jpg",
+    "categories": [
+      "math"
+    ],
+    "why": "Harvard mathematician and economist who writes clear, intuitive breakdowns of AI-assisted mathematical proofs and number-theory papers."
+  },
+  "bemyeyes": {
+    "name": "Be My Eyes",
+    "handle": "bemyeyes",
+    "avatar": "/media/avatars/bemyeyes.jpg",
+    "categories": [
+      "accessibility"
+    ],
+    "why": "Visual accessibility platform connecting over a million blind and low-vision users with live AI video descriptions and volunteers across 150+ countries."
   }
 }
