@@ -35,6 +35,16 @@
     ],
     "why": "Grant Sanderson makes beautiful animated math videos and has reflected publicly on what AI means for mathematics."
   },
+  "3merillon": {
+    "name": "Cyril Monkewitz",
+    "handle": "3merillon",
+    "avatar": "/media/avatars/3merillon.jpg",
+    "categories": [
+      "software",
+      "creative"
+    ],
+    "why": "A pianist and web developer who builds mote, an open-source WebGPU engine for procedural worlds, and shares browser graphics and music tools."
+  },
   "alexkontorovich": {
     "name": "Alex Kontorovich",
     "handle": "AlexKontorovich",
