@@ -33,8 +33,4 @@ sources:
     url: "https://www.nice.org.uk/guidance/htg788"
     author: "National Institute for Health and Care Excellence"
     publication: "NICE"
-people:
-  - name: Eric Topol
-    handle: EricTopol
-    why: "A cardiologist and author who tracks AI in medicine closely and explains new cardiac risk and screening studies for a general audience."
 ---
