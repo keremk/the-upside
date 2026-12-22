@@ -1328,5 +1328,37 @@
       "accessibility"
     ],
     "why": "Visual accessibility platform connecting over a million blind and low-vision users with live AI video descriptions and volunteers across 150+ countries."
+  },
+  "yukangchen_": {
+    "name": "Yukang Chen",
+    "handle": "yukangchen_",
+    "avatar": "/media/avatars/yukangchen_.jpg",
+    "categories": [
+      "filmmaking",
+      "creative"
+    ],
+    "group": "lab-researchers",
+    "why": "An NVIDIA researcher who builds code-to-video agent harnesses where dozens of agents act as a film crew and render cinematic shots in Blender."
+  },
+  "anmoltukrel": {
+    "name": "Anmol Tukrel",
+    "handle": "anmoltukrel",
+    "avatar": "/media/avatars/anmoltukrel.jpg",
+    "categories": [
+      "models",
+      "creative"
+    ],
+    "group": "lab-researchers",
+    "why": "Member of Technical Staff at Anthropic who posts hands-on Opus demos, including a swarm of agents that rebuilt Manhattan in code you can bike through."
+  },
+  "victormustar": {
+    "name": "Victor Mustar",
+    "handle": "victormustar",
+    "avatar": "/media/avatars/victormustar.jpg",
+    "categories": [
+      "models",
+      "creative"
+    ],
+    "why": "Head of Product at Hugging Face who frequently surfaces new open models and demos early, including Meta’s ActionMeshV2 video-to-3D release."
   }
 }
