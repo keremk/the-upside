@@ -1360,5 +1360,15 @@
       "creative"
     ],
     "why": "Head of Product at Hugging Face who frequently surfaces new open models and demos early, including Meta’s ActionMeshV2 video-to-3D release."
+  },
+  "drfeifei": {
+    "name": "Fei-Fei Li",
+    "handle": "drfeifei",
+    "avatar": "/media/avatars/drfeifei.jpg",
+    "categories": [
+      "models"
+    ],
+    "group": "lab-researchers",
+    "why": "AMD executive vice president and chief scientist, and founder of World Labs (now part of AMD). She shares spatial-intelligence models such as Martel, which builds editable 3D worlds from a single image."
   }
 }
