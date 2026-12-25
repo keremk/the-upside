@@ -1370,5 +1370,16 @@
     ],
     "group": "lab-researchers",
     "why": "AMD executive vice president and chief scientist, and founder of World Labs (now part of AMD). She shares spatial-intelligence models such as Martel, which builds editable 3D worlds from a single image."
+  },
+  "benmildenhall": {
+    "name": "Ben Mildenhall",
+    "handle": "BenMildenhall",
+    "avatar": "/media/avatars/benmildenhall.jpg",
+    "categories": [
+      "models",
+      "creative"
+    ],
+    "group": "lab-researchers",
+    "why": "NeRF co-author and researcher at World Labs (now part of AMD) who shares 3D scene reconstruction, world-model, and AI 3D modeling demos."
   }
 }

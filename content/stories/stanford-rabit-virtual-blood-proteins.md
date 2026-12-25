@@ -1,10 +1,10 @@
 ---
-title: "Stanford’s RABIT estimates nearly 3,000 blood proteins without a draw"
+title: "Stanford’s RABIT reads health records as nearly 3,000 proteins"
 date: "2026-12-25"
 originalDate: "2026-11-25"
 status: published
 category: medicine
-summary: "RABIT reads routine electronic health records and infers virtual profiles of 2,923 plasma proteins—boosting chronic disease-risk prediction at population scale without a new blood test."
+summary: "RABIT turns routine electronic health records into virtual profiles of 2,923 plasma proteins—lifting chronic disease-risk prediction without a fresh blood draw."
 whatHappened: |
   On 25 November 2026, Stanford researchers led by David Seong published **RABIT** (Real-world AI-based Biomarker Inference Technology) in *Science Translational Medicine* (*Biological augmentation of electronic health records through estimation of patient proteomes*). Coverage from EurekAlert, Inside Precision Medicine, and Medical Xpress followed.
 
@@ -17,11 +17,10 @@ whyItMatters: |
   The authors stress that RABIT **complements rather than replaces** measured assays: direct molecular tests remain essential for discovery, validation, and clinical decisions. Predictions are weaker when the medical history is thin, and this was a retrospective study—prospective clinical validation is still required before bedside use.
 hero:
   image: /media/stories/stanford-rabit-virtual-blood-proteins.jpg
-  fit: contain
-  alt: "Science Translational Medicine figure for RABIT: OMOP EHR events flow through a 12-layer transformer encoder into a multilayer perceptron that outputs estimated levels for 2,923 plasma proteins, compared against measured proteomics."
-  credit: "Science Translational Medicine / Seong et al."
-  creditUrl: "https://www.science.org/doi/10.1126/scitranslmed.aeh7963"
-  kind: photo
+  alt: "Editorial illustration: colorful folded 3D blood-protein ribbons rising from a translucent digital health-record timeline."
+  credit: "Editorial illustration / The Upside"
+  creditUrl: "https://www.eurekalert.org/news-releases/1152998"
+  kind: generated
   focus: center
 sources:
   - type: paper

@@ -36,7 +36,7 @@ describe("stories", () => {
 
   it("loads the researched edition", () => {
     const published = stories.filter((story) => story.status === "published");
-    assert.equal(published.length, 129);
+    assert.equal(published.length, 130);
     assert.equal(stories.some((story) => story.slug === "a-gemini-agent-rolls-out"), false);
     assert.ok(stories.every((story) => story.sources.length >= 1));
     assert.ok(stories.every((story) => story.status !== "published" || Boolean(story.hero?.image)));
@@ -335,7 +335,7 @@ describe("profiles", () => {
     const preview = fieldPreview("math");
     assert.ok(preview.length >= 3 && preview.length <= 6);
     assert.equal(preview[0]?.categories?.[0], "math");
-    assert.equal(labResearchers().length, 23);
+    assert.equal(labResearchers().length, 24);
     for (const person of [...math, ...labResearchers()]) {
       assert.equal("source" in person, false);
       assert.ok(person.why && person.why.length >= 40);
