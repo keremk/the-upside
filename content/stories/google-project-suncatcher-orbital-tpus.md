@@ -4,7 +4,7 @@ date: "2026-12-26"
 originalDate: "2026-10-30"
 status: published
 category: physics
-summary: "Google’s Project Suncatcher prototype, launched with Planet on SpaceX Transporter-18, returned the first AI response from a data-center-class TPU in orbit—a Gemma 4 haiku."
+summary: "Google’s Project Suncatcher, launched with Planet on SpaceX Transporter-18, returned the first AI response from a data-center-class TPU in orbit—a Gemma 4 haiku."
 whatHappened: |
   Built in partnership with Planet, Google’s **Project Suncatcher** prototype satellite launched aboard SpaceX’s Transporter-18 rideshare mission on 1 October 2026, carrying four data-center-class TPUs into orbit. On 30 October 2026, Travis Beals (Senior Director, Paradigms of Intelligence at Google) announced the mission’s Hello World milestone: the first AI response from a data-center-class TPU in orbit.
 
@@ -15,10 +15,10 @@ whyItMatters: |
   Google’s own coverage frames this as an early moonshot. Reporting cited by Data Center Dynamics quotes the company’s energy leadership that space-based data centers currently cost roughly **100×** more than terrestrial ones. The mission is still running thermal-stress and radiation-exposure tests; four chips on a prototype is not an orbital cloud region.
 hero:
   image: /media/stories/google-project-suncatcher-orbital-tpus.jpg
-  alt: "Google team in mission jackets celebrating around a workspace under the overlay text “Testing AI in orbit.”"
-  credit: "Google / Planet"
-  creditUrl: "https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-satellite-response/"
-  kind: photo
+  alt: "Editorial illustration of a solar-winged orbital compute satellite beaming a stream of golden light down toward sunlit Earth."
+  credit: "The Upside (editorial illustration)"
+  creditUrl: "https://readtheupside.com"
+  kind: generated
   focus: center
   videoUrl: "https://www.youtube.com/watch?v=epqzfAi16us"
   videoTitle: "Project Suncatcher: first AI response from a TPU in orbit"
