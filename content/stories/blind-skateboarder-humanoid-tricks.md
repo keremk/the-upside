@@ -19,10 +19,12 @@ whyItMatters: |
   It joins other compact robot-learning work on this site, such as [INTACT-Zero](/stories/intact-zero-sim-to-real) and [Roll-JEPA](/stories/roll-jepa-compact-robot-policy). This is a preprint, and the success rates come from simulation. The project page includes a browser simulator where you can call the tricks yourself.
 hero:
   image: /media/stories/blind-skateboarder-humanoid-tricks.jpg
-  alt: "A Unitree G1 humanoid robot in a cap and face covering rides a skateboard outdoors, knees bent for balance."
-  credit: "Aditya Bhatt and colleagues, The Blind Skateboarder project page"
-  creditUrl: "https://aditya.bhatts.org/TheBlindSkateboarder/"
-  kind: photo
+  alt: "Editorial illustration of a Unitree G1 humanoid robot in a backward cap and cloth blindfold popping a mid-air ollie on a skateboard over sunlit asphalt, with subtle golden ripple rings beneath the wheels."
+  credit: "Editorial illustration for The Upside"
+  creditUrl: "https://readtheupside.com"
+  kind: generated
+  videoUrl: "https://www.youtube.com/watch?v=Tms2NENf1uY"
+  videoTitle: "ONE MORE AI — The Blind Skateboarder (DFKI / TU Darmstadt)"
 sources:
   - type: x
     url: "https://x.com/aditya_bhatt/status/2135065536379666842"
