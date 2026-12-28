@@ -82,7 +82,17 @@ Use a picture of the work: a figure from the research, a photo, or the product i
 - `focus` is `center`, `left`, or `top`. It only changes the crop.
 - On the story page the credit sits under the picture. On cards it sits on the picture, on one line, cut short if it is long. `creditAt` is `bottom` (the default) or `top`. Use `top` when the picture already has a caption along the bottom, so the card's credit does not cover it.
 - A local path has to exist or the check fails. An `https://` URL is allowed when you cannot store the file.
-- `videoUrl` is optional and must be YouTube or Vimeo. `videoTitle` is required with it. Other hosts are rejected.
+
+### Video
+
+When a source has a video of the work on YouTube or Vimeo, add it. A reader should see at once that there is something to watch.
+
+- Set `hero.videoUrl` and `hero.videoTitle`. That is all: the story page puts a large play button and "Watch the video" on the hero picture, and the video plays there.
+- `videoUrl` must be YouTube or Vimeo. Other hosts are rejected. Use the upload from the people behind the work (the lab, the author, the company), not a repost or a reaction.
+- `videoTitle` shows under "Watch the video", so write it for the reader: what they will see and who it is from, in at most 70 characters. `pnpm check` rejects a longer one. Do not paste the upload's own title when it carries a series name, a channel name or capitals. "The robot on its board, in a short film from DFKI", not "ONE MORE AI - The Blind Skateboarder".
+- The hero picture is the video's poster, so it has to suit the video. Prefer a still that shows the same thing the video shows. Do not save a picture with a play button, a player bar or a video length already in it: the page adds its own.
+- Keep the subject clear of the bottom left of the picture, where the words sit. With `fit: contain` the play button is a bar under the picture instead, so a chart stays readable.
+- Open the story in `pnpm dev`, press play, and check that the video starts. Some uploads do not allow playing on other sites. Leave those out of `videoUrl` and list the page under `sources`.
 
 ## Sources
 

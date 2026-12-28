@@ -9,7 +9,7 @@ import { featureGroup, importanceScore, storyRank } from "../src/lib/rank.ts";
 import { aggregatePeople } from "../src/lib/people.ts";
 import { fieldPreview, labResearchers, profilesInCategory } from "../src/lib/profiles.ts";
 import { buildRss } from "../src/lib/rss.ts";
-import { editionSchema, profileSchema, storySchema, type Story } from "../src/lib/schema.ts";
+import { editionSchema, heroSchema, profileSchema, storySchema, type Story } from "../src/lib/schema.ts";
 import { addedOnForVisible, storyAddedOn, storyTimes } from "../scripts/added-on.ts";
 import { changedUrls, indexNowKey, submit } from "../scripts/indexnow.mjs";
 import { variantPath, variantWidths } from "../src/lib/image-widths.ts";
@@ -18,7 +18,7 @@ import { newest, storyStamp } from "../src/lib/story-dates.ts";
 import { getVisibleStories, loadAllStories } from "../scripts/load-stories.ts";
 import { latestEditionDate } from "../src/lib/edition-date.ts";
 import { isListed } from "../src/lib/story-logic.ts";
-import { toEmbedUrl } from "../src/lib/video.ts";
+import { toEmbedUrl, videoSite } from "../src/lib/video.ts";
 import { categorySlugs, fieldGroups, getSiteUrl, siteConfig } from "../site.config.ts";
 import { contentWatchFiles } from "../vite.content.ts";
 
@@ -433,6 +433,17 @@ describe("video embeds", () => {
     assert.equal(toEmbedUrl("https://vimeo.com/123456"), "https://player.vimeo.com/video/123456");
     assert.equal(toEmbedUrl("https://example.com/watch?v=gg7WjuFs8F4"), null);
     assert.equal(toEmbedUrl("javascript:alert(1)"), null);
+  });
+
+  it("names the site a video is on", () => {
+    assert.equal(videoSite("https://youtu.be/gg7WjuFs8F4"), "YouTube");
+    assert.equal(videoSite("https://vimeo.com/123456"), "Vimeo");
+  });
+
+  it("rejects a video title too long for the hero picture", () => {
+    const video = { videoUrl: "https://vimeo.com/123456" };
+    assert.equal(heroSchema.safeParse({ ...video, videoTitle: "a".repeat(70) }).success, true);
+    assert.equal(heroSchema.safeParse({ ...video, videoTitle: "a".repeat(71) }).success, false);
   });
 });
 

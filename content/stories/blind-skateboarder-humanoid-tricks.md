@@ -24,7 +24,7 @@ hero:
   creditUrl: "https://readtheupside.com"
   kind: generated
   videoUrl: "https://www.youtube.com/watch?v=Tms2NENf1uY"
-  videoTitle: "ONE MORE AI — The Blind Skateboarder (DFKI / TU Darmstadt)"
+  videoTitle: "The robot on its board, in a short film from DFKI"
 sources:
   - type: x
     url: "https://x.com/aditya_bhatt/status/2135065536379666842"

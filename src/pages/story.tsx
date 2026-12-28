@@ -5,7 +5,6 @@ import { Prose } from "../components/prose.tsx";
 import { SourceList } from "../components/sources.tsx";
 import { StoryCard } from "../components/story-card.tsx";
 import { StoryFigure } from "../components/story-figure.tsx";
-import { VideoEmbed } from "../components/video-embed.tsx";
 import { formatDate } from "../lib/dates.ts";
 import { newestFilingDate } from "../lib/rank.ts";
 import { profileFor } from "../lib/profiles.ts";
@@ -40,7 +39,7 @@ export function StoryPage() {
           <strong>Sample.</strong> A design fixture, not original reporting by {siteConfig.name}.
         </p>
       ) : null}
-      <StoryFigure story={story} priority />
+      <StoryFigure key={story.slug} story={story} priority />
       <div className="wrap story-sheet">
         <header className="story-head">
           <p className="meta-row">
@@ -57,9 +56,6 @@ export function StoryPage() {
         <div className="story-body">
           <div className="story-main">
             <p className="sentence">{keepHyphenatedWords(story.summary)}</p>
-            {story.hero?.videoUrl && story.hero.videoTitle ? (
-              <VideoEmbed url={story.hero.videoUrl} title={story.hero.videoTitle} />
-            ) : null}
 
             <section className="story-part" aria-labelledby="what-happened">
               <h2 id="what-happened">What happened</h2>

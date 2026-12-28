@@ -125,7 +125,8 @@ export const heroSchema = z
     /** "contain" shows the whole picture, scaled down, for a page of a paper, a chart or code. */
     fit: z.enum(["cover", "contain"]).optional(),
     videoUrl: z.string().url().optional(),
-    videoTitle: z.string().min(1).optional(),
+    /** Shown on the hero under "Watch the video", so it has to be short. */
+    videoTitle: z.string().min(1).max(70).optional(),
   })
   .refine((hero) => Boolean(hero.image || hero.videoUrl), {
     message: "Add an image, a videoUrl, or omit hero",

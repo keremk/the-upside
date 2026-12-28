@@ -35,3 +35,8 @@ export function toEmbedUrl(input: string): string | null {
 
   return null;
 }
+
+/** The name of the site a story's video is on, for the link under the player. */
+export function videoSite(input: string): "YouTube" | "Vimeo" {
+  return toEmbedUrl(input)?.startsWith("https://player.vimeo.com/") ? "Vimeo" : "YouTube";
+}

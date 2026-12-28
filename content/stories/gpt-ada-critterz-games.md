@@ -31,8 +31,6 @@ hero:
   creditUrl: "https://openai.com/index/next-generation-game-development/"
   kind: photo
   focus: center
-  videoUrl: "https://vimeo.com/1256886992"
-  videoTitle: "A gameplay tour of the island in CRITTERZ"
 sources:
   - type: blog
     title: "The next generation of game development"

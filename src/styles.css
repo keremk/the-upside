@@ -572,6 +572,67 @@ main,
   height: auto;
   max-height: min(664px, 75vh);
 }
+/* A story with a video plays it in the hero. The picture is the poster, so the play button sits on it. */
+.story-hero figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1.4rem; }
+.story-hero-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #111; }
+.video-play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: linear-gradient(to top, rgba(12, 9, 6, 0.82), rgba(12, 9, 6, 0.12) 42%, rgba(12, 9, 6, 0.12));
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+.video-play:focus-visible { outline-offset: -6px; }
+.video-play-icon {
+  display: grid;
+  place-items: center;
+  width: clamp(68px, 9vw, 104px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  color: #1a1410;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+.video-play-icon svg { width: 50%; fill: currentColor; }
+.video-play-text {
+  position: absolute;
+  inset: auto clamp(1rem, 2.4vw, 1.8rem) clamp(0.9rem, 2.2vw, 1.5rem);
+  display: grid;
+  gap: 0.1rem;
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  line-height: 1.35;
+}
+.video-play-text strong {
+  font-family: var(--font-display), "Bricolage Grotesque", sans-serif;
+  font-size: clamp(1.25rem, 2.6vw, 1.8rem);
+  font-weight: 640;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+/* A chart or a page of a paper stays readable: its play button is a bar under the picture. */
+.story-hero.is-contain .story-hero-frame:has(.video-play) { flex-direction: column; align-items: center; }
+.is-contain .video-play {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: 0;
+  background: #1a1410;
+}
+.is-contain .video-play-icon { flex-shrink: 0; width: 60px; box-shadow: none; }
+.is-contain .video-play-text { position: static; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .video-play-icon { transition: transform 160ms ease; }
+  .video-play:hover .video-play-icon { transform: scale(1.07); }
+}
 
 .story-sheet { padding: 1.8rem 0 4rem; }
 .story-sheet h1 {
@@ -1042,42 +1103,6 @@ main,
   overflow: hidden;
 }
 .sample-banner { background: var(--dawn); margin: 0; padding: 0.75rem 0; }
-.video-frame {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  margin: 0 0 0.7rem;
-  border-radius: 18px;
-  overflow: hidden;
-  background: #111;
-}
-.video-frame iframe { width: 100%; height: 100%; border: 0; }
-.video-poster {
-  width: 100%;
-  text-align: left;
-  border: 1px solid var(--line);
-  background: var(--card);
-  color: var(--ink);
-  border-radius: 18px;
-  padding: 1.1rem 1.2rem;
-  cursor: pointer;
-  margin: 0 0 0.7rem;
-}
-.play-kicker {
-  display: block;
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-weight: 650;
-  margin-bottom: 0.35rem;
-}
-.video-poster strong {
-  font-family: var(--font-display), "Bricolage Grotesque", sans-serif;
-  font-weight: 640;
-  letter-spacing: -0.038em;
-  font-size: 1.4rem;
-}
-.video-note { color: var(--muted); font-size: 0.98rem; margin: 0 0 1.4rem; }
 
 /* ── the analytics banner and footer link (src/components/consent.tsx) ── */
 .cookie-banner {
