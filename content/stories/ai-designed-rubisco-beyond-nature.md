@@ -15,7 +15,7 @@ whyItMatters: |
   This is a preprint, not yet peer reviewed. The tests are in bacteria and test tubes, the specificity figure is an apparent estimate from one design, and five of 21 candidates worked. Nobody has shown a better crop yet.
 hero:
   image: /media/stories/ai-designed-rubisco-beyond-nature.svg
-  alt: "Drawn cover: a protein-ribbon style dimer with a marked active site and the headline about AI-designed Rubisco enzymes. Made for this story because the bioRxiv figure could not be downloaded at filing."
+  alt: "Drawn cover: a protein-ribbon style dimer with a marked active site and the headline about AI-designed Rubisco enzymes."
   credit: "Drawn for The Upside"
   creditUrl: "https://www.biorxiv.org/content/10.64898/2026.09.04.749267v1"
   kind: generated
