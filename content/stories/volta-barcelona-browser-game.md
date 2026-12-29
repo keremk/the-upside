@@ -22,7 +22,7 @@ whatHappened: |
 
   *Interior still from Jan (@ironcarbs)'s launch video on X*
 whyItMatters: |
-  Rebuilding a real city is one of the most expensive jobs in game development. Released openly, a whole-city model becomes a base that other people can build games, tours or lessons on, and he has invited [OpenCities](/stories/opencities-open-source-3d-map), the open project putting real cities in 3D, to add it. It is the latest in a run of city-scale builds on this site, after [Istanbul in Blender](/stories/istanbul-3d-opus-blender), [Constantinople circa 1150](/stories/constantinople-1150-unreal) and [medieval Leuven in 1494](/stories/leuven-1494-medieval-browser).
+  Rebuilding a real city is one of the most expensive jobs in game development. Released openly, a whole-city model becomes a base that other people can build games, tours or lessons on, and he has invited [OpenCities](/stories/opencities-open-source-3d-map), the open project putting real cities in 3D, to add it. It is the latest in a run of city-scale builds on this site, after [Istanbul in Blender](/stories/istanbul-3d-opus-blender) and [Constantinople circa 1150](/stories/constantinople-1150-unreal).
 
   It is a one-person project released today. "The most accurate playable version of Barcelona ever" is his claim, not an independent check, and the token and cost figures are his own.
 hero:

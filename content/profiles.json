@@ -1381,5 +1381,10 @@
     ],
     "group": "lab-researchers",
     "why": "NeRF co-author and researcher at World Labs (now part of AMD) who shares 3D scene reconstruction, world-model, and AI 3D modeling demos."
+  },
+  "davidrprasser": {
+    "name": "David Prasser",
+    "handle": "DavidRPrasser",
+    "avatar": "/media/avatars/davidrprasser.jpg"
   }
 }
