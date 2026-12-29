@@ -675,6 +675,22 @@ main,
 .story-part h2, .more h2 { margin: 0 0 0.9rem; font-size: 1.75rem; }
 .prose p { margin: 0 0 1rem; font-size: 1.2rem; line-height: 1.6; max-width: 62ch; }
 .prose p:last-child { margin-bottom: 0; }
+.prose img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 1.4rem 0 0.35rem;
+  border-radius: 12px;
+  background: var(--paper-2);
+}
+.prose p:has(> img:only-child) { max-width: none; margin-bottom: 0; }
+.prose p:has(> em:only-child) {
+  margin-top: 0;
+  margin-bottom: 1.4rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
 /* Sub-headings inside a story: open spacing when they wrap, and closer to the text they introduce. */
 /* Sub-headings: open line spacing when they wrap, closer to the text they introduce than to the text above.
    They wrap like the paragraphs, so a wrapped heading runs to the same edge. */

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8f2ea"/>
+      <stop offset="55%" stop-color="#f4f7f0"/>
+      <stop offset="100%" stop-color="#dce8e1"/>
+    </linearGradient>
+    <linearGradient id="ribbonA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f6b4a"/>
+      <stop offset="100%" stop-color="#3d9b6a"/>
+    </linearGradient>
+    <linearGradient id="ribbonB" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c46b2d"/>
+      <stop offset="100%" stop-color="#e0a35a"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1a2e24" flood-opacity="0.12"/>
+    </filter>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="5" r="0.8" fill="#1a2e24" opacity="0.07"/>
+      <circle cx="14" cy="15" r="0.6" fill="#1a2e24" opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#dots)"/>
+  <rect width="28" height="1000" fill="#1f6b4a"/>
+  <circle cx="1320" cy="180" r="240" fill="#1f6b4a" opacity="0.07"/>
+  <circle cx="220" cy="820" r="180" fill="#c46b2d" opacity="0.08"/>
+
+  <!-- Protein ribbon / dimer sketch -->
+  <g filter="url(#soft)" transform="translate(120,80)">
+    <path d="M180 420 C120 280, 220 140, 360 160 C500 180, 520 320, 460 420 C400 520, 240 560, 180 420 Z"
+          fill="url(#ribbonA)" opacity="0.92"/>
+    <path d="M520 420 C460 280, 560 140, 700 160 C840 180, 860 320, 800 420 C740 520, 580 560, 520 420 Z"
+          fill="url(#ribbonB)" opacity="0.92"/>
+    <!-- helix strokes -->
+    <path d="M250 250 C290 210, 330 290, 370 250 C410 210, 450 290, 490 250"
+          fill="none" stroke="#f4f7f0" stroke-width="14" stroke-linecap="round" opacity="0.55"/>
+    <path d="M590 250 C630 210, 670 290, 710 250 C750 210, 790 290, 830 250"
+          fill="none" stroke="#f4f7f0" stroke-width="14" stroke-linecap="round" opacity="0.55"/>
+    <!-- active-site hint -->
+    <circle cx="500" cy="360" r="28" fill="#f4f7f0" opacity="0.85"/>
+    <circle cx="500" cy="360" r="12" fill="#1f6b4a"/>
+    <circle cx="500" cy="360" r="42" fill="none" stroke="#1a2e24" stroke-width="3" opacity="0.25"/>
+  </g>
+
+  <text x="120" y="780" font-family="Georgia, 'Times New Roman', serif" font-size="54" fill="#1a2e24" font-weight="700">AI designs working Rubisco</text>
+  <text x="120" y="850" font-family="Georgia, 'Times New Roman', serif" font-size="54" fill="#1a2e24" font-weight="700">enzymes unlike any in nature</text>
+  <text x="120" y="920" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#1f6b4a">Drawn cover · paper figure unavailable at filing</text>
+</svg>
