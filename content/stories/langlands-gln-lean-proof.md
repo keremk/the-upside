@@ -1,0 +1,62 @@
+---
+title: "Anonymous Lean library claims a vast slice of Langlands"
+date: "2026-12-29"
+originalDate: "2026-12-29"
+status: published
+category: math
+hero:
+  image: /media/stories/langlands-gln-lean-proof.jpg
+  alt: "A glowing gold bridge of equations linking a crystalline lattice of shapes to flowing wave forms against a deep star field."
+  credit: "The Upside editorial illustration"
+  creditUrl: "https://readtheupside.com"
+  kind: generated
+  focus: center
+summary: "An anonymous researcher posted about 18 million Lean lines claiming Langlands for GL(n), plus Ramanujan/Selberg and grand RH. MIT checks: 5 of 8 passed so far."
+whatHappened: |
+  On 29 December 2026, [Scientific American](https://www.scientificamerican.com/article/was-maths-grand-unified-theory-just-solved-by-ai/) reported that an anonymous researcher using AI had released about 18 million lines of code that may prove a large chunk of the Langlands program. The release is the public Lean 4 repository [constantterm/gln](https://github.com/constantterm/gln): 129,496 Lean files and 18,164,373 lines at commit `2e2c0bfdd88e`, built against Lean v4.34.1 and Mathlib v4.34.1. There is no paper and almost no prose. The README is three lines signed “anonymous,” dated “12/25/66–12/25/26,” and points readers to `Challenge.lean`.
+
+  In plain terms, the Langlands program is a proposed dictionary between two huge parts of mathematics that look unrelated: number theory (primes, equations, whole numbers) and the theory of automorphic forms (highly symmetrical wave-like objects). If the dictionary works, a hard question on one side can be translated into a question that is easier on the other. Andrew Wiles’s proof of Fermat’s Last Theorem used one thin strand of that dictionary for a special case. The new drop claims a vastly larger strand: Langlands reciprocity for all general linear groups GL(n) over number fields—roughly, the symmetries captured by every size of square matrix of numbers, not just the small cases mathematicians had already settled.
+
+  The same challenge file also claims the Ramanujan and Selberg conjectures for these groups, and the grand Riemann hypothesis (GRH) for their L-functions. Ramanujan/Selberg, in this setting, is a precise bound on how large certain coefficients of those symmetrical wave objects can get. The grand Riemann hypothesis is a sweeping upgrade of the classical Riemann hypothesis: instead of one famous zeta function, it asks that an enormous family of related L-functions keep their non-trivial zeros on a single critical line. Rutgers mathematician Alex Kontorovich ([@AlexKontorovich](https://x.com/AlexKontorovich/status/2137930807326978294)), a Lean formalization leader, opened a long post on the claim with: “with the claimed proof of all GL(n) Langlands, Ramanujan/Selberg, and GRH, I had to make one comment.” Reading the `gln` repo, he expected the authors to get Ramanujan out of Langlands functoriality. What he found instead, he wrote, was the reverse: “They first prove RH, and then DERIVE RAMANUJAN!!! This is totally insane!” He sketched an elementary argument for how a Riemann-hypothesis statement for an L-function forces the Ramanujan bound, and noted that MIT’s Andrew Sutherland “is still running the Lean to be sure.”
+
+  Sutherland’s independent verification page for the drop, last updated 29 December 2026 at 15:31 UTC, is exact about the machine status: **5 of 8 checks passed; 1 still running (comparator); 2 gave no verdict (the export is too large for con-ron). Nothing has been rejected.** The five passes include challenge export, `con-leche --compare`, Lean paranoid, nanoda, and `con-leche`. The two “no verdict” results are size limits of a checker on a ~99.7 GB export, not failures. Full verification is still under way. The checks confirm that Lean accepts the formal proofs of the statements written in the author’s challenge file; they do not settle whether those 37,779 lines of custom definitions match the classical conjectures their names suggest. Hector Pasten, quoted in Scientific American, called even the GL(n) reciprocity claim “a really invaluable tool that previously we could only dream of,” if it holds.
+whyItMatters: |
+  If the formal statements match the classical ones and the remaining checks stay clean, this would be one of the largest single advances in the Langlands program ever posted—bigger in scope than any earlier AI math claim this site has covered, including the [Lean Riemann hypothesis](/stories/riemann-hypothesis-ai-proof), [OpenAI’s Birch–Swinnerton-Dyer Lean checks](/stories/openai-bsd-lean-verified), [Beal’s conjecture](/stories/beal-conjecture-ai-proof), [coding agents setting 388 math records](/stories/coding-agents-388-math-records), and the [earlier rush of claims still under review](/stories/math-claims-under-review).
+
+  The optimistic reading is already on the table: a public, machine-checkable library that claims the GL(n) dictionary, Ramanujan/Selberg, and grand RH in one drop, with five of eight independent kernel checks already green and none rejected. The work that remains is also clear: finish the comparator run, split or otherwise finish the oversized export checks, and have mathematicians audit whether the challenge definitions say what their names claim. That is the ordinary next step for a Lean claim of this size—not a reason to bury the news.
+sources:
+  - type: x
+    url: "https://x.com/sciam/status/2137932682097033714"
+    name: "Scientific American"
+    handle: sciam
+    text: "An anonymous researcher using AI just dropped 18 million lines of code that may solve a large chunk of the Langlands program, one of the field’s most visionary projects. If confirmed, the feat would be another key victory in AI’s conquest of math."
+    posted: "2026-12-29"
+  - type: other
+    title: "Was math’s ‘grand unified theory’ just solved by AI?"
+    url: "https://www.scientificamerican.com/article/was-maths-grand-unified-theory-just-solved-by-ai/"
+    author: "Joseph Howlett"
+    publication: "Scientific American"
+  - type: other
+    title: "constantterm/gln"
+    url: "https://github.com/constantterm/gln"
+    author: "constantterm (anonymous)"
+    publication: "GitHub"
+  - type: other
+    title: "Verification files for Lean proofs of Langlands reciprocity for GLn and related results"
+    url: "https://math.mit.edu/~drew/gln/"
+    author: "Andrew V. Sutherland"
+    publication: "Massachusetts Institute of Technology"
+  - type: x
+    url: "https://x.com/AlexKontorovich/status/2137930807326978294"
+    name: "Alex Kontorovich"
+    handle: AlexKontorovich
+    text: "I was trying to take some nice time off from Twitter over the break; this semester had just been too insane. But with the claimed proof of all GL(n) Langlands, Ramanujan/Selberg, and GRH, I had to make one comment."
+    posted: "2026-12-29"
+people:
+  - name: Alex Kontorovich
+    handle: AlexKontorovich
+    why: "Rutgers mathematician and Lean formalization leader who posted a detailed reading of the GL(n) Langlands claim and how it derives Ramanujan from RH."
+  - name: Scientific American
+    handle: sciam
+    why: "Published the 29 December report that an anonymous AI-using researcher had released the Langlands Lean drop."
+---
