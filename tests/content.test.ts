@@ -18,7 +18,7 @@ import { newest, storyStamp } from "../src/lib/story-dates.ts";
 import { getVisibleStories, loadAllStories } from "../scripts/load-stories.ts";
 import { latestEditionDate } from "../src/lib/edition-date.ts";
 import { isListed } from "../src/lib/story-logic.ts";
-import { toEmbedUrl, videoSite } from "../src/lib/video.ts";
+import { isVideoFileUrl, remoteVideoPlayerPath, toEmbedUrl, videoSite } from "../src/lib/video.ts";
 import { categorySlugs, fieldGroups, getSiteUrl, siteConfig } from "../site.config.ts";
 import { contentWatchFiles } from "../vite.content.ts";
 
@@ -460,6 +460,36 @@ describe("video embeds", () => {
         videoTitle: "Optimus Gen 3 from Tesla, running on its own cameras",
       }).success,
       true,
+    );
+  });
+
+  it("accepts a direct X MP4 with the status URL, and rejects a lone file URL", () => {
+    const mp4 =
+      "https://video.twimg.com/amplify_video/2138675508095152128/vid/avc1/1920x1080/a3c8HObX6DW43DIT.mp4";
+    const small =
+      "https://video.twimg.com/amplify_video/2138675508095152128/vid/avc1/1280x720/AqYx1RqaBKMc_JcW.mp4";
+    assert.equal(isVideoFileUrl(mp4), true);
+    assert.equal(isVideoFileUrl(small), true);
+    assert.equal(isVideoFileUrl("https://example.com/clip.mp4"), true);
+    assert.equal(isVideoFileUrl("https://example.com/page"), false);
+    assert.equal(
+      heroSchema.safeParse({
+        videoUrl: "https://x.com/Tesla/status/2138675713834365309",
+        videoTitle: "Optimus Gen 3 from Tesla, running on its own cameras",
+        videoFileUrl: mp4,
+        videoFileUrlSmall: small,
+      }).success,
+      true,
+    );
+    assert.equal(heroSchema.safeParse({ videoFileUrl: mp4, videoTitle: "Needs a page URL" }).success, false);
+  });
+
+  it("builds a same-origin proxy path for X CDN files", () => {
+    const mp4 =
+      "https://video.twimg.com/amplify_video/2138675508095152128/vid/avc1/1920x1080/a3c8HObX6DW43DIT.mp4";
+    assert.equal(
+      remoteVideoPlayerPath(mp4),
+      `/media/remote-video?u=${encodeURIComponent(mp4)}`,
     );
   });
 });

@@ -1,7 +1,8 @@
 /**
  * The Upside Worker. Prerendered HTML, media, the feed, the sitemap, and
  * robots.txt are static assets. Wrangler serves those first. A request reaches
- * this handler only when nothing matched.
+ * this handler only when nothing matched, except `/media/remote-video`, which
+ * runs in the Worker first so X CDN MP4s can stream through this origin.
  *
  * Extensionless HTML misses get the prerendered 404 page with a 404 status.
  * `html_handling` redirects `/404.html` to `/404`, so the fetch follows that.
@@ -9,9 +10,13 @@
  * what serves the 404 page. Other misses stay a small JSON 404.
  */
 import { notFound, withSecurityHeaders } from "./http.ts";
+import { proxyRemoteVideo } from "./remote-video.ts";
 
 export default {
   async fetch(request, env): Promise<Response> {
+    const proxied = await proxyRemoteVideo(request);
+    if (proxied) return proxied;
+
     if (request.method !== "GET" && request.method !== "HEAD") {
       return withSecurityHeaders(notFound("Not found."), { page: false });
     }

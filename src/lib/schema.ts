@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { categorySlugs } from "../../site.config.ts";
-import { toEmbedUrl } from "./video.ts";
+import { isVideoFileUrl, toEmbedUrl } from "./video.ts";
 
 const isoDate = z.preprocess((value) => {
   if (value instanceof Date && !Number.isNaN(value.getTime())) {
@@ -127,6 +127,13 @@ export const heroSchema = z
     videoUrl: z.string().url().optional(),
     /** Shown on the hero under "Watch the video", so it has to be short. */
     videoTitle: z.string().min(1).max(70).optional(),
+    /**
+     * Direct MP4 (or similar) for a native <video> player. Prefer this for X posts
+     * so the film fills the hero; keep videoUrl as the post page for "Watch on X".
+     */
+    videoFileUrl: z.string().url().optional(),
+    /** Optional smaller MP4 listed after videoFileUrl as a <source> fallback. */
+    videoFileUrlSmall: z.string().url().optional(),
   })
   .refine((hero) => Boolean(hero.image || hero.videoUrl), {
     message: "Add an image, a videoUrl, or omit hero",
@@ -143,6 +150,18 @@ export const heroSchema = z
   })
   .refine((hero) => !hero.videoUrl || Boolean(toEmbedUrl(hero.videoUrl)), {
     message: "hero.videoUrl must be a YouTube, Vimeo, or X post link",
+  })
+  .refine((hero) => !hero.videoFileUrl || Boolean(hero.videoUrl), {
+    message: "hero.videoFileUrl needs hero.videoUrl (the page to link under the player)",
+  })
+  .refine((hero) => !hero.videoFileUrl || isVideoFileUrl(hero.videoFileUrl), {
+    message: "hero.videoFileUrl must be an https MP4/WebM on video.twimg.com or ending in a video extension",
+  })
+  .refine((hero) => !hero.videoFileUrlSmall || Boolean(hero.videoFileUrl), {
+    message: "hero.videoFileUrlSmall needs hero.videoFileUrl",
+  })
+  .refine((hero) => !hero.videoFileUrlSmall || isVideoFileUrl(hero.videoFileUrlSmall), {
+    message: "hero.videoFileUrlSmall must be an https MP4/WebM on video.twimg.com or ending in a video extension",
   })
   .refine((hero) => !hero.image || Boolean(hero.credit && hero.creditUrl), {
     message: "hero.credit and hero.creditUrl are required with an image",

@@ -3,10 +3,10 @@ title: "Tesla's Optimus Gen 3 plays soccer with no remote pilot"
 date: "2026-12-31"
 originalDate: "2026-12-31"
 status: published
-category: software
+category: computer-science
 summary: "Tesla's 2:39 Optimus Gen 3 video shows outdoor soccer, a couch carry and grocery picking—saying every clip runs on onboard cameras and AI, with no teleop."
 whatHappened: |
-  On 31 December 2026, [Tesla](https://x.com/Tesla/status/2138675713834365309) posted a **2 minute 39 second** video introducing **Optimus Gen 3**. The post says: "Everything you see is autonomous & no teleop, running fully based on the cameras & the AI compute on the bot itself." There was no matching official upload on Tesla's YouTube channel at posting time, so the story embeds that X post. Watch it in the hero above.
+  On 31 December 2026, [Tesla](https://x.com/Tesla/status/2138675713834365309) posted a **2 minute 39 second** video introducing **Optimus Gen 3**. The post says: "Everything you see is autonomous & no teleop, running fully based on the cameras & the AI compute on the bot itself." There was no matching official upload on Tesla's YouTube channel at posting time, so the story plays Tesla's MP4 from that post in the hero above.
 
   Tesla engineers named on screen as Philip, Sahil and Julian—all Optimus engineers—narrate. From **0:00 to 1:03**, two Gen 3 robots play **1v1 soccer** on outdoor turf at Tesla's Palo Alto engineering HQ: dribbling, and one nutmegging the other. Philip says they started indoors on flat factory floors, then moved outdoors onto slopes, bumps and mud, and that the robots "get faster, they get smarter" every week. At **0:48** he says everything on screen is fully autonomous with no teleop, that the bots use only onboard sensors—primarily vision—and that no external sensors or cameras were used in this training. A short montage from **0:13 to 0:24** shows Optimus walking a hallway and outdoors on a dirt slope, plus a grid of tasks (squatting, carrying boxes, folding a shirt).
 
@@ -34,6 +34,8 @@ hero:
   focus: center
   videoUrl: "https://x.com/Tesla/status/2138675713834365309"
   videoTitle: "Optimus Gen 3 from Tesla, running on its own cameras"
+  videoFileUrl: "https://video.twimg.com/amplify_video/2138675508095152128/vid/avc1/1920x1080/a3c8HObX6DW43DIT.mp4"
+  videoFileUrlSmall: "https://video.twimg.com/amplify_video/2138675508095152128/vid/avc1/1280x720/AqYx1RqaBKMc_JcW.mp4"
 sources:
   - type: x
     url: "https://x.com/Tesla/status/2138675713834365309"
