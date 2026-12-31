@@ -142,7 +142,7 @@ export const heroSchema = z
     message: "hero.videoTitle is required with hero.videoUrl",
   })
   .refine((hero) => !hero.videoUrl || Boolean(toEmbedUrl(hero.videoUrl)), {
-    message: "hero.videoUrl must be a YouTube or Vimeo link",
+    message: "hero.videoUrl must be a YouTube, Vimeo, or X post link",
   })
   .refine((hero) => !hero.image || Boolean(hero.credit && hero.creditUrl), {
     message: "hero.credit and hero.creditUrl are required with an image",

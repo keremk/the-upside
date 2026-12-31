@@ -40,7 +40,7 @@ The homepage headline is not the newest file. Set it in `content/edition.json`:
 { "lead": "alphafold-kinome" }
 ```
 
-`lead` is a story slug. It must already exist and be on the site (a hidden sample fails `pnpm check`). Change this when the day's headline changes. Pick the story that best shows what AI can do. Do not lead with a company's internal headcount. The current lead is `alphafold-kinome` until the editor changes it.
+`lead` is a story slug. It must already exist and be on the site (a hidden sample fails `pnpm check`). Change this when the day's headline changes. Pick the story that best shows what AI can do. Do not lead with a company's internal headcount.
 
 Do not invent a source, a handle, a quotation, a status id, or a number. If you have a post but not its exact words, link the status URL and omit `text`. Quote posts accurately. Link the critique when there is one.
 
@@ -85,10 +85,11 @@ Use a picture of the work: a figure from the research, a photo, or the product i
 
 ### Video
 
-When a source has a video of the work on YouTube or Vimeo, add it. A reader should see at once that there is something to watch.
+When a source has a video of the work on YouTube, Vimeo, or X, add it. A reader should see at once that there is something to watch.
 
 - Set `hero.videoUrl` and `hero.videoTitle`. That is all: the story page puts a large play button and "Watch the video" on the hero picture, and the video plays there.
-- `videoUrl` must be YouTube or Vimeo. Other hosts are rejected. Use the upload from the people behind the work (the lab, the author, the company), not a repost or a reaction.
+- `videoUrl` must be YouTube, Vimeo, or an X/Twitter status URL (`https://x.com/{handle}/status/{id}` or `twitter.com`). Other hosts are rejected. Prefer an official YouTube or Vimeo upload from the people behind the work (the lab, the author, the company). Use the X post only when that is where they published the footage and there is no matching official YouTube/Vimeo upload. Do not self-host their MP4. Do not use a repost or a reaction.
+- An X `videoUrl` embeds the post inline via `platform.twitter.com` (theme follows the site). The story page still links out to the original post under the player.
 - `videoTitle` shows under "Watch the video", so write it for the reader: what they will see and who it is from, in at most 70 characters. `pnpm check` rejects a longer one. Do not paste the upload's own title when it carries a series name, a channel name or capitals. "The robot on its board, in a short film from DFKI", not "ONE MORE AI - The Blind Skateboarder".
 - The hero picture is the video's poster, so it has to suit the video. Prefer a still that shows the same thing the video shows. Do not save a picture with a play button, a player bar or a video length already in it: the page adds its own.
 - Keep the subject clear of the bottom left of the picture, where the words sit. With `fit: contain` the play button is a bar under the picture instead, so a chart stays readable.

@@ -575,6 +575,11 @@ main,
 /* A story with a video plays it in the hero. The picture is the poster, so the play button sits on it. */
 .story-hero figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1.4rem; }
 .story-hero-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #111; }
+/* X post embeds include tweet chrome above the video, so the frame is taller than 16:9. */
+.story-hero-frame:has(iframe.is-x-embed) {
+  aspect-ratio: 4 / 5;
+  max-height: min(820px, 90vh);
+}
 .video-play {
   position: absolute;
   inset: 0;

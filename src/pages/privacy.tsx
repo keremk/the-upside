@@ -37,9 +37,10 @@ export function PrivacyPage() {
 
       <h2>Videos and outside links</h2>
       <p>
-        Some stories have a film from YouTube or Vimeo. The player loads only when you press play, from YouTube’s
-        privacy-enhanced mode (youtube-nocookie.com) or Vimeo’s player, under their own privacy policies. Links to
-        sources, posts and people open the other site in a new tab, under that site’s policy.
+        Some stories have a film from YouTube, Vimeo, or X. The player loads only when you press play, from YouTube’s
+        privacy-enhanced mode (youtube-nocookie.com), Vimeo’s player, or X’s embed (platform.twitter.com), under their
+        own privacy policies. Links to sources, posts and people open the other site in a new tab, under that site’s
+        policy.
       </p>
 
       <h2>Light or dark theme</h2>

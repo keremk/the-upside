@@ -102,7 +102,7 @@ hero:                          # optional, but every current story has one
   focus: center                # center | left | top
   fit: contain                 # optional; cover (default) | contain. Contain shows the whole picture: use it for a page of a paper, a chart or code.
   caption: "Optional."
-  videoUrl: "https://www.youtube.com/watch?v=..."   # YouTube or Vimeo only
+  videoUrl: "https://www.youtube.com/watch?v=..."   # YouTube, Vimeo, or X status URL
   videoTitle: "Required with videoUrl. What the reader will see, 70 characters at most."
 sources:                       # at least one
   - type: x
@@ -163,7 +163,7 @@ A group carousel features up to eight stories. The score is importance plus rece
 
 The people page groups directory entries from `content/profiles.json`. A profile stays an avatar lookup until it has `categories` (field slugs) and/or `group: lab-researchers`, plus a `why` of 40–320 characters. Empty groups are omitted. A field page shows three to six of those people, preferring the ones whose first field is that page and whose note is the most specific. Story pages still list the `people` on that story. Avatars are files under `public/media/avatars`, not remote URLs.
 
-A published story needs `hero.image`. The file must exist on disk when the path starts with `/` (`public` + that path). Do not use a company logo or a wordmark as the hero. Use a figure from the work, a photo, or the product in use. If none of those exists, save a drawn cover (a pattern or illustration with the headline) and set `kind: generated`. A flat field color is not a hero. `hero.videoUrl` must be a YouTube or Vimeo URL. The story page puts a large play button on the hero picture and plays the video there, so the picture is the video's poster. See [Video](docs/adding-stories.md#video) for how to choose both. Card summaries say what is exciting. Caveats stay in the story body.
+A published story needs `hero.image`. The file must exist on disk when the path starts with `/` (`public` + that path). Do not use a company logo or a wordmark as the hero. Use a figure from the work, a photo, or the product in use. If none of those exists, save a drawn cover (a pattern or illustration with the headline) and set `kind: generated`. A flat field color is not a hero. `hero.videoUrl` must be a YouTube, Vimeo, or X status URL. The story page puts a large play button on the hero picture and plays the video there, so the picture is the video's poster. See [Video](docs/adding-stories.md#video) for how to choose both. Card summaries say what is exciting. Caveats stay in the story body.
 
 ## Analytics
 
