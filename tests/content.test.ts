@@ -36,7 +36,7 @@ describe("stories", () => {
 
   it("loads the researched edition", () => {
     const published = stories.filter((story) => story.status === "published");
-    assert.equal(published.length, 185);
+    assert.equal(published.length, 186);
     assert.equal(stories.some((story) => story.slug === "a-gemini-agent-rolls-out"), false);
     assert.ok(stories.every((story) => story.sources.length >= 1));
     assert.ok(stories.every((story) => story.status !== "published" || Boolean(story.hero?.image)));
@@ -424,13 +424,22 @@ describe("header date", () => {
 });
 
 describe("video embeds", () => {
-  it("allows YouTube and Vimeo and rejects everything else", () => {
+  it("allows YouTube, Vimeo, and X posts and rejects everything else", () => {
     assert.equal(
       toEmbedUrl("https://www.youtube.com/watch?v=gg7WjuFs8F4"),
       "https://www.youtube-nocookie.com/embed/gg7WjuFs8F4",
     );
     assert.equal(toEmbedUrl("https://youtu.be/gg7WjuFs8F4"), "https://www.youtube-nocookie.com/embed/gg7WjuFs8F4");
     assert.equal(toEmbedUrl("https://vimeo.com/123456"), "https://player.vimeo.com/video/123456");
+    assert.equal(
+      toEmbedUrl("https://x.com/Tesla/status/2138675713834365309"),
+      "https://platform.twitter.com/embed/Tweet.html?id=2138675713834365309",
+    );
+    assert.equal(
+      toEmbedUrl("https://twitter.com/Tesla/status/2138675713834365309?s=20"),
+      "https://platform.twitter.com/embed/Tweet.html?id=2138675713834365309",
+    );
+    assert.equal(toEmbedUrl("https://x.com/Tesla"), null);
     assert.equal(toEmbedUrl("https://example.com/watch?v=gg7WjuFs8F4"), null);
     assert.equal(toEmbedUrl("javascript:alert(1)"), null);
   });
@@ -438,12 +447,20 @@ describe("video embeds", () => {
   it("names the site a video is on", () => {
     assert.equal(videoSite("https://youtu.be/gg7WjuFs8F4"), "YouTube");
     assert.equal(videoSite("https://vimeo.com/123456"), "Vimeo");
+    assert.equal(videoSite("https://x.com/Tesla/status/2138675713834365309"), "X");
   });
 
   it("rejects a video title too long for the hero picture", () => {
     const video = { videoUrl: "https://vimeo.com/123456" };
     assert.equal(heroSchema.safeParse({ ...video, videoTitle: "a".repeat(70) }).success, true);
     assert.equal(heroSchema.safeParse({ ...video, videoTitle: "a".repeat(71) }).success, false);
+    assert.equal(
+      heroSchema.safeParse({
+        videoUrl: "https://x.com/Tesla/status/2138675713834365309",
+        videoTitle: "Optimus Gen 3 from Tesla, running on its own cameras",
+      }).success,
+      true,
+    );
   });
 });
 

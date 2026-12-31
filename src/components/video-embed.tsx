@@ -1,21 +1,28 @@
 import { track } from "../lib/analytics.ts";
-import { toEmbedUrl } from "../lib/video.ts";
+import { playbackEmbedUrl, toEmbedUrl, videoSite } from "../lib/video.ts";
 
 /** Pressing play removes the button, so keyboard focus moves to the player. */
 function focusOnMount(frame: HTMLIFrameElement | null) {
   frame?.focus();
 }
 
-/** The YouTube or Vimeo player. Render it only after the reader presses play. */
+function currentTheme(): "light" | "dark" {
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+}
+
+/** The YouTube, Vimeo, or X player. Render it only after the reader presses play. */
 export function VideoPlayer({ url, title }: { url: string; title: string }) {
   const embed = toEmbedUrl(url);
   if (!embed) return null;
+  const site = videoSite(url);
+  const src = playbackEmbedUrl(embed, currentTheme());
   return (
     <iframe
       ref={focusOnMount}
-      src={`${embed}?autoplay=1`}
+      src={src}
       title={title}
-      allow="autoplay; fullscreen; picture-in-picture"
+      className={site === "X" ? "is-x-embed" : undefined}
+      allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
       referrerPolicy="strict-origin-when-cross-origin"
     />
   );
