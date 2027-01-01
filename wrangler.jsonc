@@ -16,7 +16,9 @@
   "assets": {
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "drop-trailing-slash"
+    "html_handling": "drop-trailing-slash",
+    // Proxy X CDN MP4s before the static 404 page so <video> can stream them same-origin.
+    "run_worker_first": ["/media/remote-video"]
   },
   "observability": {
     "enabled": true,

@@ -574,11 +574,39 @@ main,
 }
 /* A story with a video plays it in the hero. The picture is the poster, so the play button sits on it. */
 .story-hero figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1.4rem; }
-.story-hero-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #111; }
-/* X post embeds include tweet chrome above the video, so the frame is taller than 16:9. */
-.story-hero-frame:has(iframe.is-x-embed) {
-  aspect-ratio: 4 / 5;
-  max-height: min(820px, 90vh);
+.story-hero-frame iframe,
+.story-hero-frame video.story-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #111;
+}
+/* Native X MP4 fills the same 16:9 hero as YouTube/Vimeo — edge to edge, no letterbox. */
+.story-hero-frame video.story-video {
+  object-fit: cover;
+  border-radius: inherit;
+}
+/* Kept mounted under the poster so play() can run in the same click gesture. */
+.story-hero-frame video.story-video.is-pending {
+  visibility: hidden;
+  pointer-events: none;
+}
+/* X tweet-card iframe is only a fallback when videoFileUrl is missing: size to the card, no black band. */
+.story-hero-frame.is-x-card {
+  aspect-ratio: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: transparent;
+  max-height: none;
+}
+.story-hero-frame.is-x-card iframe.is-x-embed {
+  position: static;
+  width: min(100%, 550px);
+  height: min(720px, 85vh);
+  background: transparent;
 }
 .video-play {
   position: absolute;
