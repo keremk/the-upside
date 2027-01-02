@@ -1,5 +1,5 @@
 ---
-title: "Agents rebuild Amritsar's Golden Temple in Blender from stranger videos"
+title: "Agents rebuild Amritsar's Golden Temple in Blender"
 date: "2027-01-02"
 originalDate: "2027-01-01"
 status: published

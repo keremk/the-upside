@@ -12,7 +12,7 @@ whatHappened: |
 
   In a trial, **14** volunteers from the Carroll Center for the Blind in Newton, Massachusetts, compared Mobilio plus cane with Google Maps plus cane. Outdoor routes were completed about **13%** faster; contact with obstacles on an indoor course fell by about **41%**. Reliability was comparable to a human guide.
 
-  Liu has an older brother who is blind; supporting his independence shaped the project. The study is small; the team plans wider tests in Boston, and the technology is being pursued for commercialization. It is not presented as available in app stores.
+  Liu has an older brother who is blind; supporting his independence shaped the project. The study is small; the team plans wider tests in Boston, and the technology is being pursued for commercialization. It is not yet available in app stores.
 whyItMatters: |
   Phone maps built for sighted drivers often fail people who navigate by cane and sound. An app that runs on the device, learns from pedestrian views and personalizes beeps while walking is a concrete step toward independence. It sits with other accessibility tools on this site such as [StreetReaderAI](/stories/streetreaderai-open-source) and [Cornell’s Emote smart glasses](/stories/cornell-emote-smartglasses).
 
@@ -24,6 +24,7 @@ hero:
   creditUrl: "https://www.nature.com/articles/s41551-026-01772-x"
   kind: photo
   focus: center
+  fit: contain
 sources:
   - type: blog
     title: "Smartphone navigation app for people with blindness and low vision"

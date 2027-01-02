@@ -1,5 +1,5 @@
 ---
-title: "Stanford and Arc researcher releases 327 AI biomedical hypotheses"
+title: "Stanford and Arc Institute researcher releases 327 AI-generated medical hypotheses"
 date: "2027-01-02"
 originalDate: "2027-01-01"
 status: published
@@ -8,7 +8,7 @@ summary: "Brian Hie spent a holiday week using AI agents on public data and open
 whatHappened: |
   Stanford and Arc Institute researcher Brian Hie ([@BrianHie](https://x.com/BrianHie)) spent a holiday week using AI agents to generate biomedical hypotheses from public data. On 1 January 2027 he released [Biomedical Bets](https://bets.evodesign.org/), an open catalog of **327** hypotheses about human health: drug risks, new therapeutic ideas, gene function, aging, and issues in clinical trial records and public datasets. The project was inspired by [Claude Conjectures](/stories/claude-conjectures-biology), which focused on basic biology. Code and data are on [evo-design/biomedical-bets](https://github.com/evo-design/biomedical-bets).
 
-  Each bet includes supporting evidence, counterevidence, analysis code and suggestions for future tests. None has yet been followed up with new experiments. Examples from the catalog, as hypotheses: genomes suggest some animal lineages (including bats and some others) lack genes in drug-related pathways for clotting, cholesterol or diabetes, which could hint at new drug targets; a RAC1 splice junction found in carcinomas and almost never in normal tissue may help distinguish tumors.
+  Each bet includes supporting evidence, counterevidence, analysis code and suggestions for future tests. None has yet been followed up with new experiments. One hypothesis is that some animal lineages, including bats, appear to have lost genes in drug-related pathways for clotting, cholesterol or diabetes, which could point to new drug targets. Another is that a RAC1 splice junction found in carcinomas and almost never in normal tissue may help distinguish tumors.
 
   Hie says agents made mistakes, but also found many apparent mistakes in public databases, and he is optimistic that automated tools could improve scientific databases. He says some bets seem to rediscover “unspoken” expert knowledge not written down anywhere. On 2 January he confirmed that all code and data are public and that feedback can go on GitHub issues.
 whyItMatters: |
