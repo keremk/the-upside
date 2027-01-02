@@ -433,6 +433,16 @@
     ],
     "why": "A builder and musician at Every who introduced kkfonie, a music programming language of modeled instruments, and shows AI listening to his piano and composing strings."
   },
+  "kitlangton": {
+    "name": "Kit Langton",
+    "handle": "kitlangton",
+    "avatar": "/media/avatars/kitlangton.jpg",
+    "categories": [
+      "computer-science",
+      "gamedev"
+    ],
+    "why": "Works at Anomaly on OpenCode and builds Blood, an open memory-safe language aimed at native apps, real-time audio, games and coding agents."
+  },
   "mgeorgi": {
     "name": "Matthias Georgi",
     "handle": "mgeorgi",
@@ -442,6 +452,16 @@
       "gamedev"
     ],
     "why": "Builds open-source, agent-first tools at NodeTool, including Retake for writing music as code and Bloodrush, a game engine where worlds are editable source."
+  },
+  "skirano": {
+    "name": "Pietro Schirano",
+    "handle": "skirano",
+    "avatar": "/media/avatars/skirano.jpg",
+    "categories": [
+      "creative",
+      "gamedev"
+    ],
+    "why": "CEO of Magic Path and creator of Juice who posts early creative tools and playable game demos built with frontier models."
   },
   "alliekmiller": {
     "name": "Allie K. Miller",

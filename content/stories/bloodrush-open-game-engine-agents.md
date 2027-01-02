@@ -6,7 +6,7 @@ status: published
 category: gamedev
 summary: "Matthias Georgi showed Bloodrush, an open 2D and 3D engine in Blood where models, animation, sound, shaders and worlds are source files an agent can change, compile and test live."
 whatHappened: |
-  On 30 December 2026, Matthias Georgi ([@mgeorgi](https://x.com/mgeorgi)) showed [Bloodrush](https://github.com/nodetool-ai/bloodrush): an open-source 2D and 3D game engine written in Blood, where models, animation, sound, shaders and worlds are all source files that a coding agent can read, change and test.
+  On 30 December 2026, Matthias Georgi ([@mgeorgi](https://x.com/mgeorgi)) showed [Bloodrush](https://github.com/nodetool-ai/bloodrush): an open-source 2D and 3D game engine written in [Blood](/stories/blood-programming-language), where models, animation, sound, shaders and worlds are all source files that a coding agent can read, change and test.
 
   On 31 December he demonstrated editing code and instantly hearing and seeing results; an agent can change physics, suspension, shaders or the track, compile to native and test live. Rewind and replay are included. The engine is deterministic at a fixed **60** Hz. The sample game Bloodfall is a samurai game with no model, texture or audio files. The repo is under the MIT license.
 whyItMatters: |
