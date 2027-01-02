@@ -44,19 +44,35 @@ whatHappened: >
   results without formalizations could have issues. Even formal proofs still
   need mathematicians to check that the formal statements match the classical
   problems.
+
+
+  **Update, 2 January:** On 1 January 2027 Andrew Sutherland’s verification
+  page reported that all **88** checks passed for OpenAI’s Lean proofs of
+  eleven number-theory statements (family 389, “The arithmetic tensor curve”),
+  out of a series of **39** papers—**8** checks each. The set includes the
+  grand Riemann hypothesis for standard and Rankin–Selberg L-functions,
+  generalized Ramanujan, strong Artin, and Langlands reciprocity cases. These
+  eleven statement files total **4,598** lines, much shorter than gln’s custom
+  vocabulary; each imports only Mathlib. Sutherland says whether they match
+  what the scope document and papers claim is a separate question, which the
+  page does not address. This is a separate proof effort from the anonymous
+  [gln library](/stories/langlands-gln-lean-proof).
 whyItMatters: >
   Each result tells mathematicians something concrete about the limits of famous
   theories. The fluid and black-hole papers would be counterexamples if they
   hold up: they show that widely expected behavior is not universal. The
   number-theory series offers a different, more unified route toward claims also
   made in the [anonymous Langlands Lean
-  library](/stories/langlands-gln-lean-proof).
+  library](/stories/langlands-gln-lean-proof), and eleven of those
+  Mathlib-only statements now have all independent checks green.
 
 
   The release follows earlier OpenAI work on [Beal's
   conjecture](/stories/beal-conjecture-ai-proof) and the [Birch and
   Swinnerton-Dyer conjecture](/stories/openai-bsd-lean-verified). All of it is
   public, so researchers can read the proofs and run the checks themselves.
+  Passing Lean checks is not the same as confirming that the formal statements
+  match the classical claims in the papers.
 hero:
   image: /media/stories/openai-new-year-math-physics-proofs.jpg
   alt: Two spacetime diagrams showing light from near a singular point reaching
@@ -93,6 +109,11 @@ sources:
     url: https://github.com/openai/math/blob/main/lean/docs/390.md
     author: OpenAI
     publication: GitHub
+  - type: other
+    title: Verification of OpenAI Lean proofs for the arithmetic tensor curve
+    url: https://math.mit.edu/~drew/arithmetic-tensor-curve/
+    author: Andrew V. Sutherland
+    publication: Massachusetts Institute of Technology
 people:
   - name: Dan Roberts
     handle: danintheory

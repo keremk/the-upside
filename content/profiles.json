@@ -428,10 +428,20 @@
     "handle": "kieranklaassen",
     "avatar": "/media/avatars/kieranklaassen.jpg",
     "categories": [
-      "work",
-      "creative"
+      "creative",
+      "work"
     ],
-    "why": "A builder and musician at Every who shows creative uses of AI, such as AI listening to his piano and composing strings."
+    "why": "A builder and musician at Every who introduced kkfonie, a music programming language of modeled instruments, and shows AI listening to his piano and composing strings."
+  },
+  "mgeorgi": {
+    "name": "Matthias Georgi",
+    "handle": "mgeorgi",
+    "avatar": "/media/avatars/mgeorgi.jpg",
+    "categories": [
+      "creative",
+      "gamedev"
+    ],
+    "why": "Builds open-source, agent-first tools at NodeTool, including Retake for writing music as code and Bloodrush, a game engine where worlds are editable source."
   },
   "alliekmiller": {
     "name": "Allie K. Miller",

@@ -13,6 +13,8 @@ whatHappened: |
   On 27 December the clock stood at **125h18m**. Windows were being done facade by facade; groups of agents were researching neighbourhoods ahead of interiors. The planned workflow feeds camera moves and 3D renders into a video model, then through a lens-simulation module called **Look** inside Yonder Vast, eventually in one UI. In a reply on method, Anit wrote that Blender starts from real footprints, streets and terrain, then uses reference photos and drawings, and that "the model decides how to break down the work and delegate it to sub-agents."
 
   The project is unfinished and not open source. There is no public repo or demo. Anit says they will probably open-source it later but are building it for their own platform for now, and are aiming for early access in mid-January. The scale figures are his own reports.
+
+  **Update, 2 January:** On 28 December 2026 Anit posted previously unrecorded progress: the Istanbul scene file had reached **41 GB** without materials. He can fly around the city with WASD, go down to street level and scout locations. A virtual camera switches between **18mm** and **200mm** lenses, aperture **f/2** to **f/16**, ISO **100** to **3200**, and aspect ratios including **2.39:1** and **9:16**; he can change the time of day. Some stone textures went from around **4 MB** to **400 KB** after optimization, with no visible quality loss by his account. Loading detailed neighborhoods can still stutter; Zone 1 is the most detailed. On 29 December he compared 18mm and 200mm shots of the city. No newer Istanbul release or open-sourcing has appeared; the caveats above still hold.
 whyItMatters: |
   A walkable, geographically fixed 3D city gives filmmakers camera control that generative video alone does not: you pick the street and the move, then let a video model finish the look. It sits with other reconstructed places and sets on this site, from [Constantinople circa 1150 in Unreal](/stories/constantinople-1150-unreal) to [filmmakers rebuilding lost buildings and sets in 3D](/stories/film-sets-rebuilt-in-3d), and with [OpenCities](/stories/opencities-open-source-3d-map), the open map of real cities anyone can build on.
 
@@ -61,6 +63,16 @@ sources:
     handle: ermnanit
     text: "Thanks Murad! We’re building this for our own platform, @yondervastai. We’re aiming for early access in mid-January.\n\nWe’ve just added a token counter, but we don’t have an accurate cost estimate yet since we’re part of the Claude Startup Program.\n\nWe’re also planning to let users import their own 3D models, along with a built-in asset library. But that’s coming a little later.\n\nAs for the cats, I don’t think we can legally call it Istanbul without them 😸"
     posted: "2026-12-26"
+  - type: x
+    url: "https://x.com/ermnanit/status/2137611983255962012"
+    name: "Erman Anit"
+    handle: ermnanit
+    posted: "2026-12-28"
+  - type: x
+    url: "https://x.com/ermnanit/status/2137900169030975881"
+    name: "Erman Anit"
+    handle: ermnanit
+    posted: "2026-12-29"
 people:
   - name: Erman Anit
     handle: ermnanit
